@@ -1,0 +1,743 @@
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Douce Heure & Co Catalogue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout : en-tête ivoire avec logo marine, barre de rubriques collante, grille de produits ; « Ma commande » reste visible en bas, la commande s'ouvre en panneau (bas d'écran sur téléphone) */
+:root{
+  --navy:#1E3A5F; --gold:#C9A96E; --gold-ink:#8F6D33;
+  --bg:#FBF8F3; --surface:#FFFFFF; --surface-2:#F3EDE3; --fg:#1A2634; --muted:#66707B; --line:#E5DDD0;
+  --accent:#1E3A5F; --accent-fg:#FFFFFF; --ok:#2F7A4E; --warn:#A8661A; --wa:#1F8F55;
+  --t-cabine:#DCE5EE; --t-boutique:#F1E4D2; --t-essentiels:#E7E4EC; --t-techno:#DDE9E3;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111820; --surface:#18212B; --surface-2:#1F2935; --fg:#ECE5D9; --muted:#9BA6B2; --line:#2B3744;
+  --accent:#C9A96E; --accent-fg:#14202C; --gold-ink:#D8BB83; --ok:#6CC08F; --warn:#E2A85A; --navy:#E9E1D3;
+  --t-cabine:#1E2B3A; --t-boutique:#2E2619; --t-essentiels:#26232F; --t-techno:#1C2B25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111820; --surface:#18212B; --surface-2:#1F2935; --fg:#ECE5D9; --muted:#9BA6B2; --line:#2B3744;
+  --accent:#C9A96E; --accent-fg:#14202C; --gold-ink:#D8BB83; --ok:#6CC08F; --warn:#E2A85A; --navy:#E9E1D3;
+  --t-cabine:#1E2B3A; --t-boutique:#2E2619; --t-essentiels:#26232F; --t-techno:#1C2B25; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{font-family:var(--display);font-style:italic;font-weight:500;color:var(--navy);line-height:1;white-space:nowrap}
+.logo span{font-size:.62em}
+
+/* Accueil */
+.home{padding-block:40px 32px;display:flex;flex-direction:column;gap:28px}
+.home .logo{font-size:clamp(46px,9vw,72px)}
+.home .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);margin-top:10px}
+.home h1{font-size:clamp(28px,4.4vw,40px);font-weight:500;max-width:22ch;line-height:1.1}
+.home .lead{color:var(--muted);max-width:56ch;margin:8px 0 0}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.path{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.path:hover{border-color:var(--gold);transform:translateY(-2px)}
+.path .t{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.05}
+.path .d{color:var(--muted);font-size:14.5px}
+.path ul{margin:4px 0 0;padding-left:18px;color:var(--fg);font-size:14px}
+.path .go{margin-top:auto;padding-top:10px;color:var(--gold-ink);font-weight:600}
+.path.pro{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.path.pro .d,.path.pro ul{color:color-mix(in srgb,var(--accent-fg) 82%,transparent)}
+.path.pro .go{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface-2);border-radius:12px;padding:14px 16px;font-size:14px;min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1E3A5F;font-weight:600;font-size:12.5px;margin-bottom:6px}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+
+/* Barre du catalogue */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-direction:column;gap:10px}
+.bar-top{display:flex;gap:12px;align-items:center}
+.bar-top .logo{font-size:26px;background:none;border:none;padding:0}
+.who{display:flex;gap:2px;background:var(--surface-2);border-radius:99px;padding:3px;margin-left:auto;flex:none}
+.who button{border:none;background:none;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.who button.on{background:var(--accent);color:var(--accent-fg);font-weight:500}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:0 14px;min-width:0}
+.search input{border:none;background:none;outline:none;padding:9px 0;width:100%;min-width:0}
+.search svg{width:16px;height:16px;color:var(--muted);flex:none}
+.row2{display:flex;gap:10px;align-items:center}
+.row2 .search{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip .c{opacity:.6;margin-left:5px;font-size:12px}
+.brands .chip{padding:4px 11px;font-size:12.5px;background:none}
+.brands .chip.on{background:var(--surface-2);color:var(--fg);border-color:var(--gold)}
+
+main{padding-block:20px 120px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-size:30px;font-weight:500}
+.sec-h span{color:var(--muted);font-size:13.5px}
+.banner{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:var(--surface-2);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+.banner b{font-weight:600}
+.banner .sep{width:1px;height:16px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ph{position:relative;aspect-ratio:5/4;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;padding:12px;width:100%;color:var(--gold-ink);text-align:center}
+.ph.cabine{background:var(--t-cabine)}.ph.boutique{background:var(--t-boutique)}.ph.essentiels{background:var(--t-essentiels)}.ph.techno{background:var(--t-techno)}
+.ph .mono{font-family:var(--display);font-style:italic;font-size:50px;line-height:1;opacity:.85}
+.ph .bn{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ph .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
+.pd .ph:has(.pimg){height:280px}
+.ph .rub{z-index:1;position:absolute;left:10px;top:10px;background:var(--surface);border-radius:99px;padding:2px 9px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.ph .more{z-index:1;position:absolute;right:10px;bottom:10px;font-size:11.5px;color:var(--fg);background:var(--surface);border-radius:99px;padding:2px 9px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.brand{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;min-height:1.4em}
+.name{font-family:var(--display);font-size:20px;line-height:1.15;font-weight:600;background:none;border:none;padding:0;text-align:left;overflow-wrap:anywhere}
+.cf{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.price small{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase;display:block}
+.stock{font-size:12px;color:var(--ok)}
+.stock.low{color:var(--warn)}
+.add{border:1px solid var(--accent);background:none;color:var(--fg);border-radius:99px;padding:8px 12px;font-weight:500;font-size:14px;width:100%}
+.add:hover{background:var(--accent);color:var(--accent-fg)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--accent);border-radius:99px;background:var(--accent);color:var(--accent-fg)}
+.qty button{border:none;background:none;color:inherit;width:38px;height:36px;font-size:19px;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty span{font-weight:600;font-variant-numeric:tabular-nums}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--display);font-size:24px;color:var(--fg);font-weight:600}
+
+/* Pied de page */
+.foot{background:var(--surface-2);border-top:1px solid var(--line)}
+.foot .wrap{padding-block:28px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.foot h3{font-size:21px;margin-bottom:6px}
+.foot p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
+.foot ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.foot ul b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.tel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tel b{font-size:16px;user-select:all}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px;font-size:12.5px}
+.link{border:none;background:none;padding:0;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+
+/* Barre « Ma commande » */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:0;pointer-events:none}
+.dock .wrap{display:flex;justify-content:center}
+.dock button{pointer-events:auto;display:flex;align-items:center;gap:14px;border:none;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:10px 12px 10px 20px;box-shadow:0 8px 28px rgba(20,32,48,.25);width:min(520px,100%);text-align:left}
+.dock .n{background:var(--gold);color:#1E3A5F;border-radius:99px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-weight:600;font-size:13px;padding:0 7px}
+.dock .l{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.dock .l b{font-weight:600}
+.dock .l span{font-size:12.5px;opacity:.8}
+.dock .go{background:color-mix(in srgb,var(--accent-fg) 14%,transparent);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+
+/* Panneaux */
+.scrim{position:fixed;inset:0;background:rgba(10,18,28,.5);z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);z-index:41;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:27px;font-weight:500}
+.x{border:none;background:none;font-size:28px;line-height:1;width:38px;height:38px;border-radius:50%;flex:none}
+.x:hover{background:var(--surface-2)}
+.sb{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:18px}
+.sf{padding:12px 18px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.blk h3{font-family:var(--body);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;margin-bottom:8px}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln:first-child{padding-top:0}
+.ln .t{flex:1;min-width:0}
+.ln .t b{display:block;font-weight:500;line-height:1.3}
+.ln .t span{font-size:12.5px;color:var(--muted)}
+.ln .qty{flex:none;background:none;color:var(--fg);border-color:var(--line)}
+.ln .qty button{width:32px;height:32px}
+.ln .qty span{min-width:20px;text-align:center}
+.opts{display:grid;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt input{accent-color:var(--navy);margin:0;flex:none}
+.opt .t{flex:1;min-width:0}
+.opt .t small{display:block;color:var(--muted);font-size:12.5px}
+.opt b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.form input,.form textarea{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;font-size:15px;width:100%;min-width:0}
+.form textarea{min-height:64px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.form input.bad{border-color:var(--warn)}
+.tot{display:grid;gap:4px;font-size:14.5px}
+.tot div{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.tot .g{font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.tot .g b{font-family:var(--display);font-size:25px;font-weight:600}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;border-radius:99px;padding:13px;font-weight:600;text-decoration:none;font-size:15.5px;border:none}
+.wa[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+.hint.warn{color:var(--warn)}
+.pd .ph{aspect-ratio:auto;height:150px;border-radius:12px}
+.pd .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.pd .desc{white-space:pre-line;font-size:14.5px;line-height:1.6;margin:0}
+.pd .name{font-size:28px;cursor:default}
+.cgv{font-size:13.5px;line-height:1.6;white-space:pre-line;color:var(--fg)}
+.done{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center;padding:30px 6px}
+.done .logo{font-size:40px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:99px;padding:9px 18px;font-size:14px;z-index:60;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+
+@media (max-width:760px){
+  .paths{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .name{font-size:17px}.cb{padding:10px 11px 12px}
+  .ph .mono{font-size:40px}
+  .sheet{top:auto;width:100%;max-height:94vh;border-radius:18px 18px 0 0;padding-left:env(safe-area-inset-left,0px)}
+  .who button{padding:6px 10px;font-size:12.5px}
+  .bar-top .logo{font-size:22px}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Inscription, statut pro, espace Caroline */
+.reg{padding-block:28px 40px;display:flex;flex-direction:column;gap:18px;max-width:640px}
+.reg .logo{font-size:34px}
+.reg h1{font-size:clamp(28px,4.4vw,38px);font-weight:500;line-height:1.1}
+.reg p{margin:0;color:var(--muted)}
+.reg .form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.reg .acts{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:99px;padding:13px 18px;font-weight:600;font-size:15.5px;background:var(--accent);color:var(--accent-fg);text-decoration:none}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line);font-weight:500}
+.btn.sm{padding:8px 14px;font-size:13.5px}
+.status{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;border:1px solid var(--line);background:var(--surface)}
+.status.wait{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
+.status.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.status .grow{flex:1;min-width:0}
+.status b{font-weight:600}
+.status .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.split{display:block;font-size:12px;color:var(--warn);margin-top:5px;text-align:center}
+.ln .split{text-align:right}
+.ask{font-size:13.5px;color:var(--gold-ink);font-weight:500}
+.owner-btn{border:1px dashed var(--gold);background:none;color:var(--gold-ink);border-radius:99px;padding:5px 11px;font-size:12.5px;flex:none}
+.pro-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pro-row .grow{flex:1;min-width:0}
+.pro-row b{font-weight:500;display:block}
+.pro-row span{font-size:12.5px;color:var(--muted);display:block;overflow-wrap:anywhere}
+.pro-row .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:500}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.pill.off{background:var(--surface-2);color:var(--muted)}
+.linkbox{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;user-select:all}
+.form textarea.big{min-height:120px}
+</style>
+
+<section id="home" class="wrap home" hidden>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div class="logo">Douce Heure <span>&amp; co</span></div><div class="k">Boutique en ligne · Sénégal</div></div><button class="owner-btn" type="button" data-owner hidden>Espace Caroline</button></div>
+  <div><h1>Vos produits de soin, choisis avec une professionnelle.</h1>
+  <p class="lead">Phytomer, Bloomea, Fille au Pluriel, Pur Eden et nos essentiels cabine. Choisissez vos produits, envoyez votre commande sur WhatsApp : je vous réponds personnellement.</p></div>
+  <div class="paths">
+    <button class="path" type="button" data-who="part"><span class="t">Je suis une particulière</span><span class="d">Soins visage et corps à utiliser chez vous.</span><ul><li>Prix public affiché</li><li>Conseil personnalisé sur WhatsApp</li></ul><span class="go">Voir les soins →</span></button>
+    <button class="path pro" type="button" data-who="pro"><span class="t">Je suis une professionnelle</span><span class="d">Instituts, spas, hôtels, esthéticiennes.</span><ul><li>Prix professionnels après validation de votre accès</li><li>Produits cabine, revente, essentiels, technologies</li><li>Quantités au choix, selon le stock</li></ul><span class="go">Demander mon accès pro →</span></button>
+  </div>
+  <ol class="steps">
+    <li><b>Présentez-vous</b><span>Nom, téléphone, e-mail. Une seule fois.</span></li>
+    <li><b>Choisissez</b><span>Ajoutez vos produits et les quantités.</span></li>
+    <li><b>Envoyez</b><span>Votre commande part sur WhatsApp, prête à envoyer.</span></li>
+    <li><b>Je confirme</b><span>Disponibilité, total, paiement et livraison.</span></li>
+  </ol>
+</section>
+
+<section id="reg" class="wrap reg" hidden></section>
+
+<div class="bar" id="bar" hidden><div class="wrap">
+  <div class="bar-top">
+    <button class="logo" type="button" id="to-home" aria-label="Retour à l'accueil">Douce Heure <span>&amp; co</span></button>
+    <button class="owner-btn" type="button" data-owner hidden style="margin-left:auto">Espace Caroline</button>
+    <div class="who" role="group" aria-label="Je suis"><button type="button" data-who="part">Particulière</button><button type="button" data-who="pro">Pro</button></div>
+  </div>
+  <div class="row2"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Produit, marque, référence…" aria-label="Rechercher"></label></div>
+  <div class="chips" id="rubs" role="tablist" aria-label="Rubriques"></div>
+  <div class="chips brands" id="brands" aria-label="Marques"></div>
+</div></div>
+
+<main class="wrap" id="main" hidden></main>
+
+<footer class="foot" id="foot"><div class="wrap">
+  <div><h3>Une question ?</h3><p>Je vous conseille sur le choix des produits, des quantités ou d'une technologie.</p><div class="tel"><b id="wa-num"></b><button class="mini" type="button" id="copy-num">Copier</button><a class="mini" id="wa-direct" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+  <div><h3>Livraison &amp; retrait</h3><ul id="ship-list"></ul></div>
+  <div><h3>Paiement</h3><p>Wave, Orange Money, virement bancaire ou espèces au retrait. Le paiement se fait après ma confirmation de votre commande.</p><button class="link" type="button" id="open-cgv">Conditions générales de vente</button></div>
+  <div class="legal" id="legal"></div>
+</div></footer>
+
+<div class="dock" id="dock" hidden><div class="wrap"><button type="button" id="open-cart"><span class="n" id="dock-n">0</span><span class="l"><b>Ma commande</b><span id="dock-t"></span></span><span class="go">Voir et envoyer</span></button></div></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sh"><h2 id="sheet-title"></h2><button class="x" type="button" id="close-sheet" aria-label="Fermer">×</button></div>
+  <div class="sb" id="sheet-body"></div>
+  <div class="sf" id="sheet-foot"></div>
+</aside>
+
+<script id="shop-data" type="application/json">{"wa":"221781913713","url":"https://douceheureandco.github.io/boutique/","trigger":"trig_01MpWCSRvboWYBJmFnCdqXBf","updated":"2026-11-30","products":[{"id":"v0h0261w4wn","ref":"PFSVV351","name":"Sublime Nuit Baume Lissant rénovateur de peau","brand":"Phytomer","rub":"boutique","aud":"tous","part":72285,"stock":5,"desc":"Ce baume micro-exfoliant agit comme un peeling doux tout au long de la nuit. Sa texture réconfortante associe des AHAs aux propriétés resurfaçantes à de l’Huile de Criste Marine reconnue pour son action lissante.","img":"photos/ffb53b8baacd02b78e92ae625e118801.jpg"},{"id":"p1c2w9jw4vv","ref":"PPGIF0099","name":"Pochons à rayures x10","brand":"Phytomer","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/996ab5a9ded0e77c9bb00345b357b621.jpg"},{"id":"zkmt0afw4w7","ref":"PFSVV614","name":"Revelation Lumiere - Masque clarté force minérale - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":34203,"stock":3,"desc":"Un masque-crème onctueux qui redonne à la peau sa luminosité et sa vitalité originelles. Le teint est incroyablement unifié et radieux. L'Oligomer® reminéralise la peau pour la recharger en énergie.","img":"photos/7172e970026bec720d8c9e8097efbb6e.jpg"},{"id":"8pnr3jjw4x0","ref":"000314","name":"Gant Kessa","brand":"Pur Eden","rub":"essentiels","aud":"tous","part":6900,"stock":2,"desc":"","img":"photos/e31e8e9ce9a9e943327512405f83597b.jpg"},{"id":"k3iqj07w4x4","ref":"000578","name":"Emolient","brand":"Manucurist","rub":"boutique","aud":"tous","part":10200,"stock":1,"desc":"L'Émollient Efficace est un produit très efficace pour adoucir et repousser les cuticules, assurant un lit d'ongle propre et une meilleure adhérence du vernis.","img":"photos/47700edc49cf86b730e49c30c4547631.jpg"},{"id":"dt7hijjw4x1","ref":"000006","name":"Appareil séche vernis","brand":"Touch Beauty","rub":"techno","aud":"pro","part":0,"stock":1,"desc":"Sèche ventilateur avec lampe LED. Idéal pour le vernis simple.","img":"photos/3f923d06383e6e32aafaa166a42ad75e.jpg"},{"id":"pqb85iow4x0","ref":"000270","name":"Huile corps et cheveux solaire SPF30","brand":"Pur Eden","rub":"essentiels","aud":"tous","part":15000,"stock":2,"desc":"","img":"photos/181f35dc36d007a1f7a3863c450ae7fd.jpg"},{"id":"6fult2hw4w8","ref":"000380","name":"Micro Brosse pour les yeux - 100","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/ee45f39612ef73aadf10001535eff642.jpg"},{"id":"2h7o61ow4wx","ref":"000261","name":"Lotion Pré Dépil Vanille Argan","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"Nettoyante : élimine les impuretés pour une adhérence optimale des produits d’épilation.\nApaisante : enrichie en extrait de vanille bio, elle calme et adoucit la peau, idéale avant l’épilation.\nHydratante et régénérante : l’huile d’argan hydrate la peau en profondeur, la rendant souple et confortable.\nUniverselle et sans parfum : convient au visage et au corps, adaptée à tous les types de peaux, même les plus sensibles","img":"photos/f6f9c1878b24c8a9824f8f84ba4f140c.jpg"},{"id":"st3f4k2w4wo","ref":"PFSCV060","name":"Gommage Corps Crémeux à l'oligomer et aux deux sables - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":37665,"stock":9,"desc":"Cette crème de gommage corps aux sables blond et noir offre tous les bienfaits de l'OLIGOMER®, le concentré d'eau de mer riche en minéraux et oligoéléments.","img":"photos/e23909be56bc67abc7986e600ca1bb85.jpg"},{"id":"ftygiylw4w5","ref":"000029","name":"Eau émolliente LCN","brand":"Novi Pro","rub":"essentiels","aud":"tous","part":36000,"stock":3,"desc":"Ramollit les cuticules et les petites peaux mortes autour de l'ongle pour un contour net et soigné.","img":"photos/fc2aed4b85b352921723cd99e56b03d5.jpg"},{"id":"xawe63kw4wy","ref":"000136","name":"Collerettes de propreté","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"Contenu : sachet de 100 collerettes\nCouleur : Rose à pois blanc avec l’annotation “I love Fille au Pluriel”\nTaille universelle : compatibles avec tous les appareils à cire.\nProtection efficace : empêche les coulures et garde votre chauffe-cire propre plus longtemps.\nInstallation rapide : se place facilement autour de l’ouverture de l’appareil.\nDesign exclusif : une touche girly dans votre espace de travail","img":"photos/3b7b223875536bbb03d09e22fba0373b.jpg"},{"id":"4ok3vw6w4wu","ref":"000099","name":"Blister Soin anti-age","brand":"Pur Eden","rub":"cabine","aud":"pro","part":0,"stock":18,"desc":"SOINS VISAGE EN AMPOULES MONODOSES\nUNE SIGNATURE OLFACTIVE\nL’aroma en entrée et sortie de soi\nULTRA SENSORIEL\nLe bienfait des huiles essentielles sur la peau et le bien-être\nULTRA PRATIQUE\nLa juste dose de produit, gestion facile de votre stock\nULTRA HYGIÉNIQUE\nPas de gestion de vrac\nULTRA NOMADE\nPour l’esthéticienne à domicile ou pour prendre juste le nécessaire en cabine !","img":"photos/008546e8cb7e6266febcd58fa444ab72.jpg"},{"id":"uemw81vw4x3","ref":"PFSVP048","name":"Hydra Originel - 100 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Une formule naturelle et efficace.\n- Haute-naturalité avec 97% d'ingrédients d'origine naturelle\n- Efficacité renforcée avec une formule enrichie en huile d’Algue Tisseuse qui fortifie le film hydro-lipidique pour une hydratation intense et durable.\nLa Crème Hydra Originel offre une expérience sensorielle optimale, grâce à sa texture fondante et légère, et à son parfum marin délicat aux notes fraiches et florales.","img":"photos/53358537172d6a95a625efb3922a5a48.jpg"},{"id":"zmoftd7w4wa","ref":"PFSVV853","name":"Age Optimal - Soin Lissant Rides Visage et Yeux - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":46377,"stock":3,"desc":"Ce soin hydratant perfecteur de jeunesse visage et yeux, hydrate immédiatement la peau et lisse visiblement les rides jour après jour.\nEn 1 mois*, les marques de fatigue s’estompent, la peau retrouve tonus et vitalité, elle paraît plus jeune.","img":"photos/577deb199a1dbf0ce73874fdbf379237.jpg"},{"id":"u5d07dzw4w7","ref":"PFSVV617","name":"Revelation Lumiere - Crème teintée - tâches - rides 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":60262,"stock":3,"desc":"Cette crème fine et délicate mise sur un cocktail d’ingrédients marins pour atteindre une triple performance teint, taches et rides. Elle illumine instantanément le teint et lisse les rides en 1 mois. Jour après jour, elle réduit les taches pigmentaires et révèle une peau visiblement plus jeune et plus lumineuse.","img":"photos/8cf4ba3c4a799adb6a0527aa040b92ab.jpg"},{"id":"65oslktw4w6","ref":"PFSVV124","name":"Eau Marine- Lotion Tonique - 250 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":29296,"stock":3,"desc":"Ce tonique purifie et rafraîchit l'épiderme. Il laisse la peau nette, fraîche et tonifiée."},{"id":"ngjotbgw4vv","ref":"PFSVP364","name":"Masque Plastifiant - Jeunesse Suprême - 400 g","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Masque Plastifiant Jeunesse Suprême (400 g) de Phytomer est un masque peel-off alginate professionnel conçu pour raffermir, lisser et illuminer les peaux matures ou fatiguées.","img":"photos/17c8525a2e5682846e8159dbb5f262e3.jpg"},{"id":"s20emdbw4ww","ref":"000251","name":"Charlotte non tissées blanche x50","brand":"","rub":"essentiels","aud":"tous","part":5600,"stock":6,"desc":"","img":"photos/aeb63aa0fb8c3821e90426dad838d2c0.jpg"},{"id":"np2jq44w4wy","ref":"000190","name":"Gants parrafine x100","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"Protection en plastique jetable pour les soins à base de paraffine.","img":"photos/e7dfc717162f25d485b925ee7d210351.jpg"},{"id":"pn9jgf4lbbh","ref":"PAMAT7505","name":"Bol Phytomer PM - 0","brand":"Phytomer","rub":"cabine","aud":"tous","part":22352,"stock":1,"desc":"","img":"photos/ec960e211a742a937bde1946d270a0de.jpg"},{"id":"injwi4jw4w9","ref":"PFSVV112","name":"Peeling Végétal aux enzymes naturelles - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":29522,"stock":9,"desc":"","img":"photos/1ea6f09f285efd3daec149544f0fe292.jpg"},{"id":"jygudj5w4wf","ref":"PFSOV169","name":"Sunactive - Crème solaire protectrice SPF30 - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":33135,"stock":7,"desc":"La Sunactive Crème Solaire Protectrice Taches - Signes de l'âge Haute Protection SPF30. Soin solaire 3-en-1 de 50 ml conçu pour le visage et le corps","img":"photos/bab3b166bbadd533278d9ffb822ff9a4.jpg"},{"id":"sabonbqw4wv","ref":"000213","name":"Bande non tissée x100","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":12,"desc":"","img":"photos/a65e5e186ad59f1ddf7ba3c8fd688b8e.jpg"},{"id":"ch4vlydw4wy","ref":"000030","name":"Huile Cuticule LCN - 8 ml","brand":"LCN","rub":"essentiels","aud":"tous","part":4800,"stock":3,"desc":"","img":"photos/a220ca73c1b24baaa4c11cc7e33fab02.jpg"},{"id":"44t08dxw4x2","ref":"000245","name":"Set de 4 pinces à épiler","brand":"","rub":"essentiels","aud":"tous","part":4800,"stock":1,"desc":"","img":"photos/30269445dc61b0e9bbb6fc81f8ec95f3.jpg"},{"id":"o9xk23jw4wu","ref":"000143","name":"Poupoupidou Cire avec bandes en pot - 880 g","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":12,"desc":"Texture : fluide, facile à appliquer\nCouleur : rose fuchsia translucide\nParfum : barbe à papa\nPolyvalente : zones étendues.\nIdéale pour toutes les peaux : formule sans colophane","img":"photos/90bd5079d04bc7b1b53baa0a88925149.jpg"},{"id":"bjupki7w4w7","ref":"PFSVV180","name":"Oligopur - Gel Nettoyant Purifiant - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":23705,"stock":2,"desc":"Ce gel doux et velouté développe une mousse légère qui nettoie, élimine les impuretés et réduit l'excès de sébum. La peau est plus fraîche, purifiée.","img":"photos/b7bd8bfd60671a7baefd657f43c8d44a.jpg"},{"id":"j710443w4w8","ref":"000204","name":"Pierre ponce","brand":"","rub":"essentiels","aud":"tous","part":3900,"stock":8,"desc":"","img":"photos/11c23a9ad94252815eea74977197ab69.jpg"},{"id":"qpu0r6aw4vv","ref":"000130","name":"Boite Embouts Visage (x30)","brand":"Bloomea","rub":"cabine","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/66e6b4fc8efac846c2f3e92b0992f099.jpg"},{"id":"79vcdu4w4w5","ref":"000023","name":"Bloc 4 faces","brand":"","rub":"essentiels","aud":"tous","part":4600,"stock":12,"desc":"","img":"photos/a87f64cf17cef488625ca69491872521.jpg"},{"id":"pyls9wgw4wv","ref":"000117","name":"Huile Post Epil","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":7,"desc":"99.5 % d’ingrédients d’origine naturelle\nDouble usage : avant pour protéger la peau, après pour l’apaiser.\nLaisse un fini doux et non gras\nParfum frais et léger\nFabriqué en France\nConditionnement : Flacon de 500 ml","img":"photos/2b501eb071d4693bdee63685f4174581.jpg"},{"id":"xb7oz9cw4wu","ref":"000025","name":"Lime","brand":"","rub":"essentiels","aud":"tous","part":1500,"stock":30,"desc":"","img":"photos/9cf4256ee8eba0760237257671fe6a81.jpg"},{"id":"tq23xgrw4wf","ref":"PFSVV304","name":"Rosee Soin - Huile régénérante Eclat - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":44817,"stock":10,"desc":"Rosée Soin, une huile sèche légère et confortable qui dépose sur la peau un parfum délicat de rose.\nEn 1 semaine, la peau est magnifiée : plus souple, revitalisée et nourrie. En 2 semaines, elle se métamorphose totalement : régénérée, réconfortée et idéalement hydratée.","img":"photos/39e1f3fac8e87e04d3103b39dae6de0b.jpg"},{"id":"p6j165jw4vv","ref":"PFSCP138","name":"Gommage Corps Tonifiant aux Cristaux de sels Marins - 450 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Riche en Oligomer® et sels marins, ce gommage tonique élimine les cellules mortes tout en apportant les sels minéraux et oligo-éléments indispensables à la vitalité de l'épiderme. La peau est infiniment douce, lisse et hydratée.","img":"photos/8e23ec174857a5817cb827773168e9ae.jpg"},{"id":"s31kkr8w4x4","ref":"000581","name":"Colle immédiate faux ongles","brand":"","rub":"essentiels","aud":"tous","part":4800,"stock":1,"desc":"","img":"photos/5668ec25052d426659b8a95c4c9be873.jpg"},{"id":"jfpctmt1r","ref":"000337","name":"Huile solaire corps & cheveux SPF30 - 100 ml","brand":"Pur Eden","rub":"boutique","aud":"tous","part":22000,"stock":3,"desc":"Cette huile corps et cheveux permet une protection optimale et prévient les signes de l’âge sans compromis sur la sensorialité, avec sa texture fine et délicatement parfumée.","img":"photos/89621d0a4747212884a5e367dbee2903.jpg"},{"id":"g36uwlew4wk","ref":"000220","name":"Rape anti callosités double face - doppelfusseile - Titania","brand":"Titania","rub":"essentiels","aud":"tous","part":8200,"stock":3,"desc":"","img":"photos/7015eb4a3cbd89ddc874ed168e8b2f95.jpg"},{"id":"2l8drorw4wg","ref":"PFESC157","name":"Echantillon - Oleocreme - Lait Corps Ultra Hydratant - 10x7 ml","brand":"Phytomer","rub":"essentiels","aud":"pro","part":0,"stock":9,"desc":""},{"id":"4d2vtsqw4x3","ref":"PFSVP361","name":"Gel Exfoliant Eclat Levres 50 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Conçu pour lisser, adoucir et raviver la couleur naturelle des lèvres.","img":"photos/1c452c074e4a5b1e2f6c1ddead6000ac.jpg"},{"id":"6widxp5w4w7","ref":"PFSVV101B","name":"Rosee Visage Lotion démaquillante tonique - 250 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":22521,"stock":6,"desc":"","img":"photos/9b7f4290024f8573d74996d4149af4aa.jpg"},{"id":"o71z5yjw4ww","ref":"000249","name":"Brosse pour les cils - tube","brand":"","rub":"boutique","aud":"tous","part":500,"stock":6,"desc":"","img":"photos/096eb49120d96e674f1331c21630c2ca.jpg"},{"id":"h7ubsscw4wh","ref":"PFSCV076","name":"Oligomer Sensation Bien Etre - Creme Corps Hydratante aux Oligo Elements - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":36221,"stock":6,"desc":"Oligomer : apport en oligo-éléments, fortifie l'épiderme, prévient des fatigues cellulaires, reminéralisant, revitalisant ; procure détente et remise en forme.","img":"photos/0a14677a645b49dbf6a72c7e0004ecea.jpg"},{"id":"sqtflskw4wf","ref":"PFSOV175","name":"Sunactive - Crème solaire protectrice SPF30 - 125 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":44817,"stock":9,"desc":"Crème solaire protectrice 3-en-1 conçue pour le visage et le corps.","img":"photos/1a6b182c551df77da9b40381aede6530.jpg"},{"id":"7qvznvxw4x0","ref":"PFSVP616","name":"Crème de Modelage Uniformisante - 100 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":2,"desc":"Conçu pour les professionnels de la beauté (instituts et spas) pour effectuer les modelages et massages du visage en cabine. Renforce intensément la luminosité et l'uniformité du teint. Agit directement sur la jeunesse visible de la peau en atténuant les irrégularités cutanées.","img":"photos/6459ba726c2e5b0e8a935f2a4195270c.jpg"},{"id":"psf6yqtw4wu","ref":"000133","name":"Charlotte jetable tissée - lot de 100","brand":"","rub":"essentiels","aud":"tous","part":5100,"stock":10,"desc":"","img":"photos/ca3a37157e75a45a8c6325a0d2dfe41a.jpg"},{"id":"7tn49kpw4x2","ref":"000120","name":"Chaussons","brand":"","rub":"essentiels","aud":"tous","part":9900,"stock":1,"desc":"","img":"photos/f716a7c9b7c0274e12bbffbe461397e9.jpg"},{"id":"bcorsnzw4wz","ref":"000580","name":"Colle faux ongles - Nail Glue","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"","img":"photos/391171335b582f6408d6332e8f8dbcb9.jpg"},{"id":"2gbsjltw4vv","ref":"000138","name":"Pince à épiler Crabe","brand":"Fille au Pluriel","rub":"essentiels","aud":"tous","part":8100,"stock":2,"desc":"","img":"photos/30081a62eaee107704e5a291371836e0.jpg"},{"id":"fctqo40w4wk","ref":"000219","name":"Rape fine pour pédicure double face Titania - essentials","brand":"Titania","rub":"essentiels","aud":"tous","part":3000,"stock":5,"desc":"","img":"photos/f1fcf1902ca74ac2cff94dd98121e923.jpg"},{"id":"4tvaneww4x0","ref":"000209","name":"Top Coat Max&More - 9 ml","brand":"Max & More","rub":"essentiels","aud":"tous","part":3200,"stock":2,"desc":"","img":"photos/30ff33f01c1d47983ad548b1d00174cb.jpg"},{"id":"wrlb5smw4x2","ref":"000176","name":"Refecto Cils 4.1 Rouge","brand":"Refecto","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"Teinture cils & sourcils","img":"photos/cf15d3324df668448c9ad3d76d28f262.jpg"},{"id":"7rn8jruw4x1","ref":"000005","name":"Coton carré 5x5","brand":"","rub":"essentiels","aud":"tous","part":7900,"stock":1,"desc":"","img":"photos/13aa8fa2eb828a76d84e6300ca6d3005.jpg"},{"id":"ilrl02hw4wk","ref":"000576","name":"Brosse à sec","brand":"","rub":"boutique","aud":"tous","part":5900,"stock":2,"desc":"","img":"photos/a485763884014bfa34bce3734f09688b.jpg"},{"id":"urcpvr5w4x1","ref":"000075","name":"Primor Too - 25gr","brand":"Bloomea","rub":"boutique","aud":"tous","part":21000,"stock":1,"desc":"Primor TOO garantit un nettoyage de la peau en profondeur en éliminant les résidus de pollution et de poussière qui n’ont pas été enlevés par Primor One.\n\nComposition : Extrait de Bardane (Nettoyant) + Niacinamide (Anti-âge et Anti-imperfection)\nTexture : Poudre qui se transforme en mousse\nFormat : à la maison (25g) / pour les soins cabine, en institut (100g)\nÀ la maison, Primo TOO s’utilise le matin et le soir, après Primor ONE.","img":"photos/ceeb6410ca013b38df7cf700d8913540.jpg"},{"id":"3y79ym3w4ww","ref":"000020","name":"Sachet de paraffine - 450 gr","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":6,"desc":"Parfum lavande","img":"photos/bd0fdf725e69a4292e450d8a1ec6bb46.jpg"},{"id":"lrd7cj9w4x1","ref":"000009","name":"Stérilisateur UV","brand":"","rub":"techno","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/d91a9cc65de6a4419165e78a20f49011.jpg"},{"id":"9z9lumhw4wx","ref":"PFSCP323","name":"Huile de Massage Suprême corps - Parfum Trésor des mers 500 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":5,"desc":"L'huile de massage Suprême corps 500ml est un soin professionnel conçu pour offrir une glisse idéale lors des massages tout en nourrissant intensément la peau.","img":"photos/81f959716199412daf6087c508eb37de.jpg"},{"id":"5a172f2w4wu","ref":"000140","name":"Mon homme Cire avec bandes en pot - 880 g","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":11,"desc":"Texture : crème\nCouleur : bleu pastel\nParfum : frais et vivifiant\nConvient aux zones larges : dos, torse, jambes, bras\nFormule douce pour la peau : sans colophane\nContenance : pot de 800 gr","img":"photos/0da13e327937ff828b31839d01363c08.jpg"},{"id":"fthfe7tw4wx","ref":"000114","name":"Jetable Homme - Lot de 100","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/3fc656c9a29ffe6db4f7ffbfd6fcef29.jpg"},{"id":"zo8y1ktw4ww","ref":"000197","name":"Remover Green flash - 100 ml","brand":"Manucurist","rub":"boutique","aud":"tous","part":11500,"stock":6,"desc":"Découvrez l'Dissolvant Doux Green Flash, 97% bio-sourcée, sans acétone, démaquille vos ongles en douceur pour dépose à la maison. Fabriqué en France.","img":"photos/526e55f4749e7c9ec6e33984b9e397d0.jpg"},{"id":"m2ff4fiw4wz","ref":"000071","name":"Hydra-Active Sérum 30 ml","brand":"Bloomea","rub":"boutique","aud":"tous","part":23250,"stock":2,"desc":"Ce sérum est un complexe marin, riche en algues marines et antioxydants. Il booste, répare et protège la peau.\n\nComposition : Algue rouge riche en minéraux (stimule la production naturelle d’acide hyaluronique) + Vitamine A & C (Anti-âge et Anti-oxydant)\nBénéfices : Booste l’anti-âge, Combat les agressions externes, Apporte vitalité et éclat au teint, Stimule la production d’acide hyaluronique.\nTexture : Fluide et légère.","img":"photos/a3848c1bca193a8bd47922d9eabc52a5.jpg"},{"id":"q9kgrzxw4x1","ref":"000109","name":"Blister Soin Eclat","brand":"Pur Eden","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"BLISTER SIGNATURE SOIN ECLAT 7 AMPOULES\n\n\n\nSOINS VISAGE EN AMPOULES MONODOSES\n\nUNE SIGNATURE OLFACTIVE\n\nL’aroma en entrée et sortie de soin\n\nULTRA SENSORIEL\n\nLe bienfait des huiles essentielles sur la peau et le bien-être\n\nULTRA PRATIQUE\n\nLa juste dose de produit, gestion facile de votre stock\n\nULTRA HYGIÉNIQUE\n\nPas de gestion de vrac\n\nULTRA NOMADE\n\n\n\nPour l’esthéticienne à domicile ou pour prendre juste le nécessaire en cabine !","img":"photos/620cec428afce9d541287dfda9700384.jpg"},{"id":"phy616p2","ref":"PFSVV110A","name":"Pionniere Xmf - Crème suprême riche jeunesse - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":70832,"stock":6,"desc":"","img":"photos/10aaf412f8593f36d1fa9babdf54a8f9.jpg"},{"id":"mmggzb4w4wu","ref":"000137","name":"Pince à épiler Biais","brand":"Fille au Pluriel","rub":"essentiels","aud":"tous","part":8100,"stock":20,"desc":"","img":"photos/e8b8a55eaadd6b8484d7af70c786e33e.jpg"},{"id":"3ti1fv2w4vv","ref":"PFSVV123","name":"Rosée Visage - Mousse Nettoyante Douceur","brand":"Phytomer","rub":"essentiels","aud":"tous","part":27011,"stock":3,"desc":"","img":"photos/901d658666622ce0abd239e86ae38198.jpg"},{"id":"mpmolqlw4wi","ref":"PFSCV088","name":"Oligomer Sensation Bien Etre - Brume Hydratante Visage Corps Cheveux - 100 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":32451,"stock":3,"desc":"Cette brume légère apporte fraîcheur et hydratation à la peau tout en lui offrant les bienfaits de l’OLIGOMER®, le concentré d’eau de mer riche en minéraux et oligo-éléments.","img":"photos/5d09ecc24e9b57b8c775662149f45877.jpg"},{"id":"cz56nsbw4w7","ref":"PFSVV118","name":"Scrub Marin Crème de gommage - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":32869,"stock":1,"desc":"Exfoliant onctueux conçu pour nettoyer, adoucir et raviver l'éclat du visage","img":"photos/124d0918cfe1180ef58da053143b390b.jpg"},{"id":"cyst34nw4w7","ref":"PFSVV336","name":"Expert Jeunesse Masque Lissant repulpant - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":37323,"stock":2,"desc":"Avec Expert Jeunesse Masque, Phytomer vient en aide aux peaux froissées, fatiguées et en manque d’éclat. Ce masque onctueux aux notes fraîches et florales mise sur la criste marine pour lisser visiblement les rides. En quelques minutes, la peau est défatiguée, plus lisse et plus rebondie. Jour après jour, le teint est plus lumineux, les rides et ridules sont atténuées pour un visage repulpé et parfaitement détendu.","img":"photos/c2df57869c29bf79e092291c3beefc4b.jpg"},{"id":"7qvg8khw4vv","ref":"000134","name":"Colle Rehaussement de cils et sourcils","brand":"Inzebox","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/4950df57e928a5711e5f43800c3d21e0.jpg"},{"id":"zne4q15w4wx","ref":"000088","name":"Crème soin intensif pieds","brand":"","rub":"essentiels","aud":"tous","part":8500,"stock":4,"desc":"","img":"photos/28cb1a0b8bd073aeabb2f9ba58fdaeff.jpg"},{"id":"ath9dvlw4wx","ref":"000010","name":"Feuille enveloppement plastique (x50)","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"Feuilles d'enveloppement individuelles, prédécoupées et pliées. Idéal pour les soins corps.","img":"photos/117013c71fc0f17f7079b511d44a07a3.jpg"},{"id":"s8cwxg8w4x2","ref":"000110","name":"LA Brume Parfumée","brand":"Novi Pro","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Harmonie aromatique pour éveiller les sens","img":"photos/8433c514b91f8a4938d260888df81624.jpg"},{"id":"uz71huxw4x4","ref":"000579","name":"Top Coat","brand":"Manucurist","rub":"boutique","aud":"tous","part":10200,"stock":1,"desc":"Un top coat qui apporte une tenue et une brillance exceptionnelle. Sa formule réagit aux UV naturels et accélère le séchage du vernis.","img":"photos/40eb81a6f400978c7f8ec2b91356b7de.jpg"},{"id":"684ngm7w4ww","ref":"000232","name":"KIT Manucure Brésilenne","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":7,"desc":"","img":"photos/5730a2650952fddf4490b04a664b6d20.jpg"},{"id":"m1nun0ww4wy","ref":"000115","name":"Nettoyant Chauffe Cire - 500 ml","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"Efficace : Dissout rapidement les traces de cire, même les plus tenaces.\nPolyvalent : Convient à diverses surfaces comme le vinyle, le plastique et le métal.\nPratique : Format spray de 500 ml pour une application simple et précise.\nAction rapide et sans effort\nIdéal pour un usage professionnel\nInodore et incolore","img":"photos/0281aabfd0179d2839a53492f87f7ba1.jpg"},{"id":"vdfn6c2w4w4","ref":"PFSVV107","name":"Souffle Marin Crème moussante Nettoyante - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":25758,"stock":1,"desc":"","img":"photos/ad2264e190f9e237516541b6851fcc31.jpg"},{"id":"c96u87bw4wz","ref":"000564","name":"Cire à épiler sans bandes Peach and Love","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"Texture : gel fluide\nCouleur : corail nacré aux reflets dorés\nParfum : fruité floral\nApplication : couches fines et homogènes pour un retrait facile et net\nZones : toutes les zones du corps; petites zones sensibles (visage, maillot, aisselles)  grandes zones (jambes, bras, torse, dos)\nContenance : sachet de 800 gr\nFormule : sans colophane, adaptée à tous les types de peau","img":"photos/6f33939cc4a5f8166252c510ef0f263f.jpg"},{"id":"wp23wezw4x1","ref":"000577","name":"Sérum complet ongles","brand":"Manucurist","rub":"boutique","aud":"tous","part":10200,"stock":2,"desc":"Le sérum idéal pour hydrater ongles et cuticules. Sa formule à base d'eau, enrichie en panthénol, châtaigne et glycérine, répare et renforce en profondeur.","img":"photos/96a86c5d4df1cb16fd9a4cfb59362cf2.jpg"},{"id":"bq23daww4x1","ref":"000074","name":"Primor Free - 25gr","brand":"Bloomea","rub":"boutique","aud":"tous","part":21000,"stock":1,"desc":"Primor FREE est un gommage enzymatique non agressif et respectueux de la peau. Il permet d’éliminer les cellules mortes à la surface de la peau et accélère le renouvellement cellulaire tout en douceur. Cette 3ème étape de la routine de nettoyage est indispensable pour permettre à la peau de recevoir tous les bienfaits des soins.\n\nComposition : Primor Free contient des enzymes naturelles pour une exfoliation très douce sans abrasion. Complexe enzymatique de papaïne (stimule le renouvellement cellulaire) + Extrait d’Ananas (éclaircit le teint).\nTexture : Poudre qui se transforme en mousse, en émulsionnant au contact de l’eau.\nFormat : à la maison (25g)\nA la maison, vous pouvez utiliser Primor FREE plusieurs fois par semaine selon les besoins.","img":"photos/cdd42dbee4bcd28518d239945c18ec5e.jpg"},{"id":"cf087tgw4vv","ref":"PFSCP004","name":"Multi-Exfoliant Satinant - 450 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Le Phytomer Multi-Exfoliant Satinant (450 ml) est un soin professionnel fluide et crémeux sans rinçage qui assure une multi exfoliation haute performance du corps.","img":"photos/38b453aac07225fe33885ad5fec01977.jpg"},{"id":"l2oiytbw4x2","ref":"000241","name":"Chauffe-pot Elégance 800 Xanitalia 1","brand":"","rub":"techno","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/78a972e653ccb01d93e361c49c1b9230.jpg"},{"id":"765sdqcw4wf","ref":"PFSVV139","name":"Citadine Crème Sorbet Visage et Yeux - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":64032,"stock":2,"desc":"Cette crème 2-en-1, visage et yeux, protège et répare la peau des dégâts causés par la pollution urbaine : déshydratation, signes de fatigue, taches pigmentaires, teint terne. Sa texture sorbet rafraîchissante hydrate intensément la peau et lui redonne toute sa fraîcheur. Jour après jour, les signes de fatigue s’effacent, le teint est plus homogène et les taches sont moins visibles.","img":"photos/8062838d8bddf68c2cd02816fbcfed11.jpg"},{"id":"70t12ypw4vv","ref":"000094","name":"Primor One - 100 ml","brand":"Bloomea","rub":"boutique","aud":"tous","part":21000,"stock":1,"desc":"Primor ONE est la 1ère étape essentielle pour garantir l’élimination des corps gras du maquillage et la régulation de l’excès de sébum.\n\nComposition : Huile de jojoba (effet Dégraissant) + Eau de bleuet (Décongestionnant)\nTexture : Gel onctueux qui se transforme en huile, puis en lait au contact de l’eau\nFormat : pour la maison (100 ml) / pour les soins en cabine (200ml)\nÀ la maison, utilisez Primor ONE matin et soir, comme toute 1ère étape dans votre routine.","img":"photos/40072f919b7751232bb009e36450ea03.jpg"},{"id":"s66odzlw4vv","ref":"000126","name":"Crème Hydra Age Hydratante - 50 ml","brand":"Bloomea","rub":"boutique","aud":"tous","part":32000,"stock":3,"desc":"Riche en collagène et élastine, cette crème redonne à la peau densité et élasticité, tout en douceur et confort. Cette crème visage est également adaptée pour le corps.\n\nComposition : Elastine et Collagène (élasticité, régénération cellulaire, résistance de la peau) + Acide hyaluronique (Hydratation)\nBénéfices : Prévient la déshydratation, Cible les signes visibles de l’âge, Restaure l’élasticité de la peau, Combat le relâchement cutané.\nTexture : Crème\nFormat : 50 ml\nÀ la maison, appliquez matin et soir par petites touches sur l’ensemble du visage, cou, décolleté et massez.","img":"photos/51a29f77d9ea0b8d9fca9038d63bf211.jpg"},{"id":"jrn1ic7w4x0","ref":"000208","name":"Huile cuticule Max&More - 9 ml","brand":"Max & More","rub":"essentiels","aud":"tous","part":3200,"stock":2,"desc":"","img":"photos/62be0fab66f073fbb62c510d0250582a.jpg"},{"id":"b4rq51cw4vv","ref":"PFSCV317","name":"Celluli Attack Concentre Zones Rebelles - 100 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":60111,"stock":1,"desc":"Celluli Attack Concentré zones rebelles - 100ml","img":"photos/187e67192e830b889b9cf36dbdc7087a.jpg"},{"id":"y0tejffw4x1","ref":"000080","name":"Recharges râpes (10)","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/00f1ff15354feb621de1eb02c79deb76.jpg"},{"id":"ltugzgkw4wz","ref":"000004","name":"Loosener - 500 ml","brand":"LCN","rub":"essentiels","aud":"tous","part":25600,"stock":2,"desc":"Pour le retrait des ongles en acrylique et du semi-permanent.","img":"photos/7c18596044ba2cebe755c3c5b50d5791.jpg"},{"id":"ulbcrd8w4x3","ref":"PFSVP365","name":"Lotion aux Sucres Marins Jeunesse","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Une lotion concentrée au sucre marin conçue pour activer et optimiser les masques plastifiants, pour une peau plus lisse, plus ferme et plus éclatante.\n\nAssociée au Masque Plastifiant Jeunesse Suprême , la lotion transforme le mélange en une texture lisse et malléable qui adhère parfaitement à la peau, optimisant ainsi la diffusion des actifs. Au fur et à mesure que le masque sèche, il crée un effet tenseur et remodelant qui contribue à affiner le grain de peau, à lisser visiblement les rides et à améliorer la fermeté générale .","img":"photos/5406c8eecd9eeb74f2c741c889acc291.jpg"},{"id":"drs7tohw4w7","ref":"000055","name":"Protection Coussin Visage","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/dd88d08094d5197e3d62d2eb74a6597f.jpg"},{"id":"u1q69q4w4wz","ref":"000142","name":"Pot vide métal 800 ml","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/13b97e966d3346aee5017d0ac33b62bf.jpg"},{"id":"c929vd5w4w5","ref":"000024","name":"Bloc Blanc","brand":"","rub":"essentiels","aud":"tous","part":1500,"stock":16,"desc":"","img":"photos/5ee27f3fde00d221f4cbdf92c7621bd1.jpg"},{"id":"9ta6u72w4x1","ref":"000572","name":"Cooling - Aloe Vera","brand":"Zenova","rub":"essentiels","aud":"tous","part":4500,"stock":2,"desc":"","img":"photos/04de9c2f8f80884e86f8f249d2e5df8d.jpg"},{"id":"i6kct26w4w9","ref":"PFSVV149","name":"Oligo 6 - Concentré Marin aux vitamines prébiotiques et oligo-éléments 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":57066,"stock":3,"desc":"Cette gelée hydratante au parfum d’embruns est l’alliée idéale des peaux fatiguées et des teints en manque d’éclat. Elle leur offre tous les bienfaits des vitamines : dérivé de vitamine C, provitamine B5, vitamines B3 et E, du complexe prébiotique Phytomer et de l’OLIGOMER®, le concentré d’eau de mer riche en minéraux et oligo-éléments.","img":"photos/83ed55126120b2c7cfafda24571a3b7d.jpg"},{"id":"ynfanoww4wv","ref":"000145","name":"Spatules Bois mini spéciales sourcils","brand":"Fille au Pluriel","rub":"essentiels","aud":"tous","part":2800,"stock":9,"desc":"","img":"photos/b34ebdf2b1d8140d4460c210bf7539f2.jpg"},{"id":"70pgsrxw4ww","ref":"000112","name":"String Jetable - Lot de 100","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":5,"desc":"","img":"photos/0952053df9b798d9bda9204c3fa959c5.jpg"},{"id":"tf9f8x9w4wx","ref":"000018","name":"Quick Dry - Accélérateur séchage vernis - LCN 150 ml","brand":"LCN","rub":"boutique","aud":"tous","part":8100,"stock":3,"desc":"Accélérateur de séchage de vernis","img":"photos/ec4c56f4b84e069039fe9aeb4f335925.jpg"},{"id":"w9qb2bvw4x3","ref":"000569","name":"Sous bottes presso - 50","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/ec9eeabcee7437acf5ea135a1a960fe5.jpg"},{"id":"dtke0xbw4wx","ref":"PFSCP187","name":"Baume de Massage Hydratant Oligomer 450 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":5,"desc":"Cette Crème fondante hydrate intensément la peau tout en l'enveloppant de son parfum bord de mer aux notes fraîches et aquatiques.","img":"photos/b8944e0b1f1407531e2e375ad6a8ba14.jpg"},{"id":"rfdrha2w4vu","ref":"000141","name":"Mon Homme Cire Pelable (crème) - 800gr","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":107,"desc":"Cire pastilles Mon Homme Fille au Pluriel 800gr - Cire pelable \"Nouvelle génération\"\n\nToute en douceur pour votre peau, elle est sans colophane - Parfum épicé frais - Texture crème - Couleur bleue - Très souple - Grand confort d'utilisation - S'applique en couches fines - Faible adhérence à la peau - Forte accroche aux poils - Tous poils, toutes zones même sensibles.","img":"photos/0fcf1c4edda904db5ff2bd6f5310a4ac.jpg"},{"id":"s9utjkqw4w8","ref":"000379","name":"Body Oil with golden shimmer - 100 ml","brand":"","rub":"essentiels","aud":"tous","part":11700,"stock":2,"desc":"","img":"photos/bbf8772c7b51dc18a5ee5c9208324cb2.jpg"},{"id":"wnssnzcw4wv","ref":"000118","name":"Lait Acide post épil - 500 ml","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":10,"desc":"Apaisant : calme les irritations grâce à l’extrait d’avoine et de vanille.\nHydratant : restaure et maintient l’hydratation grâce à l’huile de jojoba, l’huile d’avocat et le squalane.\nPolyvalent : convient au visage et au corps, avec une texture légère et non grasse.","img":"photos/02c1f5396c1f7e6cde3f2657ae571040.jpg"},{"id":"ds3y4e9m3","ref":"PPGIF0125","name":"Sac week end Phytomer","brand":"Phytomer","rub":"boutique","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/e25905e5c39bb36db28096ed65e59bff.jpg"},{"id":"47fosf4w4ww","ref":"000135","name":"Cartouche de Cire Roll-On -100gr","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":53,"desc":"Formulée au Miel, elle est idéale pour tous les types de peaux. Convient pour épiler les jambes ou les bras. S'utilise exclusivement à l'aide d'un chauffe-cartouche. Format de 100ml.","img":"photos/556df516426f30253d15c4fd49f7c836.jpg"},{"id":"aqx9od0vr","ref":"PFSVV0012","name":"Flash regard - Masque Lissant Défatiguant - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":36550,"stock":12,"desc":"Réduit les marques de fatigue et booste l'hydratation. Texture crémeuse haute nutrition à l'effet frais défatigant et décongestionnant immédiat.","img":"photos/29dc32f60e53c351c2e074148e1d8733.jpg"},{"id":"m6mudykw4we","ref":"PFSVP106","name":"Eau Micellaire Solution démaquillante Yeux - 500 ml","brand":"Phytomer","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":""},{"id":"8kzryv2w4wu","ref":"000035","name":"Masque Pop UP","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":20,"desc":"","img":"photos/0ec85c397055444e6f63690985592272.jpg"},{"id":"ault26pw4w8","ref":"000381","name":"Pinces dépose vernis ongles - lot de 10","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":1,"desc":"","img":"photos/9b74f807cccdc82858a8536b2c53d99d.jpg"},{"id":"6o9hnslw4w7","ref":"PFSVV188","name":"Oligopur Gel ciblé imperfections - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":25909,"stock":2,"desc":"Asséchant et correcteur, ce gel agit avec précision sur les imperfections. Il améliore rapidement l'aspect de la peau et évite les marques.","img":"photos/0ceaaf42219eb22c19a9963b9f518922.jpg"},{"id":"md8frtrw4wy","ref":"000191","name":"Chaussons parrafine x100","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":3,"desc":"Protection jetable en plastique pour les soins à base de paraffine.","img":"photos/9fe6f48e22c2d4a24025a1a5c023daad.jpg"},{"id":"nfwfafmw4vv","ref":"PFSVP126","name":"Rosee Glow - Crème repulpante vitaminée éclat - 100 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":2,"desc":"APRÈS 1 SOIN ROSÉE GLOW EN CABINE & 14 JOURS D'APPLICATION DE LA CRÈME*. Pour plus de 9 femmes sur 10 : - Peau plus rebondie. - Peau profondément hydratée.","img":"photos/5514fa1026cf10e73fb76084aad32d41.jpg"},{"id":"dot0293w4wv","ref":"PFSVP138A","name":"Masque Reconfortant Douceur - 170gr","brand":"Phytomer","rub":"essentiels","aud":"pro","part":0,"stock":8,"desc":"Masque professionnel conçu pour le soin en cabine et le confort des peaux sensibles ou réactives.","img":"photos/92e9d27efea6679bc9728d99c6f298ec.jpg"},{"id":"68pqgglw4wy","ref":"PFSCP159","name":"Oleocreme - Soin des Mains Haute Nutrition - 250 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":3,"desc":"Cette crème riche et soyeuse au parfum frais et vitaminé protège, adoucit et soulage les mains sèches et abîmées. Intégrant un duo d’huiles marines anti-dessèchement, elle révèle des mains parfaites : intensément nourries, hydratées, réconfortées et mieux protégées des agressions extérieures.","img":"photos/d53687d5c469cdece2d6354d219e9e6b.jpg"},{"id":"y9qn9mow4x0","ref":"000233","name":"KIT Pédicure Brésilienne","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"1 paire de chaussettes\n1 lime\n1 bâtonnet pédicure","img":"photos/1750278874bcd8c0c72b1592fda26921.jpg"},{"id":"izefezzw4wy","ref":"PFSVP602","name":"Cyfolia Scrub - Crème Exfoliante Eclat Bio Organic - 150 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":3,"desc":"La Crème Exfoliante Éclat, parsemée de particules exfoliantes naturelles de noix d’argan bio et de pépins de grenade bio, exfolie la peau tout en douceur. Sa texture crémeuse lui apporte confort et l’enveloppe d’accords frais et végétaux d’aloé véra, de rose et de bois de cèdre réhaussés par une note épicée autour des baies de poivre rose. Jour après jour, la peau est visiblement plus lisse, plus douce et plus lumineuse."},{"id":"hqph3cqw4wf","ref":"PFSVV818","name":"Rasage Perfect Masque A Raser - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":21802,"stock":3,"desc":"Un produit très pratique et original qui s'utilise en mousse à raser et en masque. Il assure au rasoir une glisse parfaite en limitant toute irritation pour un rasage tout en douceur.","img":"photos/169eada2db5d528646b1aa5b68fd4878.jpg"},{"id":"yo4on6xw4wz","ref":"000015","name":"Finish Cleanner 100 ml - LCN","brand":"LCN","rub":"essentiels","aud":"tous","part":11150,"stock":2,"desc":"A utiliser à la fin d'une pose pour dégraisser. Rendu et finition parfaite.","img":"photos/9b1aa2b91f9dde45ae19e89c673ed3d9.jpg"},{"id":"z8hxmkcw4w5","ref":"000360","name":"crème solaire FPS 50 - 10 ml","brand":"Zenova","rub":"boutique","aud":"tous","part":8600,"stock":13,"desc":"","img":"photos/ba740e4e5ff738a71920d7a534472411.jpg"},{"id":"kt2nlgiw4wz","ref":"000104","name":"Refecto Cils 1 Noir Profond","brand":"Refecto","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"Teinture pour les cils & sourcils","img":"photos/46567d0da8e4dd48a9f58439361b0729.jpg"},{"id":"6tvg7a3w4wx","ref":"000021","name":"Râpe pour les pieds","brand":"","rub":"essentiels","aud":"tous","part":7500,"stock":4,"desc":"","img":"photos/58e334e849d0f6011c67a93910411266.jpg"},{"id":"vhapbrfw4wk","ref":"000575","name":"Rape fine pour pédicure double face en set Titania - Fussfeilen","brand":"Titania","rub":"essentiels","aud":"tous","part":4400,"stock":4,"desc":"","img":"photos/21c463a6b822fba9a99a670c4fee9663.jpg"},{"id":"kg8bon9w4x3","ref":"PFSVP345","name":"Masque Lissant Tenseur - Plastifiant à la Criste Marine - 500 g","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Conçu pour raffermir, lisser et illuminer la peau.","img":"photos/081b2138b4e9675d04ba874ee1c8a49a.jpg"},{"id":"lb5bt8rw4wx","ref":"000022","name":"Repousse cuticule en plastique","brand":"","rub":"essentiels","aud":"tous","part":770,"stock":4,"desc":"","img":"photos/1a9aa9694955cee2b9f88b780e4c34d6.jpg"},{"id":"de2361mlbbg","ref":"PFSVP194","name":"Oligopur Jeunesse Creme Ciblee Pores - - 100Mlt","brand":"Phytomer","rub":"cabine","aud":"tous","part":47975,"stock":1,"desc":"","img":"photos/def3705cc5c76aad1a348a79dcb766c0.jpg"},{"id":"kueyyr5w4x4","ref":"000574","name":"Appareil Chauffe Huile - Jojocosmo","brand":"","rub":"techno","aud":"pro","part":0,"stock":1,"desc":"Sa technologie de chauffage rapide à 360° garantit que l'huile atteint 65 °C en 20 minutes, avec une perte de chaleur minimale pendant le fonctionnement.","img":"photos/0ea63eded9b29b50b0a272447816fe0c.jpg"},{"id":"9z5q6l6w4w5","ref":"000095","name":"Bandeaux faciaux (x100)","brand":"","rub":"essentiels","aud":"tous","part":22000,"stock":2,"desc":"","img":"photos/53195acfd460e9b4f61cd503bb29beb6.jpg"},{"id":"dgf8vrzw4x0","ref":"000198","name":"Magic Remover - Tip Off - 15 ml","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/0e9f90aea6a6ef05269f838869c257bd.jpg"},{"id":"c6vqbtgw4vv","ref":"000076","name":"Ze Botox Kératine Soin","brand":"","rub":"essentiels","aud":"tous","part":43700,"stock":1,"desc":"","img":"photos/640dd05e07e9284e98cdd2af92b348e9.jpg"},{"id":"brougyflbbh","ref":"PFESV194","name":"Echantillon Oligopur Jeunesse Creme - 0","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":""},{"id":"tk46sjdw4wv","ref":"000091","name":"Roll on stop in - 20 ml","brand":"Fille au Pluriel","rub":"boutique","aud":"tous","part":4900,"stock":10,"desc":"Flacon roll-on de 20 ml, conçu pour une application simple, rapide et précise.\nFormule à base d’acide salicylique, connue pour stimuler le renouvellement cutané et prévenir l’apparition de poils sous-cutanés.\nSon embout roll-on permet de cibler efficacement les zones concernées.","img":"photos/ac67489e3d5838a741b30d76033b054b.jpg"},{"id":"l2ttjqww4wv","ref":"000214","name":"Mousse post épilations","brand":"Fille au Pluriel","rub":"essentiels","aud":"pro","part":0,"stock":6,"desc":"Apaise, calme et régénère la peau après l'épilation.\nFormule unique, enrichie en actifs naturels, agit efficacement pour réduire les rougeurs, les irritations et l'inconfort cutané.","img":"photos/a3c8f6fc57ff888a254922e8a202665f.jpg"},{"id":"4wtrmr6w4wa","ref":"PFSCV157","name":"Oleocreme - Lait Corps Ultra Hydratant - 250 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":34052,"stock":2,"desc":"Alliance parfaite entre le confort d’une crème et la légèreté d’un lait. Sa formule « anti-soif » gorgée en actifs hydratants et relipidants permet d’hydrater la peau du matin jusqu’au soir.\nJour après jour, la peau est nourrie et visiblement repulpée, elle reste hydratée plus longtemps.","img":"photos/8836411fb4dd32a8145ad26af924b708.jpg"},{"id":"7us0ulcw4wv","ref":"000014","name":"Remover - Wrap Alu (x100)","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":8,"desc":"","img":"photos/ca48990676117a9571a11b7915afee50.jpg"},{"id":"45bqpwvw4w7","ref":"PFOVV330","name":"Oligoforce Advanced - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":66961,"stock":2,"desc":"Oligoforce Advanced réunit dans une micro-émulsion 2 actifs marins phares : le concentré d’eau de mer Oligomer® et la micro-algue bleue Eternelle Marine pour lutter contre les taches et les rides. Sa texture riche, qui allie le confort d’une huile et l’efficacité d’un sérum, enveloppe la peau de lumière tout en lui délivrant une hydratation intense. Jour après jour, la peau est rayonnante, les taches sont estompées et les rides sont lissées.","img":"photos/c2c800e99167d972efbf206570e49576.jpg"},{"id":"2km62spw4x0","ref":"000243","name":"Charlotte non tissée noire x100","brand":"","rub":"essentiels","aud":"pro","part":0,"stock":2,"desc":"","img":"photos/66e407d48cfd1cb726825d2b86e78f2e.jpg"},{"id":"t3xzsfzw4wu","ref":"000144","name":"Poupoupidou Cire Pelable (gel) - 800gr","brand":"Fille au Pluriel","rub":"cabine","aud":"pro","part":0,"stock":32,"desc":"- Texture gel - Couleur rose fuchsia translucide - parfum barbe à papa\n\nLes cires de la gamme Nouvelle Génération sont conçues pour l'épilation de toutes les parties du corps :\n\nEn petites bandes : petites zones (maillot, aisselles, visage…)\nEn longues bandes :  jambes, bras, dos, torse…\n     Comment utiliser les cires de la gamme Nouvelle Génération ?\n\nAppliquer dans le sens du poil\nFaire des bandes fines et homogènes sans former des bourrelets sur les côtés\nAttendre que les bandes soient bien sèches avant de les retirer\nPour gagner du temps faire plusieurs bandes à la fois\nPour épiler les grandes zones (jambes, bras, torses, dos) effectuer des longues bandes en couches très fines\nRetirer dans le sens inverse du poil","img":"photos/93412af4b808f35a00e9eb56342a20b8.jpg"},{"id":"rk81citw4w5","ref":"PFSVV194","name":"Oligopur Jeunesse Creme Ciblee Pores - Imperfections - Rides - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":72285,"stock":14,"desc":"Conçue pour les peaux mixtes à grasses, cette crème-en-gel légère associe deux ingrédients marins : le sucre Glycopur et le Corail Rouge pour une triple efficacité pores - imperfections - rides. Jour après jour, la peau est plus nette, les pores sont moins visibles, les imperfections sont atténuées et la peau est comme rajeunie.","img":"photos/1bf84376d9202b295ac9fafc981ef2fa.jpg"},{"id":"r62o26ww4wh","ref":"PFSVV383","name":"Oligopur Creme Controle Hydra Matifiante - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":34243,"stock":1,"desc":"Cette crème ultra-légère offre une matité durable et élimine les zones de brillance des peaux mixtes à grasses. Elle aide à retrouver une peau nette et parfaitement hydratée.","img":"photos/bd859d760651f582e1a7f054ae886a4c.jpg"},{"id":"hcq0r7ew4wa","ref":"PFSVP149A","name":"Oligo 6 - Concentré Marin aux Vitamines Probiotiques et Oligo Eléments - 50 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":1,"desc":"Cette gelée hydratante au parfum d’embruns est l’alliée idéale des peaux fatiguées et des teints en manque d’éclat. Elle leur offre tous les bienfaits des vitamines : dérivé de vitamine C, provitamine B5, vitamines B3 et E, du complexe prébiotique Phytomer et de l’OLIGOMER®, le concentré d’eau de mer riche en minéraux et oligo-éléments.","img":"photos/38d0afcb6bc57adca1fbb7bd01b38b51.jpg"},{"id":"pqe42thw4wx","ref":"000588","name":"Savons aux Algues - Soin nettoyant et gommant","brand":"Phytomer","rub":"boutique","aud":"tous","part":14000,"stock":4,"desc":"Savon exfoliant au parfum vivifiant qui gomme la peau en douceur et élimine les cellules mortes","img":"photos/5f74ccdefb615dff904b2a3e2de719c4.jpg"},{"id":"nsdujelw4wx","ref":"PFSVP385","name":"Sérum post extraction","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":4,"desc":"Le sérum post-extraction Oligopur est un sérum non comédogène qui purifie la peau en éliminant les impuretés restantes au fond des pores, apaise et calme la peau après l'extraction des points noirs, et procure un effet mat immédiat et durable.\n\n\nRecommandé pour : Tous types de peau.","img":"photos/8480e5031977c6740a5323d773f0e365.jpg"},{"id":"y9yspzxw4w8","ref":"000383","name":"Repousse cuticule en Acier","brand":"","rub":"essentiels","aud":"tous","part":5000,"stock":11,"desc":"","img":"photos/ef8f7729465b21d31025aa1dc8e9f977.jpg"},{"id":"bx6ky6sw4w9","ref":"PFSVV130","name":"Souffle Marin Sérum Oxygénant Energisant - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":41888,"stock":3,"desc":"Véritable bouffée d’air pur, ce sérum frais et léger offre les bienfaits du bord de mer. Il donne à la peau la sensation d’être purifiée et fortifiée face à la pollution quotidienne. Fini le voile terne, le teint est éclatant et vivifié. La peau respire à nouveau.","img":"photos/aac48a398ab45e64ab138a678736786e.jpg"},{"id":"37pcs6jw4wz","ref":"PFSVP118","name":"Scrub Marin Creme de Gommage - 150 ml","brand":"Phytomer","rub":"cabine","aud":"pro","part":0,"stock":3,"desc":"Ce gommage-crème onctueux nettoie et exfolie la peau pour révéler une peau plus nette et plus douce.\nAu fil des utilisations, le grain de peau est affiné et le teint est éclatant.","img":"photos/2f281ad3c4c116b1f6c75e4905598177.jpg"},{"id":"1j497ycgz","ref":"PPBOI0022","name":"Boite cadeau générique","brand":"Phytomer","rub":"essentiels","aud":"pro","part":0,"stock":10,"desc":"","img":"photos/7a15b7f8756749f24f3faa5be17c98be.jpg"}],"photos":{"d20e06d28befb452082c5ef9a4285268":"photos/ffb53b8baacd02b78e92ae625e118801.jpg","7555bebaeacdf5aba141ad63a4ab913e":"photos/996ab5a9ded0e77c9bb00345b357b621.jpg","fb142cac418040d37c52e3c8b0e6e39c":"photos/7172e970026bec720d8c9e8097efbb6e.jpg","0cc9352da4873aa34c7083d92159b3a9":"photos/e31e8e9ce9a9e943327512405f83597b.jpg","c33bbd94f3bc54a02423025e2ed22fdf":"photos/47700edc49cf86b730e49c30c4547631.jpg","bd35c2b8d18452049e499629f69dde49":"photos/3f923d06383e6e32aafaa166a42ad75e.jpg","9a7aaa5da2ca41993bdfc39afec438c1":"photos/181f35dc36d007a1f7a3863c450ae7fd.jpg","dcd25c5806b1858d4660401f1e11faba":"photos/ee45f39612ef73aadf10001535eff642.jpg","907a8a51df29c677795c512e9afbf20d":"photos/f6f9c1878b24c8a9824f8f84ba4f140c.jpg","befdb7e43b76b9c60c0219cc8e899a47":"photos/e23909be56bc67abc7986e600ca1bb85.jpg","9094ccf77d0dc61357c03d94782d864c":"photos/fc2aed4b85b352921723cd99e56b03d5.jpg","7ed28435d6c6402bf4d28a6e65626690":"photos/3b7b223875536bbb03d09e22fba0373b.jpg","2faa941aaf49ec0ed1a38adcec41c363":"photos/008546e8cb7e6266febcd58fa444ab72.jpg","203c46407cd9fe0a80906e51efb5ed6b":"photos/53358537172d6a95a625efb3922a5a48.jpg","4801cb9df102c7c7e0ce7446d3120379":"photos/577deb199a1dbf0ce73874fdbf379237.jpg","1f2a9f6b184c789765d4634bcc775c32":"photos/8cf4ba3c4a799adb6a0527aa040b92ab.jpg","36099f5824a2ead37e4980df2fff81d9":"photos/17c8525a2e5682846e8159dbb5f262e3.jpg","91ce4bccbab87c55fa61189857691f75":"photos/aeb63aa0fb8c3821e90426dad838d2c0.jpg","fe1ef2548bf27660bbec8f19af31b2b6":"photos/e7dfc717162f25d485b925ee7d210351.jpg","6189966b6f02e1e75b1ab64366a53bbc":"photos/ec960e211a742a937bde1946d270a0de.jpg","0b4f7063b540d609ab1a0f7e4b3c8a7d":"photos/1ea6f09f285efd3daec149544f0fe292.jpg","62c30a26139434b668a9d7f9b364c6a0":"photos/bab3b166bbadd533278d9ffb822ff9a4.jpg","05e0846c1d8ae0047a34271b9e4afc2a":"photos/a65e5e186ad59f1ddf7ba3c8fd688b8e.jpg","2a3657dc8b6eb83e7b92e4c8e686b306":"photos/a220ca73c1b24baaa4c11cc7e33fab02.jpg","61396cfc59ac71ce5596f9b438d0e22e":"photos/30269445dc61b0e9bbb6fc81f8ec95f3.jpg","64ff2243fe7fc856f360b68944daa1df":"photos/90bd5079d04bc7b1b53baa0a88925149.jpg","26c2f57d5814c789f843a71d0f2879b0":"photos/b7bd8bfd60671a7baefd657f43c8d44a.jpg","0829b08d0293919b5f9dbfc6a4367918":"photos/11c23a9ad94252815eea74977197ab69.jpg","c93154a4d1609dbd65162969895076b1":"photos/66e6b4fc8efac846c2f3e92b0992f099.jpg","3b6ac1a703c0ff5eca265b52982427ea":"photos/a87f64cf17cef488625ca69491872521.jpg","855c93cc938e59a5461fa957c2683dc7":"photos/2b501eb071d4693bdee63685f4174581.jpg","47922ecdba7626d9e68f98f184bb1499":"photos/9cf4256ee8eba0760237257671fe6a81.jpg","8b594d227778a1d53b4987d0fff75526":"photos/39e1f3fac8e87e04d3103b39dae6de0b.jpg","bb41dcbfa39b0a257c136a19facce416":"photos/8e23ec174857a5817cb827773168e9ae.jpg","668f5274bf5be1378c7bc49301f195a3":"photos/5668ec25052d426659b8a95c4c9be873.jpg","136a5f20c8ae63016ac43ad66ed92c1a":"photos/89621d0a4747212884a5e367dbee2903.jpg","2cac37f271eb202feb8c9086558d99a4":"photos/7015eb4a3cbd89ddc874ed168e8b2f95.jpg","bdbcc3ede1f00ae31d86b505a7b09d33":"photos/1c452c074e4a5b1e2f6c1ddead6000ac.jpg","d3dc310e1200ed71fe52d257ab246d3d":"photos/9b7f4290024f8573d74996d4149af4aa.jpg","70268a6200e7239edff54761b2afab0e":"photos/096eb49120d96e674f1331c21630c2ca.jpg","64c89c71468a6323f938f9a8c222d319":"photos/0a14677a645b49dbf6a72c7e0004ecea.jpg","962d1cc638faf08b51d2632ab42a26d6":"photos/1a6b182c551df77da9b40381aede6530.jpg","8ddd5b4e81aed724d8b90f84bd27fffa":"photos/6459ba726c2e5b0e8a935f2a4195270c.jpg","61cc7aa519a880234e22e30384e199ad":"photos/ca3a37157e75a45a8c6325a0d2dfe41a.jpg","961ee02014339f4c0729bdded1a2f6e1":"photos/f716a7c9b7c0274e12bbffbe461397e9.jpg","4d24fe5959ad44fcdd83600276751931":"photos/391171335b582f6408d6332e8f8dbcb9.jpg","7259f6a7e951683a0a74f9f9a8804e5a":"photos/30081a62eaee107704e5a291371836e0.jpg","a893fe1b45278839d5b08ccc6f2f73d4":"photos/f1fcf1902ca74ac2cff94dd98121e923.jpg","9156c0f6b4f529133111f404b2575802":"photos/30ff33f01c1d47983ad548b1d00174cb.jpg","6fe6ae2caebcc03a03683bb6b31468a3":"photos/cf15d3324df668448c9ad3d76d28f262.jpg","0ee85fb46bd8a2a16b03b7e91491b943":"photos/13aa8fa2eb828a76d84e6300ca6d3005.jpg","727dd45652684fe7f758f324038fa01d":"photos/a485763884014bfa34bce3734f09688b.jpg","755b3035bc724e3e0ce62939381d45b9":"photos/ceeb6410ca013b38df7cf700d8913540.jpg","0c834eed8a448c797a55c6d1f292309a":"photos/bd0fdf725e69a4292e450d8a1ec6bb46.jpg","dc6d8559d9feb1ce36a1c39b9b44267c":"photos/d91a9cc65de6a4419165e78a20f49011.jpg","9ef57faf535cc0750e9f809f0fdf5fb5":"photos/81f959716199412daf6087c508eb37de.jpg","fd0591f060233d354a03dc5f4a9f6cb2":"photos/0da13e327937ff828b31839d01363c08.jpg","3c26508bfa7ecfe4a1ba72a1119be6f8":"photos/3fc656c9a29ffe6db4f7ffbfd6fcef29.jpg","1b1557201346978092fff87d064cebd1":"photos/526e55f4749e7c9ec6e33984b9e397d0.jpg","d4cc1e1127addbb0bf509082c00417f0":"photos/a3848c1bca193a8bd47922d9eabc52a5.jpg","9bcd7c701089046c77c2c1b30d62a70e":"photos/620cec428afce9d541287dfda9700384.jpg","b0316de0d6cc79ef1b61d799d40f982b":"photos/10aaf412f8593f36d1fa9babdf54a8f9.jpg","ca9a311235805761cb61428a3734bfd6":"photos/e8b8a55eaadd6b8484d7af70c786e33e.jpg","54aa6f364ed74e3ea4196ec1c47a6159":"photos/901d658666622ce0abd239e86ae38198.jpg","3979a9decd4b3b40bdb241e882688018":"photos/5d09ecc24e9b57b8c775662149f45877.jpg","95a10574a1a40cdf32a9c0118cdc96b9":"photos/124d0918cfe1180ef58da053143b390b.jpg","3bf6865bb2ad4f87ae83a1dbaae7048a":"photos/c2df57869c29bf79e092291c3beefc4b.jpg","21c96c81c83243461bf5ef2d04831c42":"photos/4950df57e928a5711e5f43800c3d21e0.jpg","83ca20139024a1983650efc12897e4ea":"photos/28cb1a0b8bd073aeabb2f9ba58fdaeff.jpg","9c1989de755ea639b41b44a490b360f5":"photos/117013c71fc0f17f7079b511d44a07a3.jpg","add9ebbe723caacc0ca61efd375f3346":"photos/8433c514b91f8a4938d260888df81624.jpg","9ed7726a7dc72036798b042e1f6cd0e0":"photos/40eb81a6f400978c7f8ec2b91356b7de.jpg","da7f6e7003a7ca12bc38f6c107b6372b":"photos/5730a2650952fddf4490b04a664b6d20.jpg","59c21cf017af8f092eb7fb453f8bda51":"photos/0281aabfd0179d2839a53492f87f7ba1.jpg","cb5942584e706aba31224d6cad0c485b":"photos/ad2264e190f9e237516541b6851fcc31.jpg","0068ef9cfeea3af1c06edcaef5092e9c":"photos/6f33939cc4a5f8166252c510ef0f263f.jpg","89bdd38d6ba1a8dee4d9a7edd783cb26":"photos/96a86c5d4df1cb16fd9a4cfb59362cf2.jpg","0b1a877a9a4a7171b6a48204736fea59":"photos/cdd42dbee4bcd28518d239945c18ec5e.jpg","ff81589e253de841e20e549f8718c933":"photos/38b453aac07225fe33885ad5fec01977.jpg","77b36d888b1b10895605dcb269294ad0":"photos/78a972e653ccb01d93e361c49c1b9230.jpg","c53aa6505dc5e4a036e138927c91f2e0":"photos/8062838d8bddf68c2cd02816fbcfed11.jpg","94c2d9023c699b5c2ddb77d8b2518cb4":"photos/40072f919b7751232bb009e36450ea03.jpg","607d2fcbed5383a2632bc34504ec32d3":"photos/51a29f77d9ea0b8d9fca9038d63bf211.jpg","dbeff4327d03bb458d21a94c8a3024c0":"photos/62be0fab66f073fbb62c510d0250582a.jpg","ef066abd99b1ec1d2a1a352c3abcd6dd":"photos/187e67192e830b889b9cf36dbdc7087a.jpg","2a5ad00bcf96c601723f877b48372719":"photos/00f1ff15354feb621de1eb02c79deb76.jpg","d3afc22a2b691847dda8f234be68e6c6":"photos/7c18596044ba2cebe755c3c5b50d5791.jpg","c618404a0918a6d3890cce009c958dd6":"photos/5406c8eecd9eeb74f2c741c889acc291.jpg","ab0feabb6294e1f5dfba129771955188":"photos/dd88d08094d5197e3d62d2eb74a6597f.jpg","d9eb5d444fe5f41dd2294f64bf01365f":"photos/13b97e966d3346aee5017d0ac33b62bf.jpg","8fc1eacbe4bf0837d0d6fc2f3be7d156":"photos/5ee27f3fde00d221f4cbdf92c7621bd1.jpg","f1608e57b9ccfa87a0e557ca3cfd166a":"photos/04de9c2f8f80884e86f8f249d2e5df8d.jpg","fb73de5eb27f81d662b0f3367b12aadd":"photos/83ed55126120b2c7cfafda24571a3b7d.jpg","2d9e9ffe2b135957474767348dae622d":"photos/b34ebdf2b1d8140d4460c210bf7539f2.jpg","559c7a30fd8514e5ab3ed64d4ffb7173":"photos/0952053df9b798d9bda9204c3fa959c5.jpg","ff2bcf1abe13c558a8bb0ca086f581d8":"photos/ec4c56f4b84e069039fe9aeb4f335925.jpg","98fd00f79ea6887d870b5954b099ad3b":"photos/ec9eeabcee7437acf5ea135a1a960fe5.jpg","5d160afe1fac0a68de9e4e9dd5efac33":"photos/b8944e0b1f1407531e2e375ad6a8ba14.jpg","4501ee1a906701f30ea8a4427e11ae2b":"photos/0fcf1c4edda904db5ff2bd6f5310a4ac.jpg","79ad3cd352bc58d3831d825c6cff1a6f":"photos/bbf8772c7b51dc18a5ee5c9208324cb2.jpg","52bde3e11d023473719201a438326f60":"photos/02c1f5396c1f7e6cde3f2657ae571040.jpg","373b79b6d747bfab805983aec87805c1":"photos/e25905e5c39bb36db28096ed65e59bff.jpg","507c19a24fbb2e992ce66ac52573c55c":"photos/556df516426f30253d15c4fd49f7c836.jpg","e02830264610a98799303b07c515fabd":"photos/29dc32f60e53c351c2e074148e1d8733.jpg","c3f20d4481587da4daee546ac8f9175e":"photos/0ec85c397055444e6f63690985592272.jpg","0365d471440e2826a5a22a9cdb5d976e":"photos/9b74f807cccdc82858a8536b2c53d99d.jpg","4f019194c8eafb5e778aa85f09986443":"photos/0ceaaf42219eb22c19a9963b9f518922.jpg","d4698efc60d85067048fddd6a425deaa":"photos/9fe6f48e22c2d4a24025a1a5c023daad.jpg","24a6aafd29a494e3ce91b8b171341ee8":"photos/5514fa1026cf10e73fb76084aad32d41.jpg","6d13f3dd20d900496c0f2725a3264068":"photos/92e9d27efea6679bc9728d99c6f298ec.jpg","6845228546f14b94ac80f83b50668ec3":"photos/d53687d5c469cdece2d6354d219e9e6b.jpg","5d8bcb5dc9c99323702b8cf5f1b59d28":"photos/1750278874bcd8c0c72b1592fda26921.jpg","6215ed2277ec3aa36f5a7754561ff927":"photos/169eada2db5d528646b1aa5b68fd4878.jpg","d518caa6d8fffddb9d42dfd83aba7b9e":"photos/9b1aa2b91f9dde45ae19e89c673ed3d9.jpg","e1da3a15529ad4aaefa0e30e87255a0a":"photos/ba740e4e5ff738a71920d7a534472411.jpg","efae057219096eca4f38c441b773a886":"photos/46567d0da8e4dd48a9f58439361b0729.jpg","97915c70b06bb15327d40785c2259179":"photos/58e334e849d0f6011c67a93910411266.jpg","39dbf6ce07a805a0c82a4dc4a883a193":"photos/21c463a6b822fba9a99a670c4fee9663.jpg","9928fe00df3e32d6002e40a93ae5e373":"photos/081b2138b4e9675d04ba874ee1c8a49a.jpg","8b5fc935f9aadca442e8649c668f47aa":"photos/1a9aa9694955cee2b9f88b780e4c34d6.jpg","00c6e6e6674d5e630fb045ba692e3cee":"photos/def3705cc5c76aad1a348a79dcb766c0.jpg","71a17138184f7143baa289c9bbf1914d":"photos/0ea63eded9b29b50b0a272447816fe0c.jpg","c7bad67e6bd0b2aa63258f2913f22c0d":"photos/53195acfd460e9b4f61cd503bb29beb6.jpg","ccabb1b3cb4c0a49d38f303dbe72926c":"photos/0e9f90aea6a6ef05269f838869c257bd.jpg","f927592a67171785afd0e7a2b20c948a":"photos/640dd05e07e9284e98cdd2af92b348e9.jpg","3aee28f467dbce1f27262f8069a2ffa4":"photos/ac67489e3d5838a741b30d76033b054b.jpg","81e4122b0a19973adab1efc98154a956":"photos/a3c8f6fc57ff888a254922e8a202665f.jpg","8b76bebfeaf88dc61c6c5075b5da60c3":"photos/8836411fb4dd32a8145ad26af924b708.jpg","d2f6dc698c1c23c006c8dcf0fe808ede":"photos/ca48990676117a9571a11b7915afee50.jpg","96334ff5db7f1fdab0a42acf787c2763":"photos/c2c800e99167d972efbf206570e49576.jpg","dc4338342a97ec64e7f73043b6b86a8e":"photos/66e407d48cfd1cb726825d2b86e78f2e.jpg","6463444b86442ac94ae4a83cc1032db0":"photos/93412af4b808f35a00e9eb56342a20b8.jpg","905b7e318934bb3a0a7746441784bc98":"photos/1bf84376d9202b295ac9fafc981ef2fa.jpg","ffeb631063a9f8b678ba80f44c4ffc6c":"photos/bd859d760651f582e1a7f054ae886a4c.jpg","ef62c06d44e3cc1ac7a3b93303167e0c":"photos/38d0afcb6bc57adca1fbb7bd01b38b51.jpg","2f99e76919d8e7a53cf7fbafdeef3c3d":"photos/5f74ccdefb615dff904b2a3e2de719c4.jpg","9a85d386fa51393eb2ce1e62c7710d4c":"photos/8480e5031977c6740a5323d773f0e365.jpg","254194fb69bab25d978ddf573dabe232":"photos/ef8f7729465b21d31025aa1dc8e9f977.jpg","db8f819fbf2ac5eb3a18d6fed40723d6":"photos/aac48a398ab45e64ab138a678736786e.jpg","ca98c2fada952ec55923363b7048a9d7":"photos/2f281ad3c4c116b1f6c75e4905598177.jpg","d69b9e5c7786666f3b8e2705b2ec20ac":"photos/7a15b7f8756749f24f3faa5be17c98be.jpg"},"enc":{"iv":"aFYTrAoitE+I5XC/","ct":"Wh+SVwNUxpy98okTN+WLSa2fR1cgLq5ZcQXbzVlMPE55R9WUs4Ryht8aw5hNWxQvExl0eiwAYZjslsXy7CbXNDz30S5eRqWwzH3UyHdfcTbjpoSQaJsu6ZfkcVB9Dct1y5Iq3Lwxnx6trDZWJqoSES/Ps74evqIAC7qzr3JPLrmmUoaGpBX9u27A6XyiH89febmZ8dx+9hAgNnZaqmW6E9sL6XZsA3EwNtkybGuI3/T+iWYnppz4ByUPjgVxTYc680qr/e50wfZQ4ha2ucJKwQJ47ZPSsVXpoKjgXDLUyCcbb9C5hNCSPDSs47duOOI10pzYyF60wU+qwB1ahSEtlNS7ai53Q0NEckdET1CK3fLVSg00G82tPGA2T1pbq8GcxnfSHEKK8lGxrRHxs8MLcBaBvNvgoxFZYL+IyaKVECBjse9uCgK+iglW5ZbWJQOlKeVckKwjc1l9zWnSvN2o+AfNJYNErpB+RVKGQDb4sXJrNHqAlkT2t8lBvaw+Sv1UJBt8Y7y0Ah5JucygwrjshgqrLAO4/B+WzvoY5nV1TyVQmpC53gLOO4VsVu8YkqqTGtVM28fGVmoi1YfYYp4EkE/W0oS+zJIOXRYdDKsDjdOUPpeL/zgRjro5OkdhjthHISfzkgge+AP/oyQMFcJqYw/VNnQF2hOPrnveZ1YJE/fhr4eTRimEbO6EyIi+l3YuID73cqJvD4z9MN1qbHdi6U3C4G1+aAKcuf1q5ThvxaKoFg6dceeVNO7oK+yYQRGDWbzZCe7lR+yYTGnsoSiz4T+/7S4rWw066iDMgwvpDod3UGmvbr9stkeYEsicqa5tATQEDeiaZe2vdSwb0wE6r4gl09Qiz4eBoVIgGE0er//MF2wtxhFLR6CMd8/lTLktb/m5sUeXk2zoGWMu7122UDbuaexmlSeOr62KEjFpcsfUyXq1RL6khINp5bmlOeR6mO/ioqBTyCEVmE+508dtigVaFMxOKGqCCOzLIiU//PjFJMbmy78gL91Ea+WGstu2kSXBj67Vnkl6tV4GKnvoqD0vNk1AF7TNtN1bvcTTp+pHMufRsjmlc6E8uitGWAWahrgcHH5v8m2RAjcbsU6Y40NN0OnM894xkIESi6YzFZ3SS9NcuvkmTD3pf0vOJfo3hb+E+yQv4WYGnHjyNTR2pzC5zdTu1hLTranePjpA+B/p2ix7TkR9iWjyn97jXzoUh8N9LOPN0TuPm3G71LWkqYGu2+vEMrgBIK9z0x12Ep7jvrV24XbRS1Gbyf9nYa0ZJwRmyA2xJOAb+i97JLFG6Ifrc01XOOi9zUJJ69cwJ8afqtkRRDutaYf5j9akghjdc5mtn9aFTB42aolrXnQjw6uIbveY05XgHjtigOmGaTMlOKxcBSR7CWMDeVuuQpY+1FjZ4t4HeNHni6TxQJEoM9NKUDNUJLBJ6ITvXZApkfCi2e6DOuuu3Z50xLqJhwQm4bbT627obbYSr4ARvrejTdFJmhETaDepNk+jFuMShpm8s+bmP8mUBOp6uon3J7/pUsgSONlE5SkVekFQvi79jLNcr23oZb8TZ0LYYWqmnyPUy9d7W7s+zovXCmQTJux8UoOyRaZfX0PnAVLaNl+oLnSit/LzT/MINeRnH+RoG3/C5UtNu96oJQRC7RM8tGtAEzA4Bz+RA1UYaTCAzG3eGTAtifg+j2ruYMnf+4CjYpRl0PPhb6O6GIYDGuTRj01pfUw7laRzFuM9fyJzhNcj7ZOGWjlIZkxIgIGuFUrvIToesyOt4scOuob4EIbbd4hwtRDoeeoRErwH/a+YUKIPLuj2deg/oYJtGDHnwhEFwmgvmVs+uy3ItReZWJNCoOB2nvMjEFagffx+Yv0XUVkmLpxkSguPmHBXlxr40g7uZiMrBTjJ6W1QyAzwvm8qL8m51dbGHrX7ufeCy/D4652xxUqg5nkaQggixpENuMUYqk7ZGTdINVxydcXt9Rvx7RW9/AyiX90y7HCwg/cpdMgSt7MkL90k1sGO9twPGODLThC3sjdsUgimqbRBgPal5TnYVrMxkT8n6ZoYHeLKQ1b8KSrUeUFxCWokECJiLqXWp9o2ItHg4YCUQrPEPKWCt5eGYx0pY8YYVUfG5PggW/3aeTqsgoWLU69gEiHI/GGwQjDHDfAlrAH5t9f8/hilWpAMaugHxVlPxA9a20tIuQ9Zu+JmGbW3p2E3yOpI3+H0rKjC5YGxr/7rdSY8DMjl20D3KlbSjVXimWsit+Ane2gAatcpdB5duHtUJkTDujykkB0AJzXNvLu+G7IqjFJOwn55mpai1gh0/KlLo2m2KfpWwlNpc08nxepweCHplGirTfxKPfo8oR6BZ1hcflfQuu59WIODciNEY1d5fIpX7rqwphAMo/BEv6HF70aEm7QWtagBoazYz2aT/mIpvIo9eyLjGHzey7f4NS31BfPd8OO25HkwSqsj/vsLxHaeExESX0HO2WKzfnH6L+gL4+ijsqiQ/CZE8XwSPE4PDAFfl0Awobcxb3rkhCkscFa92BijCorHffBQUeDXOXvMLum0KAZ8+WYeCYZUTZB6pEtZefwGyHe+64Yh2L0vK7N7tYLhvGQk1EWjLjDRGOZIl/vKk3fIcRED6L0WV8WnnpaaC+35TCo4/gHWJuml/VHf3KT+StYPitBpf+72sdH9AqNfbEO930tOrlnQd+0nYYmLd8oV/zwOiXJGqQh7S5sblVuDXeeI8j1njEx6qyIxlnStA8W/iCAcqIrZ9iaqV0xKYLxyMVih9Z2vzcjNSeM494XIhzizbmkNBrbRb7tEIa2MBBt+EB38Ed4jzCSC2bxKS7X3JKxN7Zxnq7RbVl82qtsnTwhUV9v359cluMEzzAMGbCjpbVl9BJPQNxOmobWWtq78dsBrsQ8NvRkEKB796DZWZt4H4xtg/J8g3LFbatyauQ0piFctHd4o7NHtO9Gmcc3ENgOMUTfAuQZAg3onjjYr3mWNmY0HdsWptAS8LIDiu+tx8dFC5lbwUNiMTwYkbs6UbPq7OmT1YAjwyXBHmRBASfBV/OJbFtJDWU4WbZomY7YIxTv1OFkBiuinvzqwPsKRz0pPU9KYv0EMa8yWyeMlJSamOK7eL+fDp1xkVyohK+3I40Gj9Qx3O4wLziiECmDft6VtPuM5leuG7zfA8qNd70tVVzqxpkDovYX9IyNe7NDBsmgvCbUpOFr4o0wK5YbLu1f5EJoglrC+C3IK+szHz9krKtNIdbJobHd5I8+CFZYoUwXV7pvsJ7lf9lSeXXFBmvvy24g56CyMSFoBWxUKH7Jn7ye0IbUFPmMW2rbdltHol7FrfrNF2+UsPniOaAo24ENqxRmkjcC3Zzhib1oo4dgjilRW3ugtP+UQBJMelsPDvGpYEFzLwy1ssr2gqnwWzKiv7S86S2QBWtpNFzDNe7h4wV3zY90ibiUwvC1jfgWkEeX2LJmij/op1O4LTd6HhzoTAkN0OUNPSSy4kDJxUOYaUqkcw5CN20Qb2pq1eA27nN504wKG1J5KgnOPOG1vy9UDPXlVoiYdIncOe56vSyU9+bDp/ul4boLHO9i7PMXd1+7IErgaWmCpTrvqE8s28eNkpnjJXTeUJDYKof0oGImQH3hJ833c7333gmPZOE6TPGrO5Wn8z0b0oS/jV7CujunVroxixnn60vLUHzhoaOMloFnpxgmmoK2nAhJbxwV2J76RqKnhtmbDhLXzmhubEEWmuzj1UdIzjPhYMW3jXXcM/EG8dFV5Rxt6Ls1e+kYxAEDeVcfnu1Wmpa57UqAdiKSL2vvvBpxGUAsi5m9o1Jmb5Q=="},"keys":[],"cgv":"Article 1 — Objet et champ d'application\nLes présentes conditions générales de vente (CGV) s'appliquent à toutes les ventes de produits cosmétiques professionnels, consommables et appareils esthétiques conclues par Douce Heure & Co (ci-après « le Vendeur ») avec ses clients professionnels : instituts, spas, hôtels, revendeurs et esthéticiennes (ci-après « le Client »). Toute commande implique l'acceptation sans réserve des présentes CGV, qui prévalent sur les conditions d'achat du Client, sauf accord écrit contraire.\n\nArticle 2 — Commandes\nLes commandes sont passées par écrit (bon de commande, devis signé, email ou message WhatsApp confirmé). Les devis sont valables pendant la durée indiquée sur le document. Une commande n'est ferme qu'après confirmation par le Vendeur et, le cas échéant, encaissement de l'acompte. Les produits commandés spécialement auprès des fournisseurs (hors stock) ne peuvent être ni annulés ni modifiés une fois la commande passée au fournisseur.\n\nArticle 3 — Prix\nLes prix sont exprimés en francs CFA (FCFA), selon le tarif en vigueur au jour de la commande. Sauf mention contraire, les frais de livraison sont facturés en supplément. Le Vendeur se réserve le droit de modifier ses tarifs à tout moment, notamment en cas de variation des coûts d'importation (fret, droits de douane, taux de change) ; les commandes confirmées restent facturées au prix convenu.\n\nArticle 4 — Modalités de paiement\nLe paiement s'effectue à la commande. La commande n'est traitée qu'après réception du paiement.\n\nArticle 5 — Retard de paiement\nTout retard de paiement entraîne de plein droit, après simple rappel : la suspension des livraisons et commandes en cours, l'exigibilité immédiate de toutes les sommes dues, et l'application de pénalités de retard de 1,5 % par mois de retard sur le montant restant dû. Les frais de recouvrement engagés sont à la charge du Client.\n\nArticle 6 — Réserve de propriété\nLes marchandises vendues restent la propriété du Vendeur jusqu'au paiement intégral du prix en principal et accessoires. Le Client en supporte néanmoins les risques dès la livraison. En cas de défaut de paiement, le Vendeur pourra reprendre les marchandises impayées.\n\nArticle 7 — Livraison\nLes délais de livraison sont donnés à titre indicatif, les produits étant importés ; un retard ne peut justifier ni annulation ni pénalité. Les livraisons sont effectuées à l'adresse indiquée par le Client ou remises en main propre. Le Client doit vérifier les marchandises à la réception et porter ses réserves précises sur le bon de livraison, puis les confirmer par écrit sous 48 heures. À défaut, les marchandises sont réputées conformes et acceptées.\n\nArticle 8 — Réclamations et retours\nToute réclamation pour non-conformité ou produit défectueux doit être formulée par écrit dans les 7 jours suivant la livraison. Pour des raisons d'hygiène et de sécurité, aucun produit ouvert, entamé ou dont l'emballage a été détérioré ne peut être repris. Tout retour doit faire l'objet d'un accord préalable du Vendeur. Les produits reconnus non conformes sont remplacés ou font l'objet d'un avoir, à l'exclusion de toute autre indemnité.\n\nArticle 9 — Appareils : garantie et formation\nLes appareils bénéficient de la garantie du fabricant, dans les conditions et pour la durée précisées par celui-ci. La garantie ne couvre pas l'usure normale, une mauvaise utilisation, un défaut d'entretien, une intervention non autorisée ou un branchement électrique non conforme (l'usage d'un régulateur de tension ou d'un onduleur est recommandé). L'utilisation des appareils est réservée à des professionnels formés ; une formation à la prise en main est proposée par le Vendeur.\n\nArticle 10 — Utilisation professionnelle\nLes produits sont destinés à un usage professionnel et doivent être utilisés conformément aux protocoles et recommandations des marques. Le Client est seul responsable de leur utilisation, de la vérification préalable des contre-indications et de l'information de sa propre clientèle. La responsabilité du Vendeur est limitée au montant de la commande concernée.\n\nArticle 11 — Revente et image des marques\nLe Client revendeur s'engage à présenter les produits dans leur conditionnement d'origine, à respecter l'image des marques distribuées et à ne pas les proposer à la vente en ligne sans l'accord écrit préalable du Vendeur.\n\nArticle 12 — Force majeure\nLe Vendeur ne peut être tenu responsable de l'inexécution ou du retard d'exécution de ses obligations dû à un cas de force majeure, notamment : retard ou blocage en douane, défaillance du transporteur, grève, catastrophe naturelle, décision administrative ou rupture chez le fabricant.\n\nArticle 13 — Données personnelles\nLes données collectées sont utilisées uniquement pour la gestion des commandes et la relation commerciale. Elles ne sont jamais cédées à des tiers. Le Client peut demander à les consulter, les rectifier ou les supprimer en contactant le Vendeur.\n\nArticle 14 — Droit applicable et litiges\nLes présentes CGV sont soumises au droit uniforme OHADA et au droit en vigueur en République du Sénégal. En cas de litige, les parties rechercheront d'abord une solution amiable. À défaut, le tribunal de commerce de Dakar sera seul compétent.","legal":"Douce Heure & Co · Dakar, Sénégal · NINEA 006670972 · RCCM SN.MBR.2019.A.854 · TVA non applicable – Article 371 du Code Général des Impôts du Sénégal - Régime CGU."}</script>
+<script>
+(function(){
+'use strict';
+const D = JSON.parse(document.getElementById('shop-data').textContent);
+const P = D.products;
+const RUBS = { pro: [['cabine','Produits cabine'],['boutique','Produits boutique'],['essentiels','Essentiels pro'],['techno','Technologies']],
+               part: [['boutique','Soins visage & corps'],['essentiels','Accessoires & essentiels'],['cabine','Soins experts']] };
+const rubLabel = (r, who) => ((RUBS[who] || RUBS.pro).find(x => x[0] === r) || ['', ''])[1];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n || 0).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' FCFA';
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('dhshop-' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('dhshop-' + k, JSON.stringify(v)); } catch(e){} }
+};
+const SHIP = [
+  { k:'retrait', l:'Retrait', s:'Gratuit · adresse confirmée sur WhatsApp', f:0 },
+  { k:'dakar', l:'Livraison Dakar', s:'Livraison à votre adresse', f:7000 },
+  { k:'petite-cote', l:'Livraison Petite Côte', s:'Saly, Mbour, Somone…', f:3500 },
+  { k:'autre', l:'Autre ville', s:'Frais confirmés sur WhatsApp', f:null }
+];
+const PAY = [['wave','Wave'],['om','Orange Money'],['virement','Virement bancaire'],['especes','Espèces au retrait']];
+const st = {
+  who: store.get('who', ''), rub: 'all', brand: '', q: '',
+  cart: store.get('cart', {}),
+  info: Object.assign({ prenom:'', nom:'', etab:'', tel:'', email:'', ninea:'', adresse:'', note:'', ship:'retrait', pay:'wave', regPart:false, regPro:false }, store.get('info', {})),
+  token: store.get('token', ''),
+  pro: null,          // { prices:{id:prix}, who:{...} } une fois l'accès pro validé
+  proState: 'none',   // none | checking | ok | pending
+  sheet: null
+};
+const byId = id => P.find(p => p.id === id);
+const isPro = () => st.who === 'pro';
+const proOK = () => isPro() && !!st.pro;
+const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
+const visible = () => P.filter(p => isPro() ? true : (p.aud !== 'pro' && p.part > 0));
+const waNum = String(D.wa).replace(/[^\d]/g, '');
+const prettyNum = '+' + waNum.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
+const saveInfo = () => store.set('info', st.info);
+
+function toast(t){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+
+/* ---------- Accès pro : déchiffrement des prix avec le lien personnel ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function sha(s){ return crypto.subtle.digest('SHA-256', enc.encode(s)); }
+async function aesOpen(rawKey, box){
+  const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct)));
+}
+async function unlock(){
+  if (!st.token){ st.proState = st.info.regPro ? 'pending' : 'none'; return; }
+  st.proState = 'checking';
+  try {
+    const h = hex(await sha('id|' + st.token)).slice(0, 16);
+    const entry = (D.keys || []).find(k => k.h === h);
+    if (!entry){ st.pro = null; st.proState = 'pending'; return; }
+    const inner = JSON.parse(dec.decode(await aesOpen(await sha('dh-key|' + st.token), entry)));
+    const prices = JSON.parse(dec.decode(await aesOpen(b64(inner.k), D.enc)));
+    st.pro = { prices, who: inner.who || {} };
+    st.proState = 'ok';
+    const w = st.pro.who;
+    ['etab','prenom','nom','tel','email','ninea'].forEach(k => { if (!st.info[k] && w[k]) st.info[k] = w[k]; });
+    st.info.regPro = true; saveInfo();
+  } catch(e){ st.pro = null; st.proState = 'pending'; }
+}
+function readHash(){
+  const m = String(location.hash || '').match(/^#pro-([a-z0-9]{16,48})$/);
+  if (!m) return false;
+  st.token = m[1]; store.set('token', st.token);
+  st.who = 'pro'; store.set('who', 'pro');
+  return true;
+}
+
+/* ---------- Écrans ---------- */
+const regDone = () => isPro() ? (st.info.regPro || !!st.token) : st.info.regPart;
+function show(){
+  const has = !!st.who, inShop = has && regDone();
+  $('#home').hidden = has; $('#reg').hidden = !has || inShop;
+  $('#bar').hidden = !inShop; $('#main').hidden = !inShop;
+  document.querySelectorAll('.who [data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === st.who));
+  if (has && !inShop) drawReg();
+  if (inShop){ cleanCart(); drawChips(); drawGrid(); }
+  drawDock();
+}
+function setWho(w){ st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
+document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => setWho(b.dataset.who)));
+$('#to-home').onclick = () => { st.who = ''; store.set('who', ''); show(); window.scrollTo({ top: 0 }); };
+$('#q').addEventListener('input', e => { st.q = e.target.value; drawGrid(); });
+
+function field(id, label, val, attrs = '', cls = ''){
+  return `<label class="${cls}">${label}<input id="f-${id}" data-f="${id}" value="${esc(val)}" ${attrs}></label>`;
+}
+function bindFields(root, after){
+  root.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { st.info[el.dataset.f] = el.value; saveInfo(); el.classList.remove('bad'); if (after) after(); }));
+}
+const emailOK = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
+function regMissing(){
+  const i = st.info, m = [];
+  if (isPro() && !i.etab.trim()) m.push(['etab', "l'établissement"]);
+  if (!i.prenom.trim()) m.push(['prenom', 'le prénom']);
+  if (!i.nom.trim()) m.push(['nom', 'le nom']);
+  if (String(i.tel).replace(/\D/g, '').length < 8) m.push(['tel', 'le téléphone']);
+  if (!emailOK(i.email)) m.push(['email', "l'e-mail"]);
+  if (isPro() && !i.ninea.trim()) m.push(['ninea', 'le NINEA ou l’IFU']);
+  return m;
+}
+function flagMissing(m){ m.forEach(([k]) => { const el = $('#f-' + k); if (el) el.classList.add('bad'); }); const el = m[0] && $('#f-' + m[0][0]); if (el) el.focus(); }
+function proRequestMsg(){
+  const i = st.info;
+  return ['Bonjour Caroline, je souhaite un accès pro à la boutique Douce Heure & co.', '',
+    `Institut : ${i.etab.trim()}`, `Prénom : ${i.prenom.trim()}`, `Nom : ${i.nom.trim()}`,
+    `Téléphone : ${i.tel.trim()}`, `E-mail : ${i.email.trim()}`, `NINEA / IFU : ${i.ninea.trim()}`].join('\n');
+}
+const waHref = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+function drawReg(){
+  const i = st.info, pro = isPro();
+  $('#reg').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="logo" type="button" id="reg-home" style="background:none;border:none;padding:0">Douce Heure <span>&amp; co</span></button><button class="mini" type="button" id="reg-switch">${pro ? 'Je suis une particulière' : 'Je suis une professionnelle'}</button></div>
+    <div><h1>${pro ? 'Votre accès professionnel' : 'Faisons connaissance'}</h1>
+    <p style="margin-top:8px">${pro
+      ? 'Présentez votre établissement. Je valide votre accès moi-même, puis je vous envoie sur WhatsApp votre lien personnel vers les prix professionnels.'
+      : 'Vos coordonnées me permettent de préparer vos commandes et de vous conseiller. Vous ne les saisissez qu’une fois.'}</p></div>
+    <div class="form">
+      ${pro ? field('etab', 'Institut / établissement *', i.etab, 'autocomplete="organization"', 'full') : ''}
+      ${field('prenom', 'Prénom *', i.prenom, 'autocomplete="given-name"')}
+      ${field('nom', 'Nom *', i.nom, 'autocomplete="family-name"')}
+      ${field('tel', 'Téléphone / WhatsApp *', i.tel, 'type="tel" autocomplete="tel" placeholder="77 000 00 00"', 'full')}
+      ${field('email', 'E-mail *', i.email, 'type="email" autocomplete="email"', 'full')}
+      ${pro ? field('ninea', 'NINEA (Sénégal) ou IFU (Bénin) *', i.ninea, 'autocomplete="off"', 'full') : ''}
+    </div>
+    <div class="acts">
+      ${pro ? `<a class="btn" id="reg-go" href="#" target="_blank" rel="noopener" style="background:var(--wa);color:#fff">Envoyer ma demande d'accès sur WhatsApp</a>` : `<button class="btn" type="button" id="reg-go">Entrer dans la boutique</button>`}
+      <p class="hint" id="reg-hint"></p>
+    </div>`;
+  const hint = () => { const m = regMissing(); $('#reg-hint').className = 'hint' + (m.length ? ' warn' : ''); $('#reg-hint').textContent = m.length ? 'À compléter : ' + m.map(x => x[1]).join(', ') + '.' : (pro ? 'WhatsApp s’ouvre avec votre demande déjà écrite : appuyez sur Envoyer. Vous pourrez parcourir le catalogue en attendant.' : ''); if (pro) $('#reg-go').href = waHref(waNum, proRequestMsg()); };
+  bindFields($('#reg'), hint); hint();
+  $('#reg-home').onclick = () => $('#to-home').click();
+  $('#reg-switch').onclick = () => setWho(pro ? 'part' : 'pro');
+  $('#reg-go').onclick = e => {
+    const m = regMissing();
+    if (m.length){ e.preventDefault(); flagMissing(m); return; }
+    if (pro){ st.info.regPro = true; st.proState = st.token ? st.proState : 'pending'; saveInfo(); setTimeout(() => { show(); window.scrollTo({ top: 0 }); }, 300); }
+    else { st.info.regPart = true; saveInfo(); show(); window.scrollTo({ top: 0 }); }
+  };
+}
+
+function cleanCart(){
+  const vis = new Set(visible().map(p => p.id));
+  for (const id in st.cart){ const p = byId(id); if (!p || !vis.has(id)) delete st.cart[id]; }
+  store.set('cart', st.cart);
+}
+function inRub(){ return visible().filter(p => st.rub === 'all' || p.rub === st.rub); }
+function drawChips(){
+  const v = visible();
+  const rubs = (RUBS[st.who]).filter(([k]) => v.some(p => p.rub === k));
+  $('#rubs').innerHTML = [['all','Tout'], ...rubs].map(([k, l]) => `<button class="chip ${st.rub === k ? 'on' : ''}" role="tab" aria-selected="${st.rub === k}" data-rub="${k}">${l}<span class="c">${k === 'all' ? v.length : v.filter(p => p.rub === k).length}</span></button>`).join('');
+  $('#rubs').querySelectorAll('[data-rub]').forEach(b => b.onclick = () => { st.rub = b.dataset.rub; st.brand = ''; drawChips(); drawGrid(); });
+  const cnt = {}; inRub().forEach(p => { if (p.brand) cnt[p.brand] = (cnt[p.brand] || 0) + 1; });
+  const brands = Object.keys(cnt).sort((a, b) => (a === 'Phytomer' ? -1 : b === 'Phytomer' ? 1 : a.localeCompare(b)));
+  $('#brands').hidden = brands.length < 2;
+  $('#brands').innerHTML = ['', ...brands].map(b => `<button class="chip ${st.brand === b ? 'on' : ''}" data-b="${esc(b)}">${b ? esc(b) : 'Toutes les marques'}</button>`).join('');
+  $('#brands').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { st.brand = b.dataset.b; drawChips(); drawGrid(); });
+}
+const order = (a, b) => {
+  const r = x => x.brand === 'Phytomer' ? 0 : x.brand ? 1 : 2;
+  return r(a) - r(b) || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name);
+};
+function proStatus(){
+  if (!isPro()) return '';
+  if (st.proState === 'ok'){
+    const w = st.pro.who || {};
+    return `<div class="status ok"><div class="grow"><b>Accès pro validé${w.etab ? ' · ' + esc(w.etab) : ''}</b><br>Vous voyez vos prix professionnels.</div></div>`;
+  }
+  if (st.proState === 'checking') return `<div class="status"><div class="grow">Vérification de votre accès pro…</div></div>`;
+  const viaLink = !!st.token;
+  return `<div class="status wait"><div class="grow"><b>${viaLink ? 'Votre lien pro n’est pas actif pour le moment' : 'Votre demande d’accès pro est en attente de validation'}</b><br>${viaLink
+      ? 'Si je viens de valider votre accès, il s’active en quelques minutes : rouvrez ce lien un peu plus tard. Sinon, écrivez-moi sur WhatsApp.'
+      : 'Dès que je l’ai validée, vous recevez sur WhatsApp votre lien personnel vers les prix pro. En attendant, vous pouvez parcourir le catalogue et m’envoyer une demande de devis.'}
+    ${viaLink ? '' : `<div class="acts"><a class="btn ghost sm" href="${waHref(waNum, proRequestMsg())}" target="_blank" rel="noopener">Renvoyer ma demande</a><button class="btn ghost sm" type="button" id="edit-reg">Modifier mes informations</button></div>`}</div></div>`;
+}
+function drawGrid(){
+  const q = norm(st.q);
+  const list = inRub().filter(p => !st.brand || p.brand === st.brand)
+    .filter(p => !q || norm([p.name, p.brand, p.ref, p.desc].join(' ')).includes(q)).sort(order);
+  const pro = isPro();
+  const title = st.rub === 'all' ? (pro ? 'Espace professionnel' : 'Nos soins à la vente') : rubLabel(st.rub, st.who);
+  const banner = pro
+    ? `<div class="banner"><span><b>Prix professionnels</b> ${proOK() ? 'en FCFA, TVA non applicable' : 'visibles après validation de votre accès'}</span><span class="sep"></span><span>Disponible à Dakar</span><span class="sep"></span><span>Un produit qui manque ? Demandez-le sur WhatsApp.</span></div>`
+    : `<div class="banner"><span><b>Prix public</b> en FCFA</span><span class="sep"></span><span>Livraison Dakar et Petite Côte, ou retrait gratuit</span><span class="sep"></span><span>Besoin d'un conseil ? Écrivez-moi.</span></div>`;
+  $('#main').innerHTML = proStatus() + `<div class="sec-h"><h2>${esc(title)}</h2><span>${list.length} produit${list.length > 1 ? 's' : ''}</span></div>${banner}`
+    + (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><b>Aucun produit trouvé</b>Essayez un autre mot, ou écrivez-moi : je peux commander pour vous.</div>`);
+  bindQty($('#main'));
+  $('#main').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProduct(b.dataset.open));
+  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+}
+function visual(p){
+  if (p.img) return `<img class="pimg" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`;
+  const ini = (p.brand || p.name).trim().charAt(0).toUpperCase();
+  return `<span class="mono" aria-hidden="true">${esc(ini)}</span><span class="bn">${esc(p.brand || 'Douce Heure & co')}</span>`;
+}
+function stockTxt(p){ return `<span class="stock">Disponible</span>`; }
+const backo = (p, n) => Math.max(0, n - p.stock);
+function splitTxt(p, n){ const b = backo(p, n); return b ? `${n - b} de suite · ${b} sur commande` : ''; }
+function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : `<b>${fmt(v)}</b>`; }
+function qtyCtl(p){
+  const n = st.cart[p.id] || 0;
+  if (!n) return `<button class="add" type="button" data-inc="${p.id}">+ Ajouter</button>`;
+  return `<div class="qty"><button type="button" data-dec="${p.id}" aria-label="Retirer un">−</button><span>${n}</span><button type="button" data-inc="${p.id}" aria-label="Ajouter un">+</button></div>${splitTxt(p, n) ? `<span class="split">${splitTxt(p, n)}</span>` : ''}`;
+}
+function card(p){
+  return `<article class="card"><button class="ph ${p.rub}" type="button" data-open="${p.id}" aria-label="Voir le descriptif : ${esc(p.name)}">${visual(p)}<span class="rub">${esc(rubLabel(p.rub, st.who))}</span><span class="more">${p.desc ? 'Descriptif' : 'Détails'}</span></button>
+    <div class="cb"><span class="brand">${esc(p.brand)}</span><button class="name" type="button" data-open="${p.id}">${esc(p.name)}</button>
+    <div class="cf"><div class="price">${priceHTML(p)}${stockTxt(p)}</div><div data-q="${p.id}">${qtyCtl(p)}</div></div></div></article>`;
+}
+function setQty(id, n){
+  const p = byId(id); if (!p) return;
+  const was = st.cart[id] || 0;
+  if (n > 999) n = 999;
+  if (n > p.stock && was <= p.stock) toast(`Au-delà de ${p.stock}, le reste est sur commande : délai confirmé sur WhatsApp`);
+  if (n <= 0) delete st.cart[id]; else st.cart[id] = n;
+  store.set('cart', st.cart);
+  document.querySelectorAll(`[data-q="${id}"]`).forEach(el => { el.innerHTML = qtyCtl(p); bindQty(el); });
+  drawDock();
+  if (st.sheet === 'cart') drawCart();
+  const c = document.getElementById('pd-cart'); if (c && st.sheet === 'product') c.hidden = !st.cart[id];
+}
+function bindQty(root){
+  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
+  root.querySelectorAll('[data-dec]').forEach(b => b.onclick = e => { e.stopPropagation(); setQty(b.dataset.dec, (st.cart[b.dataset.dec] || 0) - 1); });
+}
+
+/* ---------- Commande ---------- */
+function lines(){ return Object.entries(st.cart).map(([id, q]) => ({ p: byId(id), q })).filter(x => x.p && x.q > 0); }
+function shipOpt(){ return SHIP.find(s => s.k === st.info.ship) || SHIP[0]; }
+function totals(){
+  const L = lines(); const priced = L.every(x => priceOf(x.p) != null);
+  const sub = L.reduce((a, x) => a + x.q * (priceOf(x.p) || 0), 0);
+  const s = shipOpt(); const fee = L.length ? s.f : 0;
+  return { L, priced, sub, fee, total: sub + (fee || 0), count: L.reduce((a, x) => a + x.q, 0) };
+}
+function drawDock(){
+  const t = totals(), inShop = !!st.who && regDone();
+  $('#dock').hidden = !inShop || !t.count || !!st.sheet;
+  $('#dock-n').textContent = t.count;
+  $('#dock-t').textContent = (t.priced ? fmt(t.sub) : 'Prix pro après validation') + (t.L.length > 1 ? ` · ${t.L.length} produits` : '');
+  $('#open-cart').querySelector('.go').textContent = t.priced ? 'Voir et envoyer' : 'Demander un devis';
+}
+function openSheet(kind, title){
+  st.sheet = kind; $('#sheet-title').textContent = title;
+  $('#sheet').hidden = false; $('#scrim').hidden = false; drawDock();
+  $('#sheet-body').scrollTop = 0;
+}
+function closeSheet(){ st.sheet = null; $('#sheet').hidden = true; $('#scrim').hidden = true; drawDock(); }
+$('#close-sheet').onclick = closeSheet; $('#scrim').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.sheet) closeSheet(); });
+$('#open-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+
+function openProduct(id){
+  const p = byId(id); if (!p) return;
+  openSheet('product', p.brand || 'Produit');
+  $('#sheet-body').innerHTML = `<div class="pd" style="display:flex;flex-direction:column;gap:14px">
+    <div class="ph ${p.rub}">${visual(p)}</div>
+    <h3 class="name">${esc(p.name)}</h3>
+    <div class="meta"><span>${esc(rubLabel(p.rub, st.who))}</span>${p.ref ? `<span>Réf. ${esc(p.ref)}</span>` : ''}${stockTxt(p)}</div>
+    ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : `<p class="desc" style="color:var(--muted)">Pour le mode d'emploi ou un conseil sur ce produit, écrivez-moi sur WhatsApp : je vous réponds personnellement.</p>`}
+  </div>`;
+  $('#sheet-foot').innerHTML = `<div class="price" style="font-size:15px"><span>${isPro() ? 'Prix pro' : 'Prix'}</span>${priceHTML(p)}</div><div data-q="${p.id}">${qtyCtl(p)}</div>
+    <button class="mini" type="button" id="pd-cart" style="align-self:center" ${st.cart[p.id] ? '' : 'hidden'}>Voir ma commande</button>`;
+  bindQty($('#sheet-foot'));
+  $('#pd-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+}
+
+function drawCart(){
+  const t = totals(), i = st.info, pro = isPro();
+  if (!t.L.length){
+    $('#sheet-body').innerHTML = `<div class="empty"><b>Votre commande est vide</b>Ajoutez des produits depuis le catalogue.</div>`;
+    $('#sheet-foot').innerHTML = `<button class="btn" type="button" id="back-shop">Voir les produits</button>`;
+    $('#back-shop').onclick = closeSheet; return;
+  }
+  const who = [pro ? i.etab : '', [i.prenom, i.nom].filter(Boolean).join(' '), i.tel, i.email].filter(s => String(s).trim()).map(esc).join(' · ');
+  $('#sheet-body').innerHTML = `
+    <div class="blk"><h3>Produits</h3>${t.L.map(x => `<div class="ln"><div class="t"><b>${esc(x.p.name)}</b><span>${esc(x.p.brand ? x.p.brand + ' · ' : '')}${priceOf(x.p) != null ? fmt(priceOf(x.p)) + (x.q > 1 ? ' × ' + x.q : '') : 'prix pro sur devis'}</span></div><div data-q="${x.p.id}">${qtyCtl(x.p)}</div></div>`).join('')}</div>
+    <div class="blk"><h3>Livraison</h3><div class="opts">${SHIP.map(s => `<label class="opt"><input type="radio" name="ship" value="${s.k}" ${i.ship === s.k ? 'checked' : ''}><span class="t">${s.l}<small>${s.s}</small></span><b>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</b></label>`).join('')}</div></div>
+    <div class="blk"><h3>Paiement souhaité</h3><div class="opts">${PAY.map(([k, l]) => `<label class="opt"><input type="radio" name="pay" value="${k}" ${i.pay === k ? 'checked' : ''}><span class="t">${l}</span></label>`).join('')}</div><p class="hint" style="text-align:left;margin-top:6px">Vous réglez après ma confirmation : je vous envoie le montant exact et les coordonnées de paiement.</p></div>
+    <div class="blk"><h3>Vos coordonnées</h3><p class="hint" style="text-align:left;margin-bottom:8px">${who} · <button class="link" type="button" id="edit-me">Modifier</button></p><div class="form">
+      <label class="full" id="addr-wrap" ${i.ship === 'retrait' ? 'hidden' : ''}>Adresse de livraison (ville, quartier, repère)<input id="f-adresse" data-f="adresse" value="${esc(i.adresse)}" autocomplete="street-address"></label>
+      <label class="full">Un message ? (facultatif)<textarea id="f-note" data-f="note">${esc(i.note)}</textarea></label>
+    </div></div>`;
+  bindQty($('#sheet-body'));
+  $('#sheet-body').querySelectorAll('input[name="ship"]').forEach(r => r.onchange = () => { st.info.ship = r.value; saveInfo(); $('#addr-wrap').hidden = r.value === 'retrait'; drawCartFoot(); });
+  $('#sheet-body').querySelectorAll('input[name="pay"]').forEach(r => r.onchange = () => { st.info.pay = r.value; saveInfo(); drawCartFoot(); });
+  bindFields($('#sheet-body'), drawCartFoot);
+  $('#edit-me').onclick = () => { closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  drawCartFoot();
+}
+function message(){
+  const t = totals(), i = st.info, pro = isPro(), s = shipOpt();
+  const pay = (PAY.find(p => p[0] === i.pay) || PAY[0])[1];
+  const head = pro ? (t.priced ? 'voici ma commande (espace pro)' : 'voici ma demande de devis (accès pro en attente)') : 'voici ma commande';
+  const out = [`Bonjour Caroline, ${head} :`, ''];
+  t.L.forEach(x => { const v = priceOf(x.p); out.push(`• ${x.p.name}${x.p.brand ? ' – ' + x.p.brand : ''} [${x.p.ref || x.p.id}] × ${x.q}${backo(x.p, x.q) ? ' (' + splitTxt(x.p, x.q) + ')' : ''}${v != null ? ' — ' + fmt(v * x.q) : ''}`); });
+  if (t.L.some(x => backo(x.p, x.q))) out.push('', 'Merci de me confirmer le délai pour les produits sur commande.');
+  out.push('');
+  if (t.priced) out.push(`Sous-total : ${fmt(t.sub)}`);
+  out.push(`Livraison : ${s.l}${s.f === null ? ' (frais à confirmer)' : ' — ' + (s.f ? fmt(s.f) : 'gratuit')}`);
+  if (t.priced) out.push(`Total : ${fmt(t.total)}${s.f === null ? ' + livraison' : ''}`);
+  out.push(`Paiement souhaité : ${pay}`, '');
+  out.push(`Profil : ${pro ? 'Professionnelle' + (st.proState === 'ok' ? ' (accès validé)' : '') : 'Particulière'}`);
+  if (pro && i.etab.trim()) out.push(`Institut : ${i.etab.trim()}`);
+  out.push(`Nom : ${[i.prenom.trim(), i.nom.trim()].filter(Boolean).join(' ')}`);
+  out.push(`Téléphone : ${i.tel.trim()}`);
+  if (i.email.trim()) out.push(`E-mail : ${i.email.trim()}`);
+  if (pro && i.ninea.trim()) out.push(`NINEA / IFU : ${i.ninea.trim()}`);
+  if (s.k !== 'retrait' && i.adresse.trim()) out.push(`Ville : ${i.adresse.trim()}`);
+  if (i.note.trim()) out.push('', `Message : ${i.note.trim()}`);
+  return out.join('\n');
+}
+function drawCartFoot(){
+  const t = totals(), s = shipOpt();
+  const label = t.priced ? 'Envoyer ma commande sur WhatsApp' : 'Envoyer ma demande de devis sur WhatsApp';
+  $('#sheet-foot').innerHTML = (t.priced
+      ? `<div class="tot"><div><span>Produits</span><span>${fmt(t.sub)}</span></div><div><span>${esc(s.l)}</span><span>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</span></div><div class="g"><span>Total${s.f === null ? ' hors livraison' : ''}</span><b>${fmt(t.total)}</b></div></div>`
+      : `<p class="hint">Je vous réponds avec vos prix professionnels et le total.</p>`)
+    + (t.L.some(x => backo(x.p, x.q)) ? `<p class="hint warn">Une partie de votre commande est sur commande : je vous confirme le délai sur WhatsApp.</p>` : '')
+    + `<a class="wa" id="send" href="${waHref(waNum, message())}" target="_blank" rel="noopener">${label}</a>
+    <p class="hint">WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à appuyer sur Envoyer. <button class="link" type="button" id="see-cgv">CGV</button></p>`;
+  $('#send').onclick = () => setTimeout(afterSend, 400);
+  $('#see-cgv').onclick = openCgv;
+}
+function afterSend(){
+  openSheet('done', 'Message envoyé ?');
+  $('#sheet-body').innerHTML = `<div class="done"><div class="logo">Merci</div><p>Si WhatsApp s'est ouvert, appuyez sur <b>Envoyer</b> dans la conversation. Je vous confirme la disponibilité, le total et le délai rapidement.</p>
+    <p class="hint">WhatsApp ne s'est pas ouvert ? Copiez votre message et envoyez-le au <b>${prettyNum}</b>.</p></div>`;
+  $('#sheet-foot').innerHTML = `<button class="btn" type="button" id="clear">C'est envoyé, vider ma commande</button>
+    <button class="mini" type="button" id="copy-msg" style="align-self:center">Copier mon message</button>
+    <button class="link" type="button" id="back-cart" style="align-self:center">Revenir à ma commande</button>`;
+  $('#clear').onclick = () => { st.cart = {}; store.set('cart', st.cart); st.info.note = ''; saveInfo(); closeSheet(); drawGrid(); toast('Merci pour votre commande'); };
+  $('#copy-msg').onclick = () => copyText(message(), 'Message copié');
+  $('#back-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+}
+function copyText(t, ok){
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let done = false; try { done = document.execCommand('copy'); } catch(e){} ta.remove(); toast(done ? ok : 'Copie impossible : sélectionnez le texte à la main'); };
+  try { navigator.clipboard.writeText(t).then(() => toast(ok), fallback); } catch(e){ fallback(); }
+}
+function openCgv(){
+  openSheet('cgv', 'Conditions de vente');
+  $('#sheet-body').innerHTML = `<div class="cgv">${esc(D.cgv)}</div>`;
+  $('#sheet-foot').innerHTML = `<p class="hint">${esc(D.legal)}</p>`;
+}
+
+/* ---------- Espace Caroline (visible seulement pour la propriétaire) ---------- */
+const OWN = { db: null, mcp: null, pros: [], unsub: null, last: null };
+function shopUrl(){ return D.url || 'https://douceheureandco.github.io/boutique/'; }
+function newToken(){ const a = 'abcdefghijkmnpqrstuvwxyz23456789'; const r = crypto.getRandomValues(new Uint8Array(22)); return [...r].map(x => a[x % a.length]).join(''); }
+function intlTel(t){
+  let d = String(t || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 9 && d[0] === '7') d = '221' + d;
+  else if (d.length === 10 && d.startsWith('01')) d = '229' + d;
+  else if (d.length === 8) d = '229' + d;
+  return d;
+}
+function parseRequest(txt){
+  const out = {}; const map = { institut:'etab', etablissement:'etab', 'établissement':'etab', prenom:'prenom', 'prénom':'prenom', nom:'nom', telephone:'tel', 'téléphone':'tel', tel:'tel', 'e-mail':'email', email:'email', ninea:'ninea', 'ninea / ifu':'ninea', ifu:'ninea' };
+  String(txt || '').split(/\r?\n/).forEach(l => { const m = l.match(/^\s*([^:]{2,20}?)\s*:\s*(.+)$/); if (!m) return; const k = map[m[1].trim().toLowerCase()]; if (k) out[k] = m[2].trim(); });
+  return out;
+}
+function proLink(p){ return shopUrl() + '#pro-' + p.token; }
+function proLinkMsg(p){ return `Bonjour ${p.prenom || ''}, votre accès professionnel à la boutique Douce Heure & co est validé.\n\nVoici votre lien personnel (gardez-le pour vous) :\n${proLink(p)}\n\nIl s'active dans les minutes qui viennent. À très vite,\nCaroline`; }
+async function fireUpdate(){
+  if (!OWN.mcp || !D.trigger) return false;
+  try { await OWN.mcp.callTool('Claude Code Remote', 'fire_trigger', { trigger_id: D.trigger }); return true; }
+  catch(e){ return false; }
+}
+function openOwner(){
+  openSheet('owner', 'Espace Caroline'); drawOwner();
+}
+function drawOwner(){
+  if (st.sheet !== 'owner') return;
+  const pros = OWN.pros.slice().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  const actifs = pros.filter(p => p.status === 'actif').length;
+  $('#sheet-body').innerHTML = `
+    <div class="blk"><h3>Valider une demande d'accès pro</h3>
+      <p class="hint" style="text-align:left;margin-bottom:8px">Collez le message reçu sur WhatsApp : les champs se remplissent tout seuls. Vérifiez, puis validez.</p>
+      <div class="form">
+        <label class="full">Message reçu<textarea class="big" id="o-paste" placeholder="Institut : …&#10;Prénom : …&#10;Téléphone : …"></textarea></label>
+        <label class="full">Institut / établissement *<input id="o-etab"></label>
+        <label>Prénom *<input id="o-prenom"></label><label>Nom<input id="o-nom"></label>
+        <label>Téléphone *<input id="o-tel" type="tel"></label><label>E-mail<input id="o-email" type="email"></label>
+        <label class="full">NINEA / IFU<input id="o-ninea"></label>
+      </div>
+      <div style="margin-top:10px"><button class="btn" type="button" id="o-ok">Valider l'accès et créer son lien</button></div>
+      <div id="o-result" style="margin-top:10px"></div>
+    </div>
+    <div class="blk"><h3>Pros validées · ${actifs}</h3>${pros.length ? pros.map(p => `<div class="pro-row"><div class="grow"><b>${esc(p.etab)} <span class="pill ${p.status === 'actif' ? 'ok' : 'off'}" style="display:inline-block">${p.status === 'actif' ? 'Active' : 'Retirée'}</span></b><span>${esc([[p.prenom, p.nom].filter(Boolean).join(' '), p.tel, p.email, p.ninea].filter(Boolean).join(' · '))}</span><span>Validée le ${esc((p.createdAt || '').slice(0, 10).split('-').reverse().join('/'))}</span></div>
+      <div class="acts">${p.status === 'actif' ? `<a class="mini" href="${waHref(intlTel(p.tel), proLinkMsg(p))}" target="_blank" rel="noopener">Renvoyer le lien</a><button class="mini" type="button" data-copy="${esc(p.id)}">Copier le lien</button><button class="link" type="button" data-off="${esc(p.id)}">Retirer l'accès</button>` : `<button class="mini" type="button" data-on="${esc(p.id)}">Réactiver</button>`}</div></div>`).join('') : '<p class="hint" style="text-align:left">Aucune pro validée pour l’instant.</p>'}</div>
+    <div class="blk"><h3>Mise à jour de la boutique</h3><p class="hint" style="text-align:left;margin-bottom:8px">La boutique se met à jour chaque soir à 23h55 (stock, produits, accès pro). Après une validation, je lance aussi une mise à jour immédiate : le lien est actif en quelques minutes.</p><button class="btn ghost sm" type="button" id="o-now">Mettre la boutique à jour maintenant</button></div>`;
+  $('#sheet-foot').innerHTML = `<p class="hint">Cet espace n'est visible que par vous.</p>`;
+  const F = k => $('#o-' + k);
+  F('paste').addEventListener('input', () => { const r = parseRequest(F('paste').value); Object.keys(r).forEach(k => { if (F(k)) F(k).value = r[k]; }); });
+  F('ok').onclick = async () => {
+    const p = { etab: F('etab').value.trim(), prenom: F('prenom').value.trim(), nom: F('nom').value.trim(), tel: F('tel').value.trim(), email: F('email').value.trim(), ninea: F('ninea').value.trim() };
+    const miss = []; if (!p.etab) miss.push('etab'); if (!p.prenom) miss.push('prenom'); if (String(p.tel).replace(/\D/g, '').length < 8) miss.push('tel');
+    if (miss.length){ miss.forEach(k => F(k).classList.add('bad')); F(miss[0]).focus(); return; }
+    F('ok').disabled = true; F('ok').textContent = 'Validation…';
+    try {
+      const ref = OWN.db.collection('pros').doc();
+      const doc = Object.assign(p, { token: newToken(), status: 'actif', createdAt: new Date().toISOString() });
+      await ref.set(doc); doc.id = ref.id; OWN.last = doc;
+      const fired = await fireUpdate();
+      $('#o-result').innerHTML = `<div class="status ok"><div class="grow"><b>Accès validé pour ${esc(doc.etab)}</b><br>${fired ? 'Mise à jour lancée : le lien est actif d’ici quelques minutes.' : 'Le lien sera actif après la mise à jour de ce soir (23h55). Pour l’activer tout de suite, utilisez « Mettre la boutique à jour maintenant ».'}
+        <div class="linkbox" style="margin-top:8px">${esc(proLink(doc))}</div>
+        <div class="acts"><a class="btn sm" href="${waHref(intlTel(doc.tel), proLinkMsg(doc))}" target="_blank" rel="noopener" style="background:var(--wa);color:#fff">Envoyer son lien sur WhatsApp</a></div></div></div>`;
+      ['paste','etab','prenom','nom','tel','email','ninea'].forEach(k => { if (F(k)) F(k).value = ''; });
+    } catch(e){ $('#o-result').innerHTML = `<p class="hint warn">La validation n'a pas été enregistrée (${esc(e && e.code || 'erreur')}). Vérifiez votre connexion et réessayez.</p>`; }
+    F('ok').disabled = false; F('ok').textContent = "Valider l'accès et créer son lien";
+  };
+  $('#sheet-body').querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const p = OWN.pros.find(x => x.id === b.dataset.copy); if (p) copyText(proLink(p), 'Lien copié'); });
+  const setStatus = async (id, status) => {
+    try { await OWN.db.collection('pros').doc(id).update({ status }); const fired = await fireUpdate(); toast(fired ? 'Enregistré · mise à jour lancée' : 'Enregistré · effectif ce soir à 23h55'); }
+    catch(e){ toast('Modification non enregistrée, réessayez'); }
+  };
+  $('#sheet-body').querySelectorAll('[data-off]').forEach(b => b.onclick = () => setStatus(b.dataset.off, 'retire'));
+  $('#sheet-body').querySelectorAll('[data-on]').forEach(b => b.onclick = () => setStatus(b.dataset.on, 'actif'));
+  $('#o-now').onclick = async () => { $('#o-now').disabled = true; const ok = await fireUpdate(); toast(ok ? 'Mise à jour lancée : quelques minutes' : 'Mise à jour impossible d’ici : elle aura lieu ce soir à 23h55'); $('#o-now').disabled = false; };
+}
+async function bootOwner(){
+  if (!(window.claude && window.claude.use)) return;
+  const user = await window.claude.use('user').catch(() => null);
+  if (!user) return;
+  let own = false; try { own = await user.isOwner(); } catch(e){}
+  if (!own) return;
+  OWN.db = await window.claude.use('db').catch(() => null);
+  if (!OWN.db) return;
+  OWN.mcp = await window.claude.use('mcp').catch(() => null);
+  document.querySelectorAll('[data-owner]').forEach(b => { b.hidden = false; b.onclick = openOwner; });
+  OWN.unsub = OWN.db.collection('pros').onSnapshot(snap => {
+    OWN.pros = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    drawOwner();
+  }, () => {});
+}
+
+/* ---------- Pied de page ---------- */
+$('#wa-num').textContent = prettyNum;
+$('#copy-num').onclick = () => copyText(prettyNum, 'Numéro copié');
+$('#wa-direct').href = waHref(waNum, 'Bonjour Caroline, j\'ai une question sur vos produits.');
+$('#ship-list').innerHTML = SHIP.map(s => `<li>${s.l} : <b>${s.f === null ? 'à confirmer' : s.f ? fmt(s.f) : 'gratuit'}</b></li>`).join('');
+$('#open-cgv').onclick = openCgv;
+$('#legal').textContent = D.legal + ' · Catalogue mis à jour le ' + new Date(D.updated).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+
+readHash();
+if (st.token) st.proState = 'checking';
+show();
+unlock().then(show);
+window.addEventListener('hashchange', () => { if (readHash()) unlock().then(show); });
+bootOwner();
+})();
+</script>
+
+
+</body></html>
