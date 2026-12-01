@@ -313,7 +313,8 @@ const st = {
 const byId = id => P.find(p => p.id === id);
 const isPro = () => st.who === 'pro';
 const proOK = () => isPro() && !!st.pro;
-const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
+const onAsk = p => p.rub === 'techno';   // Technologies : prix jamais affiché, sur demande
+const priceOf = p => onAsk(p) ? null : isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
 const visible = () => P.filter(p => isPro() ? true : (p.aud !== 'pro' && p.part > 0));
 const waNum = String(D.wa).replace(/[^\d]/g, '');
 const prettyNum = '+' + waNum.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
@@ -483,10 +484,10 @@ function visual(p){
 function stockTxt(p){ return `<span class="stock">Disponible</span>`; }
 const backo = (p, n) => Math.max(0, n - p.stock);
 function splitTxt(p, n){ const b = backo(p, n); return b ? `${n - b} de suite · ${b} sur commande` : ''; }
-function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : `<b>${fmt(v)}</b>`; }
+function priceHTML(p){ if (onAsk(p)) return `<span class="ask">Prix sur demande</span>`; const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : `<b>${fmt(v)}</b>`; }
 function qtyCtl(p){
   const n = st.cart[p.id] || 0;
-  if (!n) return `<button class="add" type="button" data-inc="${p.id}">+ Ajouter</button>`;
+  if (!n) return `<button class="add" type="button" data-inc="${p.id}">${onAsk(p) ? '+ Demander un devis' : '+ Ajouter'}</button>`;
   return `<div class="qty"><button type="button" data-dec="${p.id}" aria-label="Retirer un">−</button><span>${n}</span><button type="button" data-inc="${p.id}" aria-label="Ajouter un">+</button></div>${splitTxt(p, n) ? `<span class="split">${splitTxt(p, n)}</span>` : ''}`;
 }
 function card(p){
@@ -515,17 +516,18 @@ function bindQty(root){
 function lines(){ return Object.entries(st.cart).map(([id, q]) => ({ p: byId(id), q })).filter(x => x.p && x.q > 0); }
 function shipOpt(){ return SHIP.find(s => s.k === st.info.ship) || SHIP[0]; }
 function totals(){
-  const L = lines(); const priced = L.every(x => priceOf(x.p) != null);
-  const sub = L.reduce((a, x) => a + x.q * (priceOf(x.p) || 0), 0);
+  const L = lines(); const R = L.filter(x => !onAsk(x.p)); const asks = L.length - R.length;
+  const priced = R.length > 0 && R.every(x => priceOf(x.p) != null);
+  const sub = R.reduce((a, x) => a + x.q * (priceOf(x.p) || 0), 0);
   const s = shipOpt(); const fee = L.length ? s.f : 0;
-  return { L, priced, sub, fee, total: sub + (fee || 0), count: L.reduce((a, x) => a + x.q, 0) };
+  return { L, priced, asks, sub, fee, total: sub + (fee || 0), count: L.reduce((a, x) => a + x.q, 0) };
 }
 function drawDock(){
   const t = totals(), inShop = !!st.who && regDone();
   $('#dock').hidden = !inShop || !t.count || !!st.sheet;
   $('#dock-n').textContent = t.count;
-  $('#dock-t').textContent = (t.priced ? fmt(t.sub) : 'Prix pro après validation') + (t.L.length > 1 ? ` · ${t.L.length} produits` : '');
-  $('#open-cart').querySelector('.go').textContent = t.priced ? 'Voir et envoyer' : 'Demander un devis';
+  $('#dock-t').textContent = (t.priced ? fmt(t.sub) + (t.asks ? ' + devis' : '') : (t.asks === t.L.length ? 'Prix sur demande' : 'Prix pro après validation')) + (t.L.length > 1 ? ` · ${t.L.length} produits` : '');
+  $('#open-cart').querySelector('.go').textContent = t.priced && !t.asks ? 'Voir et envoyer' : 'Demander un devis';
 }
 function openSheet(kind, title){
   st.sheet = kind; $('#sheet-title').textContent = title;
@@ -561,7 +563,7 @@ function drawCart(){
   }
   const who = [pro ? i.etab : '', [i.prenom, i.nom].filter(Boolean).join(' '), i.tel, i.email].filter(s => String(s).trim()).map(esc).join(' · ');
   $('#sheet-body').innerHTML = `
-    <div class="blk"><h3>Produits</h3>${t.L.map(x => `<div class="ln"><div class="t"><b>${esc(x.p.name)}</b><span>${esc(x.p.brand ? x.p.brand + ' · ' : '')}${priceOf(x.p) != null ? fmt(priceOf(x.p)) + (x.q > 1 ? ' × ' + x.q : '') : 'prix pro sur devis'}</span></div><div data-q="${x.p.id}">${qtyCtl(x.p)}</div></div>`).join('')}</div>
+    <div class="blk"><h3>Produits</h3>${t.L.map(x => `<div class="ln"><div class="t"><b>${esc(x.p.name)}</b><span>${esc(x.p.brand ? x.p.brand + ' · ' : '')}${priceOf(x.p) != null ? fmt(priceOf(x.p)) + (x.q > 1 ? ' × ' + x.q : '') : (onAsk(x.p) ? 'prix sur demande' : 'prix pro sur devis')}</span></div><div data-q="${x.p.id}">${qtyCtl(x.p)}</div></div>`).join('')}</div>
     <div class="blk"><h3>Livraison</h3><div class="opts">${SHIP.map(s => `<label class="opt"><input type="radio" name="ship" value="${s.k}" ${i.ship === s.k ? 'checked' : ''}><span class="t">${s.l}<small>${s.s}</small></span><b>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</b></label>`).join('')}</div></div>
     <div class="blk"><h3>Paiement souhaité</h3><div class="opts">${PAY.map(([k, l]) => `<label class="opt"><input type="radio" name="pay" value="${k}" ${i.pay === k ? 'checked' : ''}><span class="t">${l}</span></label>`).join('')}</div><p class="hint" style="text-align:left;margin-top:6px">Vous réglez après ma confirmation : je vous envoie le montant exact et les coordonnées de paiement.</p></div>
     <div class="blk"><h3>Vos coordonnées</h3><p class="hint" style="text-align:left;margin-bottom:8px">${who} · <button class="link" type="button" id="edit-me">Modifier</button></p><div class="form">
@@ -578,14 +580,15 @@ function drawCart(){
 function message(){
   const t = totals(), i = st.info, pro = isPro(), s = shipOpt();
   const pay = (PAY.find(p => p[0] === i.pay) || PAY[0])[1];
-  const head = pro ? (t.priced ? 'voici ma commande (espace pro)' : 'voici ma demande de devis (accès pro en attente)') : 'voici ma commande';
+  const head = t.asks === t.L.length ? 'voici ma demande de devis' : pro ? (t.priced ? 'voici ma commande (espace pro)' : 'voici ma demande de devis (accès pro en attente)') : 'voici ma commande';
   const out = [`Bonjour Caroline, ${head} :`, ''];
-  t.L.forEach(x => { const v = priceOf(x.p); out.push(`• ${x.p.name}${x.p.brand ? ' – ' + x.p.brand : ''} [${x.p.ref || x.p.id}] × ${x.q}${backo(x.p, x.q) ? ' (' + splitTxt(x.p, x.q) + ')' : ''}${v != null ? ' — ' + fmt(v * x.q) : ''}`); });
+  t.L.forEach(x => { const v = priceOf(x.p); out.push(`• ${x.p.name}${x.p.brand ? ' – ' + x.p.brand : ''} [${x.p.ref || x.p.id}] × ${x.q}${backo(x.p, x.q) ? ' (' + splitTxt(x.p, x.q) + ')' : ''}${onAsk(x.p) ? ' — prix sur demande' : v != null ? ' — ' + fmt(v * x.q) : ''}`); });
+  if (t.asks && t.asks < t.L.length) out.push('', 'Merci de m’envoyer un devis pour la ou les technologies.');
   if (t.L.some(x => backo(x.p, x.q))) out.push('', 'Merci de me confirmer le délai pour les produits sur commande.');
   out.push('');
   if (t.priced) out.push(`Sous-total : ${fmt(t.sub)}`);
   out.push(`Livraison : ${s.l}${s.f === null ? ' (frais à confirmer)' : ' — ' + (s.f ? fmt(s.f) : 'gratuit')}`);
-  if (t.priced) out.push(`Total : ${fmt(t.total)}${s.f === null ? ' + livraison' : ''}`);
+  if (t.priced) out.push(`Total : ${fmt(t.total)}${s.f === null ? ' + livraison' : ''}${t.asks ? ' (hors technologies, sur devis)' : ''}`);
   out.push(`Paiement souhaité : ${pay}`, '');
   out.push(`Profil : ${pro ? 'Professionnelle' + (st.proState === 'ok' ? ' (accès validé)' : '') : 'Particulière'}`);
   if (pro && i.etab.trim()) out.push(`Institut : ${i.etab.trim()}`);
@@ -599,10 +602,11 @@ function message(){
 }
 function drawCartFoot(){
   const t = totals(), s = shipOpt();
-  const label = t.priced ? 'Envoyer ma commande sur WhatsApp' : 'Envoyer ma demande de devis sur WhatsApp';
+  const label = t.priced && !t.asks ? 'Envoyer ma commande sur WhatsApp' : 'Envoyer ma demande de devis sur WhatsApp';
   $('#sheet-foot').innerHTML = (t.priced
       ? `<div class="tot"><div><span>Produits</span><span>${fmt(t.sub)}</span></div><div><span>${esc(s.l)}</span><span>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</span></div><div class="g"><span>Total${s.f === null ? ' hors livraison' : ''}</span><b>${fmt(t.total)}</b></div></div>`
-      : `<p class="hint">Je vous réponds avec vos prix professionnels et le total.</p>`)
+      : `<p class="hint">${t.asks === t.L.length ? 'Je vous réponds avec le prix et les conditions.' : 'Je vous réponds avec vos prix professionnels et le total.'}</p>`)
+    + (t.asks && t.priced ? `<p class="hint">Technologies : prix sur demande, je vous envoie le devis sur WhatsApp.</p>` : '')
     + (t.L.some(x => backo(x.p, x.q)) ? `<p class="hint warn">Une partie de votre commande est sur commande : je vous confirme le délai sur WhatsApp.</p>` : '')
     + `<a class="wa" id="send" href="${waHref(waNum, message())}" target="_blank" rel="noopener">${label}</a>
     <p class="hint">WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à appuyer sur Envoyer. <button class="link" type="button" id="see-cgv">CGV</button></p>`;
