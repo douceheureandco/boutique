@@ -1,0 +1,12 @@
+# Fichiers de travail de la mise à jour automatique : ne jamais publier (données clients)
+db/
+gh/
+ph_in/
+ph_out/
+ph_gh/
+outils/
+*.py
+*.json
+prev.html
+boutique.html
+template.html
