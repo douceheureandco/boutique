@@ -1,0 +1,661 @@
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Douce Heure &amp; Co · Boutique Bénin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout : en-tête ivoire avec logo marine, barre de rubriques collante, grille de produits ; « Ma commande » reste visible en bas, la commande s'ouvre en panneau (bas d'écran sur téléphone) */
+:root{
+  --navy:#1E3A5F; --gold:#C9A96E; --gold-ink:#8F6D33;
+  --bg:#FBF8F3; --surface:#FFFFFF; --surface-2:#F3EDE3; --fg:#1A2634; --muted:#66707B; --line:#E5DDD0;
+  --accent:#1E3A5F; --accent-fg:#FFFFFF; --ok:#2F7A4E; --warn:#A8661A; --wa:#1F8F55;
+  --t-cabine:#DCE5EE; --t-boutique:#F1E4D2; --t-essentiels:#E7E4EC; --t-techno:#DDE9E3;
+  --display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:"Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111820; --surface:#18212B; --surface-2:#1F2935; --fg:#ECE5D9; --muted:#9BA6B2; --line:#2B3744;
+  --accent:#C9A96E; --accent-fg:#14202C; --gold-ink:#D8BB83; --ok:#6CC08F; --warn:#E2A85A; --navy:#E9E1D3;
+  --t-cabine:#1E2B3A; --t-boutique:#2E2619; --t-essentiels:#26232F; --t-techno:#1C2B25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111820; --surface:#18212B; --surface-2:#1F2935; --fg:#ECE5D9; --muted:#9BA6B2; --line:#2B3744;
+  --accent:#C9A96E; --accent-fg:#14202C; --gold-ink:#D8BB83; --ok:#6CC08F; --warn:#E2A85A; --navy:#E9E1D3;
+  --t-cabine:#1E2B3A; --t-boutique:#2E2619; --t-essentiels:#26232F; --t-techno:#1C2B25; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.logo{font-family:var(--display);font-style:italic;font-weight:500;color:var(--navy);line-height:1;white-space:nowrap}
+.logo span{font-size:.62em}
+
+/* Accueil */
+.home{padding-block:40px 32px;display:flex;flex-direction:column;gap:28px}
+.home .logo{font-size:clamp(46px,9vw,72px)}
+.home .k{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink);margin-top:10px}
+.home h1{font-size:clamp(28px,4.4vw,40px);font-weight:500;max-width:22ch;line-height:1.1}
+.home .lead{color:var(--muted);max-width:56ch;margin:8px 0 0}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.path{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.path:hover{border-color:var(--gold);transform:translateY(-2px)}
+.path .t{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.05}
+.path .d{color:var(--muted);font-size:14.5px}
+.path ul{margin:4px 0 0;padding-left:18px;color:var(--fg);font-size:14px}
+.path .go{margin-top:auto;padding-top:10px;color:var(--gold-ink);font-weight:600}
+.path.pro{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.path.pro .d,.path.pro ul{color:color-mix(in srgb,var(--accent-fg) 82%,transparent)}
+.path.pro .go{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface-2);border-radius:12px;padding:14px 16px;font-size:14px;min-width:0}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1E3A5F;font-weight:600;font-size:12.5px;margin-bottom:6px}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+
+/* Barre du catalogue */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-block:10px;display:flex;flex-direction:column;gap:10px}
+.bar-top{display:flex;gap:12px;align-items:center}
+.bar-top .logo{font-size:26px;background:none;border:none;padding:0}
+.who{display:flex;gap:2px;background:var(--surface-2);border-radius:99px;padding:3px;margin-left:auto;flex:none}
+.who button{border:none;background:none;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.who button.on{background:var(--accent);color:var(--accent-fg);font-weight:500}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:0 14px;min-width:0}
+.search input{border:none;background:none;outline:none;padding:9px 0;width:100%;min-width:0}
+.search svg{width:16px;height:16px;color:var(--muted);flex:none}
+.row2{display:flex;gap:10px;align-items:center}
+.row2 .search{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip .c{opacity:.6;margin-left:5px;font-size:12px}
+.brands .chip{padding:4px 11px;font-size:12.5px;background:none}
+.brands .chip.on{background:var(--surface-2);color:var(--fg);border-color:var(--gold)}
+
+main{padding-block:20px 120px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-size:30px;font-weight:500}
+.sec-h span{color:var(--muted);font-size:13.5px}
+.banner{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:var(--surface-2);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+.banner b{font-weight:600}
+.banner .sep{width:1px;height:16px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ph{position:relative;aspect-ratio:5/4;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;padding:12px;width:100%;color:var(--gold-ink);text-align:center}
+.ph.cabine{background:var(--t-cabine)}.ph.boutique{background:var(--t-boutique)}.ph.essentiels{background:var(--t-essentiels)}.ph.techno{background:var(--t-techno)}
+.ph .mono{font-family:var(--display);font-style:italic;font-size:50px;line-height:1;opacity:.85}
+.ph .bn{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ph .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
+.pd .ph:has(.pimg){height:280px}
+.ph .rub{z-index:1;position:absolute;left:10px;top:10px;background:var(--surface);border-radius:99px;padding:2px 9px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.ph .more{z-index:1;position:absolute;right:10px;bottom:10px;font-size:11.5px;color:var(--fg);background:var(--surface);border-radius:99px;padding:2px 9px}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.brand{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;min-height:1.4em}
+.name{font-family:var(--display);font-size:20px;line-height:1.15;font-weight:600;background:none;border:none;padding:0;text-align:left;overflow-wrap:anywhere}
+.cf{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.price small{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:uppercase;display:block}
+.stock{font-size:12px;color:var(--ok)}
+.stock.low{color:var(--warn)}
+.add{border:1px solid var(--accent);background:none;color:var(--fg);border-radius:99px;padding:8px 12px;font-weight:500;font-size:14px;width:100%}
+.add:hover{background:var(--accent);color:var(--accent-fg)}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--accent);border-radius:99px;background:var(--accent);color:var(--accent-fg)}
+.qty button{border:none;background:none;color:inherit;width:38px;height:36px;font-size:19px;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty span{font-weight:600;font-variant-numeric:tabular-nums}
+.empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--display);font-size:24px;color:var(--fg);font-weight:600}
+
+/* Pied de page */
+.foot{background:var(--surface-2);border-top:1px solid var(--line)}
+.foot .wrap{padding-block:28px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.foot h3{font-size:21px;margin-bottom:6px}
+.foot p{margin:0 0 6px;color:var(--muted);font-size:13.5px}
+.foot ul{margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.foot ul b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.tel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.tel b{font-size:16px;user-select:all}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px;font-size:12.5px}
+.link{border:none;background:none;padding:0;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;font-size:13.5px}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
+
+/* Barre « Ma commande » */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:0;pointer-events:none}
+.dock .wrap{display:flex;justify-content:center}
+.dock button{pointer-events:auto;display:flex;align-items:center;gap:14px;border:none;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:10px 12px 10px 20px;box-shadow:0 8px 28px rgba(20,32,48,.25);width:min(520px,100%);text-align:left}
+.dock .n{background:var(--gold);color:#1E3A5F;border-radius:99px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-weight:600;font-size:13px;padding:0 7px}
+.dock .l{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.dock .l b{font-weight:600}
+.dock .l span{font-size:12.5px;opacity:.8}
+.dock .go{background:color-mix(in srgb,var(--accent-fg) 14%,transparent);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+
+/* Panneaux */
+.scrim{position:fixed;inset:0;background:rgba(10,18,28,.5);z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);z-index:41;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:27px;font-weight:500}
+.x{border:none;background:none;font-size:28px;line-height:1;width:38px;height:38px;border-radius:50%;flex:none}
+.x:hover{background:var(--surface-2)}
+.sb{flex:1;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:18px}
+.sf{padding:12px 18px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.blk h3{font-family:var(--body);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:600;margin-bottom:8px}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln:first-child{padding-top:0}
+.ln .t{flex:1;min-width:0}
+.ln .t b{display:block;font-weight:500;line-height:1.3}
+.ln .t span{font-size:12.5px;color:var(--muted)}
+.ln .qty{flex:none;background:none;color:var(--fg);border-color:var(--line)}
+.ln .qty button{width:32px;height:32px}
+.ln .qty span{min-width:20px;text-align:center}
+.opts{display:grid;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt input{accent-color:var(--navy);margin:0;flex:none}
+.opt .t{flex:1;min-width:0}
+.opt .t small{display:block;color:var(--muted);font-size:12.5px}
+.opt b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.form input,.form textarea{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 11px;font-size:15px;width:100%;min-width:0}
+.form textarea{min-height:64px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.form input.bad{border-color:var(--warn)}
+.tot{display:grid;gap:4px;font-size:14.5px}
+.tot div{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.tot .g{font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.tot .g b{font-family:var(--display);font-size:25px;font-weight:600}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;border-radius:99px;padding:13px;font-weight:600;text-decoration:none;font-size:15.5px;border:none}
+.wa[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.hint{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+.hint.warn{color:var(--warn)}
+.pd .ph{aspect-ratio:auto;height:150px;border-radius:12px}
+.pd .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.pd .desc{white-space:pre-line;font-size:14.5px;line-height:1.6;margin:0}
+.pd .name{font-size:28px;cursor:default}
+.cgv{font-size:13.5px;line-height:1.6;white-space:pre-line;color:var(--fg)}
+.done{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center;padding:30px 6px}
+.done .logo{font-size:40px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);border-radius:99px;padding:9px 18px;font-size:14px;z-index:60;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+
+@media (max-width:760px){
+  .paths{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .name{font-size:17px}.cb{padding:10px 11px 12px}
+  .ph .mono{font-size:40px}
+  .sheet{top:auto;width:100%;max-height:94vh;border-radius:18px 18px 0 0;padding-left:env(safe-area-inset-left,0px)}
+  .who button{padding:6px 10px;font-size:12.5px}
+  .bar-top .logo{font-size:22px}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Inscription, statut pro, espace Caroline */
+.reg{padding-block:28px 40px;display:flex;flex-direction:column;gap:18px;max-width:640px}
+.reg .logo{font-size:34px}
+.reg h1{font-size:clamp(28px,4.4vw,38px);font-weight:500;line-height:1.1}
+.reg p{margin:0;color:var(--muted)}
+.reg .form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.reg .acts{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:99px;padding:13px 18px;font-weight:600;font-size:15.5px;background:var(--accent);color:var(--accent-fg);text-decoration:none}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line);font-weight:500}
+.btn.sm{padding:8px 14px;font-size:13.5px}
+.status{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:14px;border:1px solid var(--line);background:var(--surface)}
+.status.wait{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
+.status.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.status .grow{flex:1;min-width:0}
+.status b{font-weight:600}
+.status .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ribbon{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;background:var(--accent);color:var(--accent-fg);border-radius:12px;padding:11px 16px;margin-bottom:16px;font-size:14.5px;font-weight:500}
+.ribbon b{color:var(--gold);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:12.5px}
+.prebadge{z-index:1;position:absolute;left:10px;bottom:10px;background:var(--gold);color:#1E3A5F;border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stock.pre{color:var(--gold-ink);font-weight:500}
+.split{display:block;font-size:12px;color:var(--warn);margin-top:5px;text-align:center}
+.ln .split{text-align:right}
+.newbadge{z-index:1;position:absolute;left:10px;top:36px;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.chip.new:not(.on){border-color:var(--gold);color:var(--gold-ink);font-weight:500}
+.ask{font-size:13.5px;color:var(--gold-ink);font-weight:500}
+.owner-btn{border:1px dashed var(--gold);background:none;color:var(--gold-ink);border-radius:99px;padding:5px 11px;font-size:12.5px;flex:none}
+.pro-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pro-row .grow{flex:1;min-width:0}
+.pro-row b{font-weight:500;display:block}
+.pro-row span{font-size:12.5px;color:var(--muted);display:block;overflow-wrap:anywhere}
+.pro-row .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:500}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.pill.off{background:var(--surface-2);color:var(--muted)}
+.linkbox{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;user-select:all}
+.form textarea.big{min-height:120px}
+</style>
+
+<section id="home" class="wrap home" hidden>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div class="logo">Douce Heure <span>&amp; co</span></div><div class="k">Boutique en ligne · Bénin</div></div></div>
+  <div><h1>Vos produits de soin, choisis avec une professionnelle.</h1>
+  <p class="lead">Phytomer, Bloomea, Pur Eden, Manucurist et nos essentiels beauté. Choisissez vos produits, envoyez votre commande sur WhatsApp : je vous réponds personnellement.</p></div>
+  <div class="paths">
+    <button class="path" type="button" data-who="part"><span class="t">Je suis un(e) particulier(e)</span><span class="d">Soins visage et corps à utiliser chez vous.</span><ul><li>Prix public affiché</li><li>Conseil personnalisé sur WhatsApp</li></ul><span class="go">Voir les soins →</span></button>
+    <button class="path pro" type="button" data-who="pro"><span class="t">Je suis un(e) professionnel(le)</span><span class="d">Instituts, spas, hôtels, esthéticiennes.</span><ul><li>Prix professionnels après validation de votre accès</li><li>Produits de revente et essentiels</li><li>Quantités au choix, selon le stock</li></ul><span class="go">Demander mon accès pro →</span></button>
+  </div>
+  <ol class="steps">
+    <li><b>Présentez-vous</b><span>Nom, téléphone, e-mail. Une seule fois.</span></li>
+    <li><b>Choisissez</b><span>Ajoutez vos produits et les quantités.</span></li>
+    <li><b>Envoyez</b><span>Votre commande part sur WhatsApp, prête à envoyer.</span></li>
+    <li><b>Je confirme</b><span>Disponibilité, total, paiement et livraison.</span></li>
+  </ol>
+</section>
+
+<section id="reg" class="wrap reg" hidden></section>
+
+<div class="bar" id="bar" hidden><div class="wrap">
+  <div class="bar-top">
+    <button class="logo" type="button" id="to-home" aria-label="Retour à l'accueil">Douce Heure <span>&amp; co</span></button>
+    
+    <div class="who" role="group" aria-label="Je suis"><button type="button" data-who="part">Particulier(e)</button><button type="button" data-who="pro">Pro</button></div>
+  </div>
+  <div class="row2"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Produit, marque, référence…" aria-label="Rechercher"></label></div>
+  <div class="chips" id="rubs" role="tablist" aria-label="Rubriques"></div>
+  <div class="chips brands" id="brands" aria-label="Marques"></div>
+</div></div>
+
+<main class="wrap" id="main" hidden></main>
+
+<footer class="foot" id="foot"><div class="wrap">
+  <div><h3>Une question ?</h3><p>Je vous conseille sur le choix des produits, des quantités ou d'une technologie.</p><div class="tel"><b id="wa-num"></b><button class="mini" type="button" id="copy-num">Copier</button><a class="mini" id="wa-direct" href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+  <div><h3>Livraison &amp; retrait</h3><ul id="ship-list"></ul></div>
+  <div><h3>Paiement</h3><p>MoMo, KkiaPay ou espèces au retrait à l’Institut. Le paiement se fait après ma confirmation de votre commande.</p><button class="link" type="button" id="open-cgv">Conditions générales de vente</button></div>
+  <div class="legal" id="legal"></div>
+</div></footer>
+
+<div class="dock" id="dock" hidden><div class="wrap"><button type="button" id="open-cart"><span class="n" id="dock-n">0</span><span class="l"><b>Ma commande</b><span id="dock-t"></span></span><span class="go">Voir et envoyer</span></button></div></div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sh"><h2 id="sheet-title"></h2><button class="x" type="button" id="close-sheet" aria-label="Fermer">×</button></div>
+  <div class="sb" id="sheet-body"></div>
+  <div class="sf" id="sheet-foot"></div>
+</aside>
+
+<script id="shop-data" type="application/json">{"wa":"2290191350760","url":"https://douceheureandco.github.io/boutique/benin/","trigger":"","updated":"2026-12-07","products":[{"id":"bjztzwxhl7x","ref":"000640","name":"Trousse de Noël Phytomer - bleu marine","brand":"Phytomer","rub":"boutique","aud":"tous","part":5310,"stock":7,"desc":"","pa":"cf4599d88523e5092957bb1774774b4a","new":1,"img":"photos/cf4599d88523e5092957bb1774774b4a.jpg"},{"id":"bjzmid2b1c2","ref":"","name":"Studex Advanced 2 en 1 - Piercing Aftercare Cleanser - 100 ml","brand":"Studex","rub":"boutique","aud":"tous","part":18000,"stock":11,"desc":"","pa":"22bee2aa6a86250ee48ce45f86e442e5","new":1,"img":"photos/22bee2aa6a86250ee48ce45f86e442e5.jpg"},{"id":"bjyhsmid0ee","ref":"PPGIF0120","name":"Bougie Sea Holistic Phytomer - 130 g","brand":"Phytomer","rub":"boutique","aud":"tous","part":25000,"stock":4,"desc":"","pa":"7762c2c808c20b0290afe527d90e5f5b","new":1,"img":"photos/7762c2c808c20b0290afe527d90e5f5b.jpg"},{"id":"bju7w3hk6lr","ref":"PFSCV076","name":"Oligomer Sensation Bien-Être - Crème corps hydratante aux oligo-éléments - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":36221,"stock":9,"desc":"","pa":"7387bad431ad3cbe8939b2abb9f44835","new":1,"img":"photos/7387bad431ad3cbe8939b2abb9f44835.jpg"},{"id":"bjsxraa0cmf","ref":"000588","name":"Savons aux Algues - Soin nettoyant et gommant - 150 g","brand":"Phytomer","rub":"boutique","aud":"tous","part":14000,"stock":2,"desc":"","pa":"e0e23784154e9075270e5ace3217df94","new":1,"img":"photos/e0e23784154e9075270e5ace3217df94.jpg"},{"id":"bjsiemwvtf3","ref":"PFSVV188","name":"Oligopur Gel ciblé imperfections - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":25909,"stock":3,"desc":"","pa":"3774f32a220cc77f76d396ef64b7c0f7","new":1,"img":"photos/3774f32a220cc77f76d396ef64b7c0f7.jpg"},{"id":"bjqwsrlbjfy","ref":"PFSOV174","name":"Solution Soleil Ocean+ - Crème solaire Spf50+ - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":42600,"stock":2,"desc":"","pa":"f58a7cbbe4dac8511fcb3a87973763e1","new":1,"img":"photos/f58a7cbbe4dac8511fcb3a87973763e1.jpg"},{"id":"bjqq17u69o7","ref":"000265","name":"Roll-on huiles essentielles - Beaux Rêves","brand":"Pur Eden","rub":"boutique","aud":"tous","part":7500,"stock":1,"desc":"","pa":"479d554f50056dc78b9d8cb5cb898615","new":1,"img":"photos/479d554f50056dc78b9d8cb5cb898615.jpg"},{"id":"bjqg538c54g","ref":"PFSVV614","name":"Revelation Lumiere - Masque clarté force minérale - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":34203,"stock":8,"desc":"","pa":"4e5841bf3024a90567a8f45ac0331ccf","new":1,"img":"photos/4e5841bf3024a90567a8f45ac0331ccf.jpg"},{"id":"bjp9vcr9085","ref":"","name":"Dissolvant Green Flash - 500 ml","brand":"Manucurist","rub":"boutique","aud":"tous","part":11500,"stock":6,"desc":"","pa":"d34ef7a83d85f2b841666ffb79f0468a","new":1,"img":"photos/d34ef7a83d85f2b841666ffb79f0468a.jpg"},{"id":"bjoy4z4uks7","ref":"","name":"Boost Métabolisme - 30 comprimés","brand":"Epycure","rub":"boutique","aud":"tous","part":21000,"stock":1,"desc":"","pa":"6b268b27a319b8e20d32243a1e8f9e72","new":1,"img":"photos/6b268b27a319b8e20d32243a1e8f9e72.jpg"},{"id":"bjoav0qnk0x","ref":"PFSCV074","name":"Oligomer Sensation Bien-Être - Gelée de douche hydratante - 200 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":20428,"stock":2,"desc":"","pa":"43b480860c9ea3e13d2a4f0e717bc7c4","new":1,"img":"photos/43b480860c9ea3e13d2a4f0e717bc7c4.jpg"},{"id":"bjnkbfc5v9p","ref":"000611","name":"Coffret Fête des Mères 2026","brand":"Phytomer","rub":"boutique","aud":"tous","part":40200,"stock":6,"desc":"","pa":"1419218aa2fa39ce6eab25e7bb644141","new":1,"img":"photos/1419218aa2fa39ce6eab25e7bb644141.jpg"},{"id":"bjnh86fojtr","ref":"000529","name":"Oligomer Sensation Bien-Être - Bain relaxant force minérale - 250 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":24758,"stock":2,"desc":"","pa":"d6b0d72ca324b9137d1fbb73fbed61fe","new":1,"img":"photos/d6b0d72ca324b9137d1fbb73fbed61fe.jpg"},{"id":"bjlvsub6rsr","ref":"000655","name":"Pochette pinceaux (coffret pinceaux)","brand":"Novi Pro","rub":"boutique","aud":"tous","part":14500,"stock":2,"desc":"","pa":"01d067882aa3afc83ad484c48064d134","new":1,"img":"photos/01d067882aa3afc83ad484c48064d134.jpg"},{"id":"bjler4izeri","ref":"000266","name":"Roll-on huiles essentielles - Bonne Humeur","brand":"Pur Eden","rub":"boutique","aud":"tous","part":7500,"stock":3,"desc":"","pa":"136a0727ebdb9050fb618314366d3038","new":1,"img":"photos/136a0727ebdb9050fb618314366d3038.jpg"},{"id":"bjkunbq847e","ref":"000152","name":"Shampooing cils inZEbox - Ze lash Shampoo - 50 ml","brand":"Inzebox","rub":"boutique","aud":"tous","part":13200,"stock":5,"desc":"","pa":"c0070d7e44f49bb9fa1e4ed38735e676","new":1,"img":"photos/c0070d7e44f49bb9fa1e4ed38735e676.jpg"},{"id":"bjkazpf3ezv","ref":"PFSCV078","name":"Oligobooster - Concentré hydratant corps remise en forme - 125 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":46261,"stock":3,"desc":"","pa":"3205804c71d25dcdbbcc70bf962b1107","new":1,"img":"photos/3205804c71d25dcdbbcc70bf962b1107.jpg"},{"id":"bjk16rwkfe9","ref":"000359","name":"Gua sha en jade","brand":"","rub":"boutique","aud":"tous","part":2800,"stock":6,"desc":"","pa":"7c9684b22e6eb3eea32c102de9fe744a","new":1,"img":"photos/7c9684b22e6eb3eea32c102de9fe744a.jpg"},{"id":"bjjhj32fzi8","ref":"000606","name":"Trousse / Pochette Découverte Phytomer 2026","brand":"Phytomer","rub":"boutique","aud":"tous","part":44100,"stock":4,"desc":"","pa":"1a367f8a280dd628c63edf61e8900d28","new":1,"img":"photos/1a367f8a280dd628c63edf61e8900d28.jpg"},{"id":"bjiz2nlsp50","ref":"000235","name":"Calendrier de l'Avent","brand":"Novi Pro","rub":"boutique","aud":"tous","part":38000,"stock":5,"desc":"","pa":"503ef03cf3e1316eea56c95bfb1a14fa","new":1,"img":"photos/503ef03cf3e1316eea56c95bfb1a14fa.jpg"},{"id":"bjh6rawvz6j","ref":"PFSVV846","name":"Aqua Optimal - Soin Hydratant Visage et Yeux (homme) - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":42900,"stock":3,"desc":"","pa":"ee8ee143c53b5336c8988b9ad1daaefb","new":1,"img":"photos/ee8ee143c53b5336c8988b9ad1daaefb.jpg"},{"id":"bjgphnlnbo6","ref":"PFSCV333","name":"Seatonic - Huile fermeté et vergetures - 125 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":49723,"stock":3,"desc":"","pa":"a8ba57eb287793913480ccbc7ac2c4ec","new":1,"img":"photos/a8ba57eb287793913480ccbc7ac2c4ec.jpg"},{"id":"bjg7nkdjzvi","ref":"PFSOV169","name":"Sunactive - Crème solaire protectrice SPF30 - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":33135,"stock":1,"desc":"","pa":"bb0d544b28c044a46bce164f0e421c3a","new":1,"img":"photos/bb0d544b28c044a46bce164f0e421c3a.jpg"},{"id":"bjg5a0u6oap","ref":"PFSVV130","name":"Souffle Marin Sérum Oxygénant Energisant - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":41888,"stock":3,"desc":"","pa":"ebd25ce541fb768a0b6c93b59d847861","new":1,"img":"photos/ebd25ce541fb768a0b6c93b59d847861.jpg"},{"id":"bjfvwpjvlji","ref":"000071","name":"Hydra-Active Sérum - 30 ml","brand":"Bloomea","rub":"boutique","aud":"tous","part":23500,"stock":3,"desc":"","pa":"7c9c85025d07aba360bada514a87f458","new":1,"img":"photos/7c9c85025d07aba360bada514a87f458.jpg"},{"id":"bjfhtrz7vh6","ref":"000358","name":"Pierre de massage « mushroom » en jade","brand":"","rub":"boutique","aud":"tous","part":3000,"stock":5,"desc":"","pa":"c5bc61d25b82782cd663fe562eb3b99b","new":1,"img":"photos/c5bc61d25b82782cd663fe562eb3b99b.jpg"},{"id":"bjfa0t6ha73","ref":"PFSVV351","name":"Sublime Nuit Baume Lissant rénovateur de peau - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":72285,"stock":4,"desc":"","pa":"2d98aaded31eb8c553ee447ffe208a0c","new":1,"img":"photos/2d98aaded31eb8c553ee447ffe208a0c.jpg"},{"id":"bjebl8lp2mw","ref":"PFSCV060","name":"Gommage Corps Crémeux à l'Oligomer et aux deux sables - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":37665,"stock":6,"desc":"","pa":"832e528890acbd866b6fdf63af99726a","new":1,"img":"photos/832e528890acbd866b6fdf63af99726a.jpg"},{"id":"bjbqqum5djk","ref":"PFSCV326","name":"Celluli Night Coach Sleeping Masque intensif cellulite - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":58300,"stock":3,"desc":"","pa":"55b0fdce5abebbb8d0629be6a21f9ee9","new":1,"img":"photos/55b0fdce5abebbb8d0629be6a21f9ee9.jpg"},{"id":"bjavrd85pg4","ref":"000643","name":"Trousse de Noël Phytomer - beige","brand":"Phytomer","rub":"boutique","aud":"tous","part":8065,"stock":2,"desc":"","pa":"77ebba15eff16d9de6fff446f8a2a149","new":1,"img":"photos/77ebba15eff16d9de6fff446f8a2a149.jpg"},{"id":"bjaiyi1ex2w","ref":"","name":"Roll-on huiles essentielles - Sérénité","brand":"Pur Eden","rub":"boutique","aud":"tous","part":7500,"stock":1,"desc":"","pa":"a20d36cdb0a9e79b4aa3d12b611b8c0f","new":1,"img":"photos/a20d36cdb0a9e79b4aa3d12b611b8c0f.jpg"},{"id":"bjacxlqcib0","ref":"PFSVV123","name":"Rosée Visage - Mousse Nettoyante Douceur - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":27011,"stock":1,"desc":"","pa":"1f91e0428c00a3a7af4de95d0fee198e","new":1,"img":"photos/1f91e0428c00a3a7af4de95d0fee198e.jpg"},{"id":"bj6z8g1c2rn","ref":"000075","name":"Primor Too - 25 g","brand":"Bloomea","rub":"boutique","aud":"tous","part":15000,"stock":3,"desc":"","pa":"46301e36e148f494f0687e3820bc1f8f","new":1,"img":"photos/46301e36e148f494f0687e3820bc1f8f.jpg"},{"id":"bj6rc938l81","ref":"","name":"Green Flash - Pince de retrait (à l'unité)","brand":"Manucurist","rub":"boutique","aud":"tous","part":12000,"stock":5,"desc":"","pa":"7755749544f337b45d7e55473fda20eb","new":1,"img":"photos/7755749544f337b45d7e55473fda20eb.jpg"},{"id":"bj6bc4aduqy","ref":"PFSVV619","name":"Pigment 2D Sérum Haute Correction Taches - 30 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":66961,"stock":3,"desc":"","pa":"cfd4c83cbe58e14a9317b71b4dd8c410","new":1,"img":"photos/cfd4c83cbe58e14a9317b71b4dd8c410.jpg"},{"id":"bj65esl3p1e","ref":"PFSCV145","name":"Embellisseur Jambes Crème correctrice imperfections - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":48300,"stock":3,"desc":"","pa":"4ec1a55d86d91665b09a1e7ad34167b3","new":1,"img":"photos/4ec1a55d86d91665b09a1e7ad34167b3.jpg"},{"id":"bj2l51rafru","ref":"000448","name":"Calendrier de l'après","brand":"Novi Pro","rub":"boutique","aud":"tous","part":21000,"stock":4,"desc":"","pa":"a5df93fa9c03ab2ded9081dfa9f1d674","new":1,"img":"photos/a5df93fa9c03ab2ded9081dfa9f1d674.jpg"},{"id":"bj2gqfvcd9t","ref":"000264","name":"Roll-on huiles essentielles - Concentration","brand":"Pur Eden","rub":"boutique","aud":"tous","part":7500,"stock":4,"desc":"","pa":"9032fdaacf950fab04d3707808f272f9","new":1,"img":"photos/9032fdaacf950fab04d3707808f272f9.jpg"},{"id":"bj1t7agj8ij","ref":"PFSVV336","name":"Expert Jeunesse Masque Lissant repulpant - 50 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":37300,"stock":5,"desc":"","pa":"c45bb0713df77cc6b500d98380a32b25","new":1,"img":"photos/c45bb0713df77cc6b500d98380a32b25.jpg"},{"id":"bj1rqj64fn7","ref":"PFSCV607","name":"Body Declic Crème Minceur et Cellulite - 150 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":48600,"stock":3,"desc":"","pa":"78a278d64f881963e560f28e94fcfac5","new":1,"img":"photos/78a278d64f881963e560f28e94fcfac5.jpg"},{"id":"bj1qkue9lb1","ref":"","name":"Appétit Manager - Complément alimentaire en poudre Nuclever","brand":"NUCLUVER","rub":"boutique","aud":"tous","part":21000,"stock":4,"desc":"","pa":"72c5e9ab50f9e835ab08bca0b4ec890d","new":1,"img":"photos/72c5e9ab50f9e835ab08bca0b4ec890d.jpg"},{"id":"bj19agxjh9b","ref":"PFSOV175","name":"Sunactive - Crème solaire protectrice SPF30 - 125 ml","brand":"Phytomer","rub":"boutique","aud":"tous","part":44817,"stock":1,"desc":"","pa":"12c09c3c73ed96eaed558eb09055960c","new":1,"img":"photos/12c09c3c73ed96eaed558eb09055960c.jpg"},{"id":"bj0g4fero05","ref":"000216","name":"Lipo-Cell Gel Amincissant - 125 ml","brand":"Bloomea","rub":"boutique","aud":"tous","part":19800,"stock":3,"desc":"","pa":"61f5a780ace661ad03d168d629a1ef32","new":1,"img":"photos/61f5a780ace661ad03d168d629a1ef32.jpg"},{"id":"bj002eqyjej","ref":"000074","name":"Primor Free - 25 g","brand":"Bloomea","rub":"boutique","aud":"tous","part":15000,"stock":3,"desc":"","pa":"ba2af860f2c36287ff51840f6f82669f","new":1,"img":"photos/ba2af860f2c36287ff51840f6f82669f.jpg"}],"photos":{"cf4599d88523e5092957bb1774774b4a":"photos/cf4599d88523e5092957bb1774774b4a.jpg","22bee2aa6a86250ee48ce45f86e442e5":"photos/22bee2aa6a86250ee48ce45f86e442e5.jpg","7762c2c808c20b0290afe527d90e5f5b":"photos/7762c2c808c20b0290afe527d90e5f5b.jpg","7387bad431ad3cbe8939b2abb9f44835":"photos/7387bad431ad3cbe8939b2abb9f44835.jpg","e0e23784154e9075270e5ace3217df94":"photos/e0e23784154e9075270e5ace3217df94.jpg","3774f32a220cc77f76d396ef64b7c0f7":"photos/3774f32a220cc77f76d396ef64b7c0f7.jpg","f58a7cbbe4dac8511fcb3a87973763e1":"photos/f58a7cbbe4dac8511fcb3a87973763e1.jpg","479d554f50056dc78b9d8cb5cb898615":"photos/479d554f50056dc78b9d8cb5cb898615.jpg","4e5841bf3024a90567a8f45ac0331ccf":"photos/4e5841bf3024a90567a8f45ac0331ccf.jpg","d34ef7a83d85f2b841666ffb79f0468a":"photos/d34ef7a83d85f2b841666ffb79f0468a.jpg","6b268b27a319b8e20d32243a1e8f9e72":"photos/6b268b27a319b8e20d32243a1e8f9e72.jpg","43b480860c9ea3e13d2a4f0e717bc7c4":"photos/43b480860c9ea3e13d2a4f0e717bc7c4.jpg","1419218aa2fa39ce6eab25e7bb644141":"photos/1419218aa2fa39ce6eab25e7bb644141.jpg","d6b0d72ca324b9137d1fbb73fbed61fe":"photos/d6b0d72ca324b9137d1fbb73fbed61fe.jpg","01d067882aa3afc83ad484c48064d134":"photos/01d067882aa3afc83ad484c48064d134.jpg","136a0727ebdb9050fb618314366d3038":"photos/136a0727ebdb9050fb618314366d3038.jpg","c0070d7e44f49bb9fa1e4ed38735e676":"photos/c0070d7e44f49bb9fa1e4ed38735e676.jpg","3205804c71d25dcdbbcc70bf962b1107":"photos/3205804c71d25dcdbbcc70bf962b1107.jpg","7c9684b22e6eb3eea32c102de9fe744a":"photos/7c9684b22e6eb3eea32c102de9fe744a.jpg","1a367f8a280dd628c63edf61e8900d28":"photos/1a367f8a280dd628c63edf61e8900d28.jpg","503ef03cf3e1316eea56c95bfb1a14fa":"photos/503ef03cf3e1316eea56c95bfb1a14fa.jpg","ee8ee143c53b5336c8988b9ad1daaefb":"photos/ee8ee143c53b5336c8988b9ad1daaefb.jpg","a8ba57eb287793913480ccbc7ac2c4ec":"photos/a8ba57eb287793913480ccbc7ac2c4ec.jpg","bb0d544b28c044a46bce164f0e421c3a":"photos/bb0d544b28c044a46bce164f0e421c3a.jpg","ebd25ce541fb768a0b6c93b59d847861":"photos/ebd25ce541fb768a0b6c93b59d847861.jpg","7c9c85025d07aba360bada514a87f458":"photos/7c9c85025d07aba360bada514a87f458.jpg","c5bc61d25b82782cd663fe562eb3b99b":"photos/c5bc61d25b82782cd663fe562eb3b99b.jpg","2d98aaded31eb8c553ee447ffe208a0c":"photos/2d98aaded31eb8c553ee447ffe208a0c.jpg","832e528890acbd866b6fdf63af99726a":"photos/832e528890acbd866b6fdf63af99726a.jpg","55b0fdce5abebbb8d0629be6a21f9ee9":"photos/55b0fdce5abebbb8d0629be6a21f9ee9.jpg","77ebba15eff16d9de6fff446f8a2a149":"photos/77ebba15eff16d9de6fff446f8a2a149.jpg","a20d36cdb0a9e79b4aa3d12b611b8c0f":"photos/a20d36cdb0a9e79b4aa3d12b611b8c0f.jpg","1f91e0428c00a3a7af4de95d0fee198e":"photos/1f91e0428c00a3a7af4de95d0fee198e.jpg","46301e36e148f494f0687e3820bc1f8f":"photos/46301e36e148f494f0687e3820bc1f8f.jpg","7755749544f337b45d7e55473fda20eb":"photos/7755749544f337b45d7e55473fda20eb.jpg","cfd4c83cbe58e14a9317b71b4dd8c410":"photos/cfd4c83cbe58e14a9317b71b4dd8c410.jpg","4ec1a55d86d91665b09a1e7ad34167b3":"photos/4ec1a55d86d91665b09a1e7ad34167b3.jpg","a5df93fa9c03ab2ded9081dfa9f1d674":"photos/a5df93fa9c03ab2ded9081dfa9f1d674.jpg","9032fdaacf950fab04d3707808f272f9":"photos/9032fdaacf950fab04d3707808f272f9.jpg","c45bb0713df77cc6b500d98380a32b25":"photos/c45bb0713df77cc6b500d98380a32b25.jpg","78a278d64f881963e560f28e94fcfac5":"photos/78a278d64f881963e560f28e94fcfac5.jpg","72c5e9ab50f9e835ab08bca0b4ec890d":"photos/72c5e9ab50f9e835ab08bca0b4ec890d.jpg","12c09c3c73ed96eaed558eb09055960c":"photos/12c09c3c73ed96eaed558eb09055960c.jpg","61f5a780ace661ad03d168d629a1ef32":"photos/61f5a780ace661ad03d168d629a1ef32.jpg","ba2af860f2c36287ff51840f6f82669f":"photos/ba2af860f2c36287ff51840f6f82669f.jpg"},"enc":{"iv":"9NvpqEDwVCdL2ecC","ct":"sh/GZ8N0yNIT6ze8toxvRg+/08pfguHOHU0OSfWcc2jXAZoU9NkeoJWk6PjNHbhdh5wP4N2IMKNWO1JU/u1vjsjneQaAIijzjYEDjp2GTUM1CcZheDRGmu0vU7rnqmft+FNIl+rO/0AT7ai2YzRRETeZ6XDRI4S4R4E5BANrVhNObtLtFzhWgd+iadsRGUHYedL0UR0T9jMTsU8OFd1itovJchVw3NfQH40wgmLR7bijIE8q9JUEhoCwhtMSLwVKrwysrRY/AZkSHA3dgEOPxhePs50x0rhSvEu10dG7csyPri4Nw6DUazLv/87l46/cfA/o7zV7ZD4h/+M8riM4BiOsUR3090uH6v68UHY9b91OvnktUytSBe8OEejpeKlldYOB2EhVDHXnD3oMxrDDy0VB8KJ1LDt7yMbMmKEueZuY5OcQhEfeelxn2IOjGs8IyhdWpRDffCEEuHqRP5hUSJb0Xj7AYE9fgR6ytPvNI7Pe37K711DYtXfYg523UonErosTLeiKRLUCu1K1egEC1T/qJsT6kk0T8xRA925JX4tvzuZ+hBljikEkeNoxLFxP7NYD1paPg5HrM7QcHwzUdGH+kMUa7QPjYe3SmXwypK3lJCV5Q00GLee5C66s6jkT0gJtCHu863dnPHxWnYBYgfX4BoAOV44DdzbCXAOP2GVhO1caByvEjzQfgYlRwtjVnY9jrVPg3Zd4ieo+Tk4RVJ5xQj5DRWwADlS5amlyhiz7JKL/YcBrJrotKrXOT5MU2AudIQfVAMnyJ0W0b28u61ZsMTROHkG7zjiBP09XaxcuLFRENM0UoA54OP5m1va6mOZjC6Xw+GEhpKwSNE5zB82IguSk2+RK3GEyIsxLBXz0Kk0gf2n1wR8w1tdcy27eqzqERfqPdSqZ2L5Yu3JNq1I/iVmg08+0BdH5gBCPdrZH/DZMo8D66pF8V0d1orNB0lLTKdiBoZByspLb4sgUHOGPr3iZWWUTjzZa3miqp6/3tHdglSfTS1uChSLPzl5IZIq4VFTOkn2qYcTYJu95Z8+Uzl1Wy93HxJowHdBLrO5jGTUTnBGAcd+Q0BxB2EQF00aB/BjJJXlJTPWaeidSoQG+tZBukMkLWQYJOb53ER/7lU6QUhVxdMh4h69HCZK465VH39Ty+4k1/JhbWigXQEaADHR1I3bzwIcmQ8O5+UOfXBIts+CS"},"keys":[{"iv":"nJPEq6aPEseM6UsO","ct":"RfWG2e4TanbvaWMxjyVbGMGP3F7dd3/c2unNb19ReX87adpk4/KRH8k636GtGrieyiddMlxSwT0aHc66DmTabRaIDuiUpUuzm86zy5x4rnPs52wf+fdhoUZ2oHQx/6vqwXEqU/0cviqe6cdeNg9SdhPqLtnMWqlVfu8iuzwqDTSu9I/xD9rmreQvdNKwDIw001nruGYUbqdwUBhncsQV1+VYvje82oYi1PNJLqYyk+U3R5P6g9Ec8g0ftfuGphl0u3CyvjsVq/XHHgQCoxigFj958d3fZyWaxw==","h":"645ebfae35372162"},{"iv":"6Wy3wFUXAETyeJS9","ct":"d+7xlKta1vqfSUAgCJR7MwUQisVfWu+PZzGESCGHblnZHhjszt9t0uUzwX/c4EOeNqFURYc1qLqAsOLj+XyfXXAu2g99s55faFbuxywZJOUQ3WDvQT7rYZvo/dgRf4aXk5Chqlu8GRpxt1dC6BlcGAVD2iM1Vmwnua7HPmSXDW9yW1nmaySxoELnCMeaCsU4mSIOI5ToM/G4nJMNJQ5fCKtAtop6HTYNMjPUUEwYov21kZAPHIYIHTz9M8viK0Se3gdXf4L9oPwFfVUZoFVvm1DdoRk=","h":"e3a4d3f1ac90a0f7"}],"cgv":"Article 1 — Objet et champ d'application\nLes présentes conditions générales de vente (CGV) s'appliquent à toutes les ventes de produits cosmétiques professionnels, consommables et appareils esthétiques conclues par Douce Heure & Co (ci-après « le Vendeur ») avec ses clients professionnels : instituts, spas, hôtels, revendeurs et esthéticiennes (ci-après « le Client »). Toute commande implique l'acceptation sans réserve des présentes CGV, qui prévalent sur les conditions d'achat du Client, sauf accord écrit contraire.\n\nArticle 2 — Commandes\nLes commandes sont passées par écrit (bon de commande, devis signé, email ou message WhatsApp confirmé). Les devis sont valables pendant la durée indiquée sur le document. Une commande n'est ferme qu'après confirmation par le Vendeur et, le cas échéant, encaissement de l'acompte. Les produits commandés spécialement auprès des fournisseurs (hors stock) ne peuvent être ni annulés ni modifiés une fois la commande passée au fournisseur.\n\nArticle 3 — Prix\nLes prix sont exprimés en francs CFA (FCFA), selon le tarif en vigueur au jour de la commande. Sauf mention contraire, les frais de livraison sont facturés en supplément. Le Vendeur se réserve le droit de modifier ses tarifs à tout moment, notamment en cas de variation des coûts d'importation (fret, droits de douane, taux de change) ; les commandes confirmées restent facturées au prix convenu.\n\nArticle 4 — Modalités de paiement\nLe paiement s'effectue à la commande. La commande n'est traitée qu'après réception du paiement.\n\nArticle 5 — Retard de paiement\nTout retard de paiement entraîne de plein droit, après simple rappel : la suspension des livraisons et commandes en cours, l'exigibilité immédiate de toutes les sommes dues, et l'application de pénalités de retard de 1,5 % par mois de retard sur le montant restant dû. Les frais de recouvrement engagés sont à la charge du Client.\n\nArticle 6 — Réserve de propriété\nLes marchandises vendues restent la propriété du Vendeur jusqu'au paiement intégral du prix en principal et accessoires. Le Client en supporte néanmoins les risques dès la livraison. En cas de défaut de paiement, le Vendeur pourra reprendre les marchandises impayées.\n\nArticle 7 — Livraison\nLes délais de livraison sont donnés à titre indicatif, les produits étant importés ; un retard ne peut justifier ni annulation ni pénalité. Les livraisons sont effectuées à l'adresse indiquée par le Client ou remises en main propre. Le Client doit vérifier les marchandises à la réception et porter ses réserves précises sur le bon de livraison, puis les confirmer par écrit sous 48 heures. À défaut, les marchandises sont réputées conformes et acceptées.\n\nArticle 8 — Réclamations et retours\nToute réclamation pour non-conformité ou produit défectueux doit être formulée par écrit dans les 7 jours suivant la livraison. Pour des raisons d'hygiène et de sécurité, aucun produit ouvert, entamé ou dont l'emballage a été détérioré ne peut être repris. Tout retour doit faire l'objet d'un accord préalable du Vendeur. Les produits reconnus non conformes sont remplacés ou font l'objet d'un avoir, à l'exclusion de toute autre indemnité.\n\nArticle 9 — Appareils : garantie et formation\nLes appareils bénéficient de la garantie du fabricant, dans les conditions et pour la durée précisées par celui-ci. La garantie ne couvre pas l'usure normale, une mauvaise utilisation, un défaut d'entretien, une intervention non autorisée ou un branchement électrique non conforme (l'usage d'un régulateur de tension ou d'un onduleur est recommandé). L'utilisation des appareils est réservée à des professionnels formés ; une formation à la prise en main est proposée par le Vendeur.\n\nArticle 10 — Utilisation professionnelle\nLes produits sont destinés à un usage professionnel et doivent être utilisés conformément aux protocoles et recommandations des marques. Le Client est seul responsable de leur utilisation, de la vérification préalable des contre-indications et de l'information de sa propre clientèle. La responsabilité du Vendeur est limitée au montant de la commande concernée.\n\nArticle 11 — Revente et image des marques\nLe Client revendeur s'engage à présenter les produits dans leur conditionnement d'origine, à respecter l'image des marques distribuées et à ne pas les proposer à la vente en ligne sans l'accord écrit préalable du Vendeur.\n\nArticle 12 — Force majeure\nLe Vendeur ne peut être tenu responsable de l'inexécution ou du retard d'exécution de ses obligations dû à un cas de force majeure, notamment : retard ou blocage en douane, défaillance du transporteur, grève, catastrophe naturelle, décision administrative ou rupture chez le fabricant.\n\nArticle 13 — Données personnelles\nLes données collectées sont utilisées uniquement pour la gestion des commandes et la relation commerciale. Elles ne sont jamais cédées à des tiers. Le Client peut demander à les consulter, les rectifier ou les supprimer en contactant le Vendeur.\n\nArticle 14 — Droit applicable et litiges\nLes présentes CGV sont soumises au droit uniforme OHADA et au droit en vigueur en République du Bénin. En cas de litige, les parties rechercheront d'abord une solution amiable. À défaut, le tribunal de commerce de Cotonou sera seul compétent.","legal":"Douce Heure & Co · Cotonou, Bénin · IFU 0202528052972 · RCCM RB/COT/26 A 642490"}</script>
+<script>
+(function(){
+'use strict';
+const D = JSON.parse(document.getElementById('shop-data').textContent);
+const P = D.products;
+const RUBS = { pro: [['cabine','Produits cabine'],['boutique','Produits boutique'],['essentiels','Essentiels pro'],['techno','Technologies']],
+               part: [['boutique','Soins visage & corps'],['essentiels','Accessoires & essentiels'],['cabine','Soins experts']] };
+const rubLabel = (r, who) => ((RUBS[who] || RUBS.pro).find(x => x[0] === r) || ['', ''])[1];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Math.round(n || 0).toLocaleString('fr-FR').replace(/ | /g, ' ') + ' FCFA';
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('dhshopbj-' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('dhshopbj-' + k, JSON.stringify(v)); } catch(e){} }
+};
+const SHIP = [
+  { k:'retrait', l:'Retrait à l’Institut', s:'Fidjrossè, Cotonou · gratuit, sur rendez-vous', f:0 },
+  { k:'cotonou', l:'Livraison Cotonou', s:'Livraison à votre adresse', f:1500 },
+  { k:'calavi', l:'Abomey-Calavi, Godomey', s:'Livraison à votre adresse', f:2500 },
+  { k:'porto-novo', l:'Porto-Novo, Sèmè', s:'Livraison à votre adresse', f:3500 },
+  { k:'autre', l:'Autre ville', s:'Frais confirmés sur WhatsApp', f:null }
+];
+const PAY = [['momo','MoMo'],['kkiapay','KkiaPay'],['especes','Espèces au retrait']];
+const st = {
+  who: store.get('who', ''), rub: 'all', brand: '', q: '',
+  cart: store.get('cart', {}),
+  info: Object.assign({ prenom:'', nom:'', etab:'', tel:'', email:'', ninea:'', adresse:'', note:'', ship:'retrait', pay:'momo', regPart:false, regPro:false }, store.get('info', {})),
+  token: store.get('token', ''),
+  pro: null,          // { prices:{id:prix}, who:{...} } une fois l'accès pro validé
+  proState: 'none',   // none | checking | ok | pending
+  sheet: null
+};
+const byId = id => P.find(p => p.id === id);
+const isPro = () => st.who === 'pro';
+const proOK = () => isPro() && !!st.pro;
+const onAsk = p => p.rub === 'techno';   // Technologies : prix jamais affiché, sur demande
+const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
+const visible = () => P.filter(p => isPro() ? true : (p.aud !== 'pro' && p.part > 0));
+const waNum = String(D.wa).replace(/[^\d]/g, '');
+const prettyNum = '+' + (waNum.length === 13 ? waNum.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5 $6') : waNum);
+const saveInfo = () => store.set('info', st.info);
+
+function toast(t){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+
+/* ---------- Accès pro : déchiffrement des prix avec le lien personnel ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function sha(s){ return crypto.subtle.digest('SHA-256', enc.encode(s)); }
+async function aesOpen(rawKey, box){
+  const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct)));
+}
+async function unlock(){
+  if (!st.token){ st.proState = st.info.regPro ? 'pending' : 'none'; return; }
+  st.proState = 'checking';
+  try {
+    const h = hex(await sha('id|' + st.token)).slice(0, 16);
+    const entry = (D.keys || []).find(k => k.h === h);
+    if (!entry){ st.pro = null; st.proState = 'pending'; return; }
+    const inner = JSON.parse(dec.decode(await aesOpen(await sha('dh-key|' + st.token), entry)));
+    const prices = JSON.parse(dec.decode(await aesOpen(b64(inner.k), D.enc)));
+    st.pro = { prices, who: inner.who || {} };
+    st.proState = 'ok';
+    const w = st.pro.who;
+    ['etab','prenom','nom','tel','email','ninea'].forEach(k => { if (!st.info[k] && w[k]) st.info[k] = w[k]; });
+    st.info.regPro = true; saveInfo();
+  } catch(e){ st.pro = null; st.proState = 'pending'; }
+}
+function readHash(){
+  const m = String(location.hash || '').match(/^#pro-([a-z0-9]{16,48})$/);
+  if (!m) return false;
+  st.token = m[1]; store.set('token', st.token);
+  st.who = 'pro'; store.set('who', 'pro');
+  return true;
+}
+
+/* ---------- Écrans ---------- */
+const regDone = () => isPro() ? (st.info.regPro || !!st.token) : st.info.regPart;
+function show(){
+  const has = !!st.who, inShop = has && regDone();
+  $('#home').hidden = has; $('#reg').hidden = !has || inShop;
+  $('#bar').hidden = !inShop; $('#main').hidden = !inShop;
+  document.querySelectorAll('.who [data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === st.who));
+  if (has && !inShop) drawReg();
+  if (inShop){ cleanCart(); drawChips(); drawGrid(); }
+  drawDock();
+}
+function setWho(w){ st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
+document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => setWho(b.dataset.who)));
+$('#to-home').onclick = () => { st.who = ''; store.set('who', ''); show(); window.scrollTo({ top: 0 }); };
+$('#q').addEventListener('input', e => { st.q = e.target.value; drawGrid(); });
+
+function field(id, label, val, attrs = '', cls = ''){
+  return `<label class="${cls}">${label}<input id="f-${id}" data-f="${id}" value="${esc(val)}" ${attrs}></label>`;
+}
+function bindFields(root, after){
+  root.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { st.info[el.dataset.f] = el.value; saveInfo(); el.classList.remove('bad'); if (after) after(); }));
+}
+const emailOK = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
+function regMissing(){
+  const i = st.info, m = [];
+  if (isPro() && !i.etab.trim()) m.push(['etab', "l'établissement"]);
+  if (!i.prenom.trim()) m.push(['prenom', 'le prénom']);
+  if (!i.nom.trim()) m.push(['nom', 'le nom']);
+  if (String(i.tel).replace(/\D/g, '').length < 8) m.push(['tel', 'le téléphone']);
+  if (!emailOK(i.email)) m.push(['email', "l'e-mail"]);
+  if (isPro() && !i.ninea.trim()) m.push(['ninea', 'l’IFU']);
+  return m;
+}
+function flagMissing(m){ m.forEach(([k]) => { const el = $('#f-' + k); if (el) el.classList.add('bad'); }); const el = m[0] && $('#f-' + m[0][0]); if (el) el.focus(); }
+function proRequestMsg(){
+  const i = st.info;
+  return ['Bonjour Caroline, je souhaite un accès pro à la boutique Douce Heure & co (Bénin).', '',
+    `Institut : ${i.etab.trim()}`, `Prénom : ${i.prenom.trim()}`, `Nom : ${i.nom.trim()}`,
+    `Téléphone : ${i.tel.trim()}`, `E-mail : ${i.email.trim()}`, `IFU : ${i.ninea.trim()}`].join('\n');
+}
+const waHref = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+function drawReg(){
+  const i = st.info, pro = isPro();
+  $('#reg').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="logo" type="button" id="reg-home" style="background:none;border:none;padding:0">Douce Heure <span>&amp; co</span></button><button class="mini" type="button" id="reg-switch">${pro ? 'Je suis un(e) particulier(e)' : 'Je suis un(e) professionnel(le)'}</button></div>
+    <div><h1>${pro ? 'Votre accès professionnel' : 'Faisons connaissance'}</h1>
+    <p style="margin-top:8px">${pro
+      ? 'Présentez votre établissement. Je valide votre accès moi-même, puis je vous envoie sur WhatsApp votre lien personnel vers les prix professionnels.'
+      : 'Vos coordonnées me permettent de préparer vos commandes et de vous conseiller. Vous ne les saisissez qu’une fois.'}</p></div>
+    <div class="form">
+      ${pro ? field('etab', 'Institut / établissement *', i.etab, 'autocomplete="organization"', 'full') : ''}
+      ${field('prenom', 'Prénom *', i.prenom, 'autocomplete="given-name"')}
+      ${field('nom', 'Nom *', i.nom, 'autocomplete="family-name"')}
+      ${field('tel', 'Téléphone / WhatsApp *', i.tel, 'type="tel" autocomplete="tel" placeholder="01 00 00 00 00"', 'full')}
+      ${field('email', 'E-mail *', i.email, 'type="email" autocomplete="email"', 'full')}
+      ${pro ? field('ninea', 'IFU *', i.ninea, 'autocomplete="off"', 'full') : ''}
+    </div>
+    <div class="acts">
+      ${pro ? `<a class="btn" id="reg-go" href="#" target="_blank" rel="noopener" style="background:var(--wa);color:#fff">Envoyer ma demande d'accès sur WhatsApp</a>` : `<button class="btn" type="button" id="reg-go">Entrer dans la boutique</button>`}
+      <p class="hint" id="reg-hint"></p>
+    </div>`;
+  const hint = () => { const m = regMissing(); $('#reg-hint').className = 'hint' + (m.length ? ' warn' : ''); $('#reg-hint').textContent = m.length ? 'À compléter : ' + m.map(x => x[1]).join(', ') + '.' : (pro ? 'WhatsApp s’ouvre avec votre demande déjà écrite : appuyez sur Envoyer. Vous pourrez parcourir le catalogue en attendant.' : ''); if (pro) $('#reg-go').href = waHref(waNum, proRequestMsg()); };
+  bindFields($('#reg'), hint); hint();
+  $('#reg-home').onclick = () => $('#to-home').click();
+  $('#reg-switch').onclick = () => setWho(pro ? 'part' : 'pro');
+  $('#reg-go').onclick = e => {
+    const m = regMissing();
+    if (m.length){ e.preventDefault(); flagMissing(m); return; }
+    if (pro){ st.info.regPro = true; st.proState = st.token ? st.proState : 'pending'; saveInfo(); setTimeout(() => { show(); window.scrollTo({ top: 0 }); }, 300); }
+    else { st.info.regPart = true; saveInfo(); show(); window.scrollTo({ top: 0 }); }
+  };
+}
+
+function cleanCart(){
+  const vis = new Set(visible().map(p => p.id));
+  for (const id in st.cart){ const p = byId(id); if (!p || !vis.has(id)) delete st.cart[id]; }
+  store.set('cart', st.cart);
+}
+function inRub(){ return visible().filter(p => st.rub === 'all' || (st.rub === 'new' ? p.new : p.rub === st.rub)); }
+function drawChips(){
+  const v = visible();
+  const rubs = (RUBS[st.who]).filter(([k]) => v.some(p => p.rub === k));
+  const nNew = v.filter(p => p.new).length; if (st.rub === 'new' && !nNew) st.rub = 'all';
+  $('#rubs').innerHTML = [['all','Tout'], ...(nNew ? [['new','Nouveautés']] : []), ...rubs].map(([k, l]) => `<button class="chip ${k === 'new' ? 'new' : ''} ${st.rub === k ? 'on' : ''}" role="tab" aria-selected="${st.rub === k}" data-rub="${k}">${l}<span class="c">${k === 'all' ? v.length : k === 'new' ? nNew : v.filter(p => p.rub === k).length}</span></button>`).join('');
+  $('#rubs').querySelectorAll('[data-rub]').forEach(b => b.onclick = () => { st.rub = b.dataset.rub; st.brand = ''; drawChips(); drawGrid(); });
+  const cnt = {}; inRub().forEach(p => { if (p.brand) cnt[p.brand] = (cnt[p.brand] || 0) + 1; });
+  const brands = Object.keys(cnt).sort((a, b) => (a === 'Phytomer' ? -1 : b === 'Phytomer' ? 1 : a.localeCompare(b)));
+  $('#brands').hidden = brands.length < 2;
+  $('#brands').innerHTML = ['', ...brands].map(b => `<button class="chip ${st.brand === b ? 'on' : ''}" data-b="${esc(b)}">${b ? esc(b) : 'Toutes les marques'}</button>`).join('');
+  $('#brands').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { st.brand = b.dataset.b; drawChips(); drawGrid(); });
+}
+const order = (a, b) => {
+  const r = x => x.brand === 'Phytomer' ? 0 : x.brand ? 1 : 2;
+  return r(a) - r(b) || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name);
+};
+function proStatus(){
+  if (!isPro()) return '';
+  if (st.proState === 'ok'){
+    const w = st.pro.who || {};
+    return `<div class="status ok"><div class="grow"><b>Accès pro validé${w.etab ? ' · ' + esc(w.etab) : ''}</b><br>Vous voyez vos prix professionnels.</div></div>`;
+  }
+  if (st.proState === 'checking') return `<div class="status"><div class="grow">Vérification de votre accès pro…</div></div>`;
+  const viaLink = !!st.token;
+  return `<div class="status wait"><div class="grow"><b>${viaLink ? 'Votre lien pro n’est pas actif pour le moment' : 'Votre demande d’accès pro est en attente de validation'}</b><br>${viaLink
+      ? 'Si je viens de valider votre accès, il s’active en quelques minutes : rouvrez ce lien un peu plus tard. Sinon, écrivez-moi sur WhatsApp.'
+      : 'Dès que je l’ai validée, vous recevez sur WhatsApp votre lien personnel vers les prix pro. En attendant, vous pouvez parcourir le catalogue et m’envoyer une demande de devis.'}
+    ${viaLink ? '' : `<div class="acts"><a class="btn ghost sm" href="${waHref(waNum, proRequestMsg())}" target="_blank" rel="noopener">Renvoyer ma demande</a><button class="btn ghost sm" type="button" id="edit-reg">Modifier mes informations</button></div>`}</div></div>`;
+}
+function drawGrid(){
+  const q = norm(st.q);
+  const list = inRub().filter(p => !st.brand || p.brand === st.brand)
+    .filter(p => !q || norm([p.name, p.brand, p.ref, p.desc].join(' ')).includes(q)).sort(order);
+  const pro = isPro();
+  const title = st.rub === 'all' ? (pro ? 'Espace professionnel' : 'Nos soins à la vente') : st.rub === 'new' ? 'Nouveautés' : rubLabel(st.rub, st.who);
+  const banner = pro
+    ? `<div class="banner"><span><b>Prix professionnels</b> ${proOK() ? 'en FCFA, TVA non applicable' : 'visibles après validation de votre accès'}</span><span class="sep"></span><span>Disponible à Cotonou</span><span class="sep"></span><span>Un produit qui manque ? Demandez-le sur WhatsApp.</span></div>`
+    : `<div class="banner"><span><b>Prix public</b> en FCFA</span><span class="sep"></span><span>Livraison Cotonou et environs, ou retrait gratuit à l’Institut</span><span class="sep"></span><span>Besoin d'un conseil ? Écrivez-moi.</span></div>`;
+  $('#main').innerHTML = proStatus() + `` + `<div class="sec-h"><h2>${esc(title)}</h2><span>${list.length} produit${list.length > 1 ? 's' : ''}</span></div>${banner}`
+    + (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><b>Aucun produit trouvé</b>Essayez un autre mot, ou écrivez-moi : je peux commander pour vous.</div>`);
+  bindQty($('#main'));
+  $('#main').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProduct(b.dataset.open));
+  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+}
+function visual(p){
+  if (p.img) return `<img class="pimg" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`;
+  const ini = (p.brand || p.name).trim().charAt(0).toUpperCase();
+  return `<span class="mono" aria-hidden="true">${esc(ini)}</span><span class="bn">${esc(p.brand || 'Douce Heure & co')}</span>`;
+}
+function stockTxt(p){ return p.stock <= 0 ? `<span class="stock pre">Pré-commande · 10 jours</span>` : `<span class="stock">Disponible</span>`; }
+const backo = (p, n) => Math.max(0, n - p.stock);
+function splitTxt(p, n){ const b = backo(p, n); if (!b) return ''; return n - b > 0 ? `${n - b} de suite · ${b} en pré-commande (10 jours)` : `Pré-commande · livré sous 10 jours`; }
+function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : !v ? `<span class="ask">Prix sur devis</span>` : `<b>${fmt(v)}</b>`; }
+priceHTML = (f => p => onAsk(p) ? `<span class="ask">Prix sur demande</span>` : f(p))(priceHTML);
+function qtyCtl(p){
+  const n = st.cart[p.id] || 0;
+  if (!n) return `<button class="add" type="button" data-inc="${p.id}">${onAsk(p) ? '+ Demander un devis' : '+ Ajouter'}</button>`;
+  return `<div class="qty"><button type="button" data-dec="${p.id}" aria-label="Retirer un">−</button><span>${n}</span><button type="button" data-inc="${p.id}" aria-label="Ajouter un">+</button></div>${splitTxt(p, n) ? `<span class="split">${splitTxt(p, n)}</span>` : ''}`;
+}
+function card(p){
+  return `<article class="card"><button class="ph ${p.rub}" type="button" data-open="${p.id}" aria-label="Voir le descriptif : ${esc(p.name)}">${visual(p)}${p.new ? '<span class="newbadge">Nouveau</span>' : ''}<span class="rub">${esc(rubLabel(p.rub, st.who))}</span>${p.stock <= 0 ? '<span class="prebadge">Pré-commande</span>' : ''}<span class="more">${p.desc ? 'Descriptif' : 'Détails'}</span></button>
+    <div class="cb"><span class="brand">${esc(p.brand)}</span><button class="name" type="button" data-open="${p.id}">${esc(p.name)}</button>
+    <div class="cf"><div class="price">${priceHTML(p)}${stockTxt(p)}</div><div data-q="${p.id}">${qtyCtl(p)}</div></div></div></article>`;
+}
+function setQty(id, n){
+  const p = byId(id); if (!p) return;
+  const was = st.cart[id] || 0;
+  if (n > 999) n = 999;
+  if (n > p.stock){ n = p.stock; toast(`Plus que ${p.stock} en stock`); if (n === was) return; }
+  if (n <= 0) delete st.cart[id]; else st.cart[id] = n;
+  store.set('cart', st.cart);
+  document.querySelectorAll(`[data-q="${id}"]`).forEach(el => { el.innerHTML = qtyCtl(p); bindQty(el); });
+  drawDock();
+  if (st.sheet === 'cart') drawCart();
+  const c = document.getElementById('pd-cart'); if (c && st.sheet === 'product') c.hidden = !st.cart[id];
+}
+function bindQty(root){
+  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
+  root.querySelectorAll('[data-dec]').forEach(b => b.onclick = e => { e.stopPropagation(); setQty(b.dataset.dec, (st.cart[b.dataset.dec] || 0) - 1); });
+}
+
+/* ---------- Commande ---------- */
+function lines(){ return Object.entries(st.cart).map(([id, q]) => ({ p: byId(id), q })).filter(x => x.p && x.q > 0); }
+function shipOpt(){ return SHIP.find(s => s.k === st.info.ship) || SHIP[0]; }
+function totals(){
+  const L = lines(); const priced = L.every(x => priceOf(x.p) > 0);
+  const sub = L.reduce((a, x) => a + x.q * (priceOf(x.p) || 0), 0);
+  const s = shipOpt(); const fee = L.length ? s.f : 0;
+  return { L, priced, sub, fee, total: sub + (fee || 0), count: L.reduce((a, x) => a + x.q, 0) };
+}
+function drawDock(){
+  const t = totals(), inShop = !!st.who && regDone();
+  $('#dock').hidden = !inShop || !t.count || !!st.sheet;
+  $('#dock-n').textContent = t.count;
+  $('#dock-t').textContent = (t.priced ? fmt(t.sub) : 'Prix pro après validation') + (t.L.length > 1 ? ` · ${t.L.length} produits` : '');
+  $('#open-cart').querySelector('.go').textContent = t.priced ? 'Voir et envoyer' : 'Demander un devis';
+}
+function openSheet(kind, title){
+  st.sheet = kind; $('#sheet-title').textContent = title;
+  $('#sheet').hidden = false; $('#scrim').hidden = false; drawDock();
+  $('#sheet-body').scrollTop = 0;
+}
+function closeSheet(){ st.sheet = null; $('#sheet').hidden = true; $('#scrim').hidden = true; drawDock(); }
+$('#close-sheet').onclick = closeSheet; $('#scrim').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.sheet) closeSheet(); });
+$('#open-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+
+function openProduct(id){
+  const p = byId(id); if (!p) return;
+  openSheet('product', p.brand || 'Produit');
+  $('#sheet-body').innerHTML = `<div class="pd" style="display:flex;flex-direction:column;gap:14px">
+    <div class="ph ${p.rub}">${visual(p)}</div>
+    <h3 class="name">${esc(p.name)}</h3>
+    <div class="meta"><span>${esc(rubLabel(p.rub, st.who))}</span>${p.ref ? `<span>Réf. ${esc(p.ref)}</span>` : ''}${stockTxt(p)}</div>
+    ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : `<p class="desc" style="color:var(--muted)">Pour le mode d'emploi ou un conseil sur ce produit, écrivez-moi sur WhatsApp : je vous réponds personnellement.</p>`}
+  </div>`;
+  $('#sheet-foot').innerHTML = `<div class="price" style="font-size:15px"><span>${isPro() ? 'Prix pro' : 'Prix'}</span>${priceHTML(p)}</div><div data-q="${p.id}">${qtyCtl(p)}</div>
+    <button class="mini" type="button" id="pd-cart" style="align-self:center" ${st.cart[p.id] ? '' : 'hidden'}>Voir ma commande</button>`;
+  bindQty($('#sheet-foot'));
+  $('#pd-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+}
+
+function drawCart(){
+  const t = totals(), i = st.info, pro = isPro();
+  if (!t.L.length){
+    $('#sheet-body').innerHTML = `<div class="empty"><b>Votre commande est vide</b>Ajoutez des produits depuis le catalogue.</div>`;
+    $('#sheet-foot').innerHTML = `<button class="btn" type="button" id="back-shop">Voir les produits</button>`;
+    $('#back-shop').onclick = closeSheet; return;
+  }
+  const who = [pro ? i.etab : '', [i.prenom, i.nom].filter(Boolean).join(' '), i.tel, i.email].filter(s => String(s).trim()).map(esc).join(' · ');
+  $('#sheet-body').innerHTML = `
+    <div class="blk"><h3>Produits</h3>${t.L.map(x => `<div class="ln"><div class="t"><b>${esc(x.p.name)}</b><span>${esc(x.p.brand ? x.p.brand + ' · ' : '')}${onAsk(x.p) ? 'prix sur demande' : priceOf(x.p) != null ? fmt(priceOf(x.p)) + (x.q > 1 ? ' × ' + x.q : '') : 'prix pro sur devis'}</span></div><div data-q="${x.p.id}">${qtyCtl(x.p)}</div></div>`).join('')}</div>
+    <div class="blk"><h3>Livraison</h3><div class="opts">${SHIP.map(s => `<label class="opt"><input type="radio" name="ship" value="${s.k}" ${i.ship === s.k ? 'checked' : ''}><span class="t">${s.l}<small>${s.s}</small></span><b>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</b></label>`).join('')}</div></div>
+    <div class="blk"><h3>Paiement souhaité</h3><div class="opts">${PAY.map(([k, l]) => `<label class="opt"><input type="radio" name="pay" value="${k}" ${i.pay === k ? 'checked' : ''}><span class="t">${l}</span></label>`).join('')}</div><p class="hint" style="text-align:left;margin-top:6px">Vous réglez après ma confirmation : je vous envoie le montant exact et les coordonnées de paiement.</p></div>
+    <div class="blk"><h3>Vos coordonnées</h3><p class="hint" style="text-align:left;margin-bottom:8px">${who} · <button class="link" type="button" id="edit-me">Modifier</button></p><div class="form">
+      <label class="full" id="addr-wrap" ${i.ship === 'retrait' ? 'hidden' : ''}>Adresse de livraison (ville, quartier, repère)<input id="f-adresse" data-f="adresse" value="${esc(i.adresse)}" autocomplete="street-address"></label>
+      <label class="full">Un message ? (facultatif)<textarea id="f-note" data-f="note">${esc(i.note)}</textarea></label>
+    </div></div>`;
+  bindQty($('#sheet-body'));
+  $('#sheet-body').querySelectorAll('input[name="ship"]').forEach(r => r.onchange = () => { st.info.ship = r.value; saveInfo(); $('#addr-wrap').hidden = r.value === 'retrait'; drawCartFoot(); });
+  $('#sheet-body').querySelectorAll('input[name="pay"]').forEach(r => r.onchange = () => { st.info.pay = r.value; saveInfo(); drawCartFoot(); });
+  bindFields($('#sheet-body'), drawCartFoot);
+  $('#edit-me').onclick = () => { closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  drawCartFoot();
+}
+function message(){
+  const t = totals(), i = st.info, pro = isPro(), s = shipOpt();
+  const pay = (PAY.find(p => p[0] === i.pay) || PAY[0])[1];
+  const head = pro ? (t.priced ? 'voici ma commande (boutique Bénin, espace pro)' : 'voici ma demande de devis (boutique Bénin, accès pro en attente)') : 'voici ma commande (boutique Bénin)';
+  const out = [`Bonjour Caroline, ${head} :`, ''];
+  t.L.forEach(x => { const v = priceOf(x.p); out.push(`• ${x.p.name}${x.p.brand ? ' – ' + x.p.brand : ''} [${x.p.ref || x.p.id}] × ${x.q}${backo(x.p, x.q) ? ' (' + splitTxt(x.p, x.q) + ')' : ''}${v ? ' — ' + fmt(v * x.q) : ''}`); });
+  if (t.L.some(x => backo(x.p, x.q))) out.push('', 'Merci de me confirmer la pré-commande (livraison sous 10 jours).');
+  out.push('');
+  if (t.priced) out.push(`Sous-total : ${fmt(t.sub)}`);
+  out.push(`Livraison : ${s.l}${s.f === null ? ' (frais à confirmer)' : ' — ' + (s.f ? fmt(s.f) : 'gratuit')}`);
+  if (t.priced) out.push(`Total : ${fmt(t.total)}${s.f === null ? ' + livraison' : ''}`);
+  out.push(`Paiement souhaité : ${pay}`, '');
+  out.push(`Profil : ${pro ? 'Professionnel(le)' + (st.proState === 'ok' ? ' (accès validé)' : '') : 'Particulier(e)'}`);
+  if (pro && i.etab.trim()) out.push(`Institut : ${i.etab.trim()}`);
+  out.push(`Nom : ${[i.prenom.trim(), i.nom.trim()].filter(Boolean).join(' ')}`);
+  out.push(`Téléphone : ${i.tel.trim()}`);
+  if (i.email.trim()) out.push(`E-mail : ${i.email.trim()}`);
+  if (pro && i.ninea.trim()) out.push(`IFU : ${i.ninea.trim()}`);
+  if (s.k !== 'retrait' && i.adresse.trim()) out.push(`Ville : ${i.adresse.trim()}`);
+  if (i.note.trim()) out.push('', `Message : ${i.note.trim()}`);
+  return out.join('\n');
+}
+function drawCartFoot(){
+  const t = totals(), s = shipOpt();
+  const label = t.priced ? 'Envoyer ma commande sur WhatsApp' : 'Envoyer ma demande de devis sur WhatsApp';
+  $('#sheet-foot').innerHTML = (t.priced
+      ? `<div class="tot"><div><span>Produits</span><span>${fmt(t.sub)}</span></div><div><span>${esc(s.l)}</span><span>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</span></div><div class="g"><span>Total${s.f === null ? ' hors livraison' : ''}</span><b>${fmt(t.total)}</b></div></div>`
+      : `<p class="hint">Je vous réponds avec vos prix professionnels et le total.</p>`)
+    + (t.L.some(x => backo(x.p, x.q)) ? `<p class="hint warn">Une partie de votre commande est en pré-commande : livrée sous 10 jours, je vous le confirme sur WhatsApp.</p>` : '')
+    + `<a class="wa" id="send" href="${waHref(waNum, message())}" target="_blank" rel="noopener">${label}</a>
+    <p class="hint">WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à appuyer sur Envoyer. <button class="link" type="button" id="see-cgv">CGV</button></p>`;
+  $('#send').onclick = () => setTimeout(afterSend, 400);
+  $('#see-cgv').onclick = openCgv;
+}
+function afterSend(){
+  openSheet('done', 'Message envoyé ?');
+  $('#sheet-body').innerHTML = `<div class="done"><div class="logo">Merci</div><p>Si WhatsApp s'est ouvert, appuyez sur <b>Envoyer</b> dans la conversation. Je vous confirme la disponibilité, le total et le délai rapidement.</p>
+    <p class="hint">WhatsApp ne s'est pas ouvert ? Copiez votre message et envoyez-le au <b>${prettyNum}</b>.</p></div>`;
+  $('#sheet-foot').innerHTML = `<button class="btn" type="button" id="clear">C'est envoyé, vider ma commande</button>
+    <button class="mini" type="button" id="copy-msg" style="align-self:center">Copier mon message</button>
+    <button class="link" type="button" id="back-cart" style="align-self:center">Revenir à ma commande</button>`;
+  $('#clear').onclick = () => { st.cart = {}; store.set('cart', st.cart); st.info.note = ''; saveInfo(); closeSheet(); drawGrid(); toast('Merci pour votre commande'); };
+  $('#copy-msg').onclick = () => copyText(message(), 'Message copié');
+  $('#back-cart').onclick = () => { openSheet('cart', 'Ma commande'); drawCart(); };
+}
+function copyText(t, ok){
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let done = false; try { done = document.execCommand('copy'); } catch(e){} ta.remove(); toast(done ? ok : 'Copie impossible : sélectionnez le texte à la main'); };
+  try { navigator.clipboard.writeText(t).then(() => toast(ok), fallback); } catch(e){ fallback(); }
+}
+function openCgv(){
+  openSheet('cgv', 'Conditions de vente');
+  $('#sheet-body').innerHTML = `<div class="cgv">${esc(D.cgv)}</div>`;
+  $('#sheet-foot').innerHTML = `<p class="hint">${esc(D.legal)}</p>`;
+}
+
+
+/* ---------- Pied de page ---------- */
+$('#wa-num').textContent = prettyNum;
+$('#copy-num').onclick = () => copyText(prettyNum, 'Numéro copié');
+$('#wa-direct').href = waHref(waNum, 'Bonjour Caroline, j\'ai une question sur vos produits.');
+$('#ship-list').innerHTML = SHIP.map(s => `<li>${s.l} : <b>${s.f === null ? 'à confirmer' : s.f ? fmt(s.f) : 'gratuit'}</b></li>`).join('');
+$('#open-cgv').onclick = openCgv;
+$('#legal').textContent = D.legal + ' · Catalogue mis à jour le ' + new Date(D.updated).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+
+readHash();
+if (st.token) st.proState = 'checking';
+show();
+unlock().then(show);
+window.addEventListener('hashchange', () => { if (readHash()) unlock().then(show); });
+
+})();
+</script>
+
+</body></html>
