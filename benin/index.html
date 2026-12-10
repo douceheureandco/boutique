@@ -238,7 +238,7 @@ main{padding-block:20px 120px}
 /* Accueil vendeur : accroche visuelle, coups de cœur, marques, Caroline + formation */
 .home{gap:30px}
 .home .paths,.home .steps{display:none}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;background:linear-gradient(160deg,#F3ECE0,#FBF8F3 60%);border-radius:22px;padding:30px 28px;overflow:hidden}
+.hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;background:linear-gradient(160deg,#F3ECE0,#FBF8F3 60%);border-radius:22px;padding:30px 28px;overflow:hidden}
 .hero h1{font-size:clamp(34px,5.6vw,54px);font-weight:500;line-height:1.02;color:#1E3A5F}
 .hero h1 em{font-style:italic;color:#8F6D33}
 .hero .lead{font-size:15.5px;margin-top:12px;color:#5D6670;max-width:40ch}
@@ -281,8 +281,12 @@ main{padding-block:20px 120px}
 .me-l a{color:var(--navy);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
 .me-l i{font-style:normal;background:var(--gold);color:#1E3A5F;border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
 @media (min-width:900px){.mq-g{grid-template-columns:repeat(9,minmax(0,1fr))}.mq-t{height:70px}}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:24px 20px 0;gap:6px}.hero-v{height:210px}
+@media (max-width:760px){.hero{padding:26px 20px}
   .hero-b .btn{flex:1;min-width:0;padding:12px 10px;font-size:14.5px}.cc-l{grid-auto-columns:44%}}
+.cc-d{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.cc-d button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:var(--line);transition:background .2s,width .2s}
+.cc-d button.on{background:var(--gold);width:20px;border-radius:99px}
+.trust{margin:0!important}
 /*MQ-CSS-END*/
 </style>
 
@@ -294,23 +298,23 @@ main{padding-block:20px 120px}
       <p class="lead">Les plus belles marques françaises de soin, choisies et conseillées par une professionnelle.</p>
       <div class="hero-b"><button class="btn" type="button" data-who="part">Voir les produits</button><button class="btn ghost" type="button" data-who="pro">Espace pro</button></div>
     </div>
-    <div class="hero-v" id="hero-v" aria-hidden="true"></div>
   </div>
   <div class="paths">
     <button class="path" type="button" data-who="part"><span class="t">Je suis un(e) particulier(e)</span><span class="d">Soins visage et corps à utiliser chez vous.</span><ul><li>Prix public affiché</li><li>Conseil personnalisé sur WhatsApp</li></ul><span class="go">Voir les produits →</span></button>
     <button class="path pro" type="button" data-who="pro"><span class="t">Je suis un(e) professionnel(le)</span><span class="d">Instituts, spas, hôtels, esthéticiennes.</span><ul><li>Prix professionnels après validation de votre accès</li><li>Produits de revente, essentiels et formations</li><li>Quantités au choix, selon le stock</li></ul><span class="go">Demander mon accès pro →</span></button>
   </div>
   <!--MQ-START-->
-  <p class="trust"><span>✓ Authenticité garantie</span><span id="tr-ship"></span><span>✓ Conseil sur WhatsApp</span></p>
-  <div class="cc" id="cc" hidden>
-    <div class="cc-h"><h2>Nos coups de cœur</h2><button class="link" type="button" id="cc-all">Tout voir →</button></div>
-    <div class="cc-l" id="cc-list"></div>
-  </div>
   <div class="mq" id="nos-marques">
     <div class="mq-k">Représentant exclusif</div>
     <h2>Douce Heure &amp; co, représentant exclusif de ces magnifiques marques</h2>
     <div class="mq-g"><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/phytomer.png" alt="Phytomer" loading="lazy" onerror="this.remove()"><span>Phytomer</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/starvac.png" alt="Starvac" loading="lazy" onerror="this.remove()"><span>Starvac</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/bloomea.png" alt="Bloomea" loading="lazy" onerror="this.remove()"><span>Bloomea</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/faby-nails.png" alt="Faby Nails" loading="lazy" onerror="this.remove()"><span>Faby Nails</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/misencil.png" alt="Misencil" loading="lazy" onerror="this.remove()"><span>Misencil</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/novi-pro.png" alt="Novi Pro" loading="lazy" onerror="this.remove()"><span>Novi Pro</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/fille-au-pluriel.png" alt="Fille au Pluriel" loading="lazy" onerror="this.remove()"><span>Fille au Pluriel</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/inzebox.png" alt="Inzebox" loading="lazy" onerror="this.remove()"><span>Inzebox</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/pur-eden.png" alt="Pur Eden" loading="lazy" onerror="this.remove()"><span>Pur Eden</span></div></div>
   </div>
+  <div class="cc" id="cc" hidden>
+    <div class="cc-h"><h2>Nos coups de cœur</h2><button class="link" type="button" id="cc-all">Tout voir →</button></div>
+    <div class="cc-l" id="cc-list"></div>
+    <div class="cc-d" id="cc-dots"></div>
+  </div>
+  <p class="trust"><span>✓ Authenticité garantie</span><span id="tr-ship"></span><span>✓ Conseil sur WhatsApp</span></p>
   <div class="me">
     <img src="https://douceheureandco.github.io/boutique/logos/caroline.jpg" alt="Caroline Denoyelle" loading="lazy" onerror="this.remove()">
     <div class="grow"><b>Caroline Denoyelle</b><span>Formatrice &amp; consultante</span>
@@ -728,10 +732,6 @@ $('#open-cgv').onclick = openCgv;
   $('#me-wa').href = waHref(waNum, 'Bonjour Caroline, j’aimerais un conseil pour choisir mes soins.');
   $('#cc-all').onclick = () => setWho('part');
   const pub = P.filter(p => p.img && p.aud !== 'pro' && p.part > 0 && p.rub !== 'formation' && p.rub !== 'techno');
-  const find = k => pub.find(p => norm(p.name).includes(k));
-  const hv = [find('rosee soin'), find('oligoforce'), find('sublime nuit')].filter(Boolean);
-  const hv2 = hv.length === 3 ? hv : pub.filter(p => p.brand === 'Phytomer').slice(0, 3);
-  if (hv2.length === 3) $('#hero-v').innerHTML = hv2.map(p => `<img src="${esc(p.img)}" alt="">`).join('');
   const FAV = ['sublime nuit','oligoforce','rosee soin','pionniere','souffle marin serum','oleocreme','primor one','huile corps et cheveux','revelation lumiere - creme','scrub marin','citadine','expert jeunesse'];
   const fv = p => { const n = norm(p.name); const i = FAV.findIndex(k => n.includes(k)); return i < 0 ? 99 : i; };
   const L = pub.slice().sort((a, b) => fv(a) - fv(b) || (b.stock > 0) - (a.stock > 0));
@@ -741,6 +741,22 @@ $('#open-cgv').onclick = openCgv;
     $('#cc').hidden = false;
     $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${fmt(p.part)}</i></button>`).join('');
     $('#cc-list').querySelectorAll('[data-cc]').forEach(b => b.onclick = () => setWho('part'));
+    const box = $('#cc-list'), dots = $('#cc-dots'), n = pick.length;
+    dots.innerHTML = pick.map((_, i) => `<button type="button" aria-label="Produit ${i + 1}"></button>`).join('');
+    const step = () => { const c = box.querySelector('.cc-p'); return c ? c.getBoundingClientRect().width + 14 : 200; };
+    const cur = () => Math.round(box.scrollLeft / step());
+    const mark = () => { const i = Math.min(n - 1, cur()); dots.querySelectorAll('button').forEach((d, j) => d.classList.toggle('on', j === i)); };
+    const goTo = i => box.scrollTo({ left: i * step(), behavior: 'smooth' });
+    dots.querySelectorAll('button').forEach((d, i) => d.onclick = () => { goTo(i); hold(); });
+    let pause = 0; const hold = () => { pause = Date.now() + 6000; };
+    ['pointerdown', 'touchstart', 'wheel'].forEach(e => box.addEventListener(e, hold, { passive: true }));
+    box.addEventListener('scroll', mark, { passive: true }); mark();
+    let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+    if (!reduce) setInterval(() => {
+      if (Date.now() < pause || $('#home').hidden || document.hidden) return;
+      const end = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
+      goTo(end ? 0 : cur() + 1);
+    }, 3000);
   }
 })();
 $('#legal').textContent = D.legal + ' · Catalogue mis à jour le ' + new Date(D.updated).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
