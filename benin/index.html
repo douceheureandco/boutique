@@ -468,12 +468,12 @@ function cleanCart(){
   for (const id in st.cart){ const p = byId(id); if (!p || !vis.has(id)) delete st.cart[id]; }
   store.set('cart', st.cart);
 }
-function inRub(){ return visible().filter(p => st.rub === 'all' || (st.rub === 'new' ? p.new : p.rub === st.rub)); }
+function inRub(){ return visible().filter(p => st.rub === 'all' ? p.rub !== 'formation' : st.rub === 'new' ? (p.new && p.rub !== 'formation') : p.rub === st.rub); }
 function drawChips(){
   const v = visible();
   const rubs = (RUBS[st.who]).filter(([k]) => v.some(p => p.rub === k));
-  const nNew = v.filter(p => p.new).length; if (st.rub === 'new' && !nNew) st.rub = 'all';
-  $('#rubs').innerHTML = [['all','Tout'], ...(nNew ? [['new','Nouveautés']] : []), ...rubs].map(([k, l]) => `<button class="chip ${k === 'new' ? 'new' : ''} ${st.rub === k ? 'on' : ''}" role="tab" aria-selected="${st.rub === k}" data-rub="${k}">${l}<span class="c">${k === 'all' ? v.length : k === 'new' ? nNew : v.filter(p => p.rub === k).length}</span></button>`).join('');
+  const nNew = v.filter(p => p.new && p.rub !== 'formation').length; if (st.rub === 'new' && !nNew) st.rub = 'all';
+  $('#rubs').innerHTML = [['all','Tout'], ...(nNew ? [['new','Nouveautés']] : []), ...rubs].map(([k, l]) => `<button class="chip ${k === 'new' ? 'new' : ''} ${st.rub === k ? 'on' : ''}" role="tab" aria-selected="${st.rub === k}" data-rub="${k}">${l}<span class="c">${k === 'all' ? v.filter(p => p.rub !== 'formation').length : k === 'new' ? nNew : v.filter(p => p.rub === k).length}</span></button>`).join('');
   $('#rubs').querySelectorAll('[data-rub]').forEach(b => b.onclick = () => { st.rub = b.dataset.rub; st.brand = ''; drawChips(); drawGrid(); });
   const cnt = {}; inRub().forEach(p => { if (p.brand) cnt[p.brand] = (cnt[p.brand] || 0) + 1; });
   const brands = Object.keys(cnt).sort((a, b) => (a === 'Phytomer' ? -1 : b === 'Phytomer' ? 1 : a.localeCompare(b)));
