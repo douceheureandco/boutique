@@ -235,88 +235,88 @@ main{padding-block:20px 120px}
 .linkbox{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;user-select:all}
 .form textarea.big{min-height:120px}
 /*MQ-CSS-START*/
-/* Accueil vendeur : accroche, réassurance, coups de cœur, marques, mot de Caroline, formation */
-.home{gap:26px}
-.hero h1{font-size:clamp(32px,5.4vw,50px);font-weight:500;line-height:1.05;max-width:18ch;color:var(--navy)}
-.hero h1 em{font-style:italic;color:var(--gold-ink)}
-.hero .lead{font-size:16px;max-width:54ch;margin-top:12px}
-.trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.trust li{display:grid;grid-template-columns:30px 1fr;column-gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
-.trust svg{width:28px;height:28px;color:var(--gold-ink);grid-row:span 2}
-.trust b{font-weight:600;font-size:14px;line-height:1.25}
-.trust span{color:var(--muted);font-size:12.5px;line-height:1.35}
-.cc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.cc-h h2{font-size:28px;font-weight:500;color:var(--navy)}
-.cc-l{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}
+/* Accueil vendeur : accroche visuelle, coups de cœur, marques, Caroline + formation */
+.home{gap:30px}
+.home .paths,.home .steps{display:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;background:linear-gradient(160deg,#F3ECE0,#FBF8F3 60%);border-radius:22px;padding:30px 28px;overflow:hidden}
+.hero h1{font-size:clamp(34px,5.6vw,54px);font-weight:500;line-height:1.02;color:#1E3A5F}
+.hero h1 em{font-style:italic;color:#8F6D33}
+.hero .lead{font-size:15.5px;margin-top:12px;color:#5D6670;max-width:40ch}
+.hero-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-b .btn{padding:12px 20px;font-size:15px;background:#1E3A5F;color:#fff}
+.hero-b .btn.ghost{background:none;color:#1E3A5F;border:1px solid #1E3A5F}
+.hero-v{position:relative;height:280px}
+.hero-v img{position:absolute;bottom:0;height:82%;width:auto;mix-blend-mode:multiply}
+.hero-v img:nth-child(1){left:0;height:70%;z-index:1}
+.hero-v img:nth-child(2){left:50%;transform:translateX(-50%);height:96%;z-index:2}
+.hero-v img:nth-child(3){right:0;height:66%;z-index:1}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:-10px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);font-weight:500}
+.cc-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cc-h h2{font-size:30px;font-weight:500;color:var(--navy)}
+.cc-l{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}
 .cc-l::-webkit-scrollbar{display:none}
-.cc-p{scroll-snap-align:start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;overflow:hidden;padding:0;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,transform .15s}
-.cc-p:hover{border-color:var(--gold);transform:translateY(-2px)}
-.cc-p img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:10px}
-.cc-p div{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
-.cc-p small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
-.cc-p b{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cc-p i{font-style:normal;font-weight:600;font-size:14.5px;margin-top:4px;font-variant-numeric:tabular-nums}
-.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0 24px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.cc-p{scroll-snap-align:start;text-align:left;border:none;background:none;padding:0;display:flex;flex-direction:column;min-width:0}
+.cc-p span.im{display:block;background:#F3EDE3;border-radius:16px;aspect-ratio:4/5;overflow:hidden;transition:transform .2s}
+.cc-p:hover span.im{transform:translateY(-3px)}
+.cc-p img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:14px}
+.cc-p small{margin-top:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
+.cc-p b{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.cc-p i{font-style:normal;font-size:14px;margin-top:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mq{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
 .mq-k{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink);font-weight:500}
 .mq h2{font-size:clamp(21px,3vw,27px);font-weight:500;line-height:1.2;max-width:30ch;color:var(--navy)}
 .mq-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:4px}
-.mq-t{background:#fff;border:1px solid var(--line);border-radius:10px;height:66px;display:grid;place-items:center;padding:10px;min-width:0;overflow:hidden}
-.mq-t img{max-width:100%;max-height:34px;object-fit:contain;grid-area:1/1}
-.mq-t img[alt="Fille au Pluriel"]{max-height:46px;border-radius:6px}
+.mq-t{background:#fff;border:1px solid var(--line);border-radius:10px;height:62px;display:grid;place-items:center;padding:10px;min-width:0;overflow:hidden}
+.mq-t img{max-width:100%;max-height:32px;object-fit:contain;grid-area:1/1}
+.mq-t img[alt="Fille au Pluriel"]{max-height:44px;border-radius:6px}
 .mq-t span{grid-area:1/1;font-family:var(--display);font-size:15px;font-weight:600;color:#1E3A5F;line-height:1.1}
 .mq-t img+span{display:none}
-.mq-go{border:none;background:none;padding:4px 0;color:var(--gold-ink);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.me{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.me img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold)}
-.me .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.me p{margin:0 0 8px;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.35;color:var(--fg)}
-.me b{font-weight:600}
-.me span{color:var(--muted);font-size:13px;margin-bottom:10px}
-.fo{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border-radius:12px;padding:14px 16px}
-.fo .grow{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}
-.fo b{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.15;color:var(--navy)}
-.fo span{color:var(--muted);font-size:13.5px}
-.fo .fo-k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);font-weight:600}
-@media (min-width:900px){.mq-g{grid-template-columns:repeat(9,minmax(0,1fr))}.mq-t{height:72px}}
-@media (max-width:760px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li{grid-template-columns:1fr;row-gap:4px}.trust svg{grid-row:auto;width:24px;height:24px}
-  .cc-l{grid-auto-columns:42%}.me{padding:14px;gap:12px}.me img{width:64px;height:64px}.me p{font-size:17px}}
+.me{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.me img{width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold)}
+.me .grow{flex:1;min-width:0;display:flex;flex-direction:column}
+.me b{font-family:var(--display);font-size:21px;font-weight:600;color:var(--navy);line-height:1.1}
+.me span{color:var(--gold-ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.me p{margin:6px 0 8px;color:var(--muted);font-size:14.5px}
+.me-l{display:flex;flex-wrap:wrap;gap:6px 18px}
+.me-l a{color:var(--navy);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.me-l i{font-style:normal;background:var(--gold);color:#1E3A5F;border-radius:99px;padding:1px 7px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
+@media (min-width:900px){.mq-g{grid-template-columns:repeat(9,minmax(0,1fr))}.mq-t{height:70px}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:24px 20px 0;gap:6px}.hero-v{height:210px}
+  .hero-b .btn{flex:1;min-width:0;padding:12px 10px;font-size:14.5px}.cc-l{grid-auto-columns:44%}}
 /*MQ-CSS-END*/
 </style>
 
 <section id="home" class="wrap home" hidden>
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><div class="logo">Douce Heure <span>&amp; co</span></div><div class="k">Boutique en ligne · Sénégal</div></div><button class="owner-btn" type="button" data-owner hidden>Espace Caroline</button></div>
   <div class="hero"><!--HERO-->
-    <h1>Les soins des grandes marques professionnelles, <em>enfin chez vous.</em></h1>
-    <p class="lead">Phytomer, Bloomea, Starvac et toutes nos marques exclusives, sélectionnées et conseillées par une professionnelle de la beauté. Choisissez vos produits, envoyez votre commande sur WhatsApp en quelques secondes : je vous réponds personnellement.</p>
+    <div class="hero-t">
+      <h1>La beauté professionnelle, <em>chez vous.</em></h1>
+      <p class="lead">Les plus belles marques françaises de soin, choisies et conseillées par une professionnelle.</p>
+      <div class="hero-b"><button class="btn" type="button" data-who="part">Voir les produits</button><button class="btn ghost" type="button" data-who="pro">Espace pro</button></div>
+    </div>
+    <div class="hero-v" id="hero-v" aria-hidden="true"></div>
   </div>
   <div class="paths">
     <button class="path" type="button" data-who="part"><span class="t">Je suis un(e) particulier(e)</span><span class="d">Soins visage et corps à utiliser chez vous.</span><ul><li>Prix public affiché</li><li>Conseil personnalisé sur WhatsApp</li></ul><span class="go">Voir les produits →</span></button>
     <button class="path pro" type="button" data-who="pro"><span class="t">Je suis un(e) professionnel(le)</span><span class="d">Instituts, spas, hôtels, esthéticiennes.</span><ul><li>Prix professionnels après validation de votre accès</li><li>Produits cabine, revente, essentiels, technologies, formations</li><li>Quantités au choix, selon le stock</li></ul><span class="go">Demander mon accès pro →</span></button>
   </div>
   <!--MQ-START-->
-  <ul class="trust">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Produits authentiques</b><span>Distributeur exclusif des marques</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><b>Livraison rapide</b><span id="tr-ship"></span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><b>Conseil personnalisé</b><span>Réponse directe sur WhatsApp</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Paiement simple</b><span id="tr-pay"></span></li>
-  </ul>
+  <p class="trust"><span>✓ Authenticité garantie</span><span id="tr-ship"></span><span>✓ Conseil sur WhatsApp</span></p>
   <div class="cc" id="cc" hidden>
     <div class="cc-h"><h2>Nos coups de cœur</h2><button class="link" type="button" id="cc-all">Tout voir →</button></div>
     <div class="cc-l" id="cc-list"></div>
   </div>
   <div class="mq" id="nos-marques">
-    <div class="mq-k">Nos marques</div>
+    <div class="mq-k">Représentant exclusif</div>
     <h2>Douce Heure &amp; co, représentant exclusif de ces magnifiques marques</h2>
     <div class="mq-g"><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/phytomer.png" alt="Phytomer" loading="lazy" onerror="this.remove()"><span>Phytomer</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/starvac.png" alt="Starvac" loading="lazy" onerror="this.remove()"><span>Starvac</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/bloomea.png" alt="Bloomea" loading="lazy" onerror="this.remove()"><span>Bloomea</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/faby-nails.png" alt="Faby Nails" loading="lazy" onerror="this.remove()"><span>Faby Nails</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/misencil.png" alt="Misencil" loading="lazy" onerror="this.remove()"><span>Misencil</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/novi-pro.png" alt="Novi Pro" loading="lazy" onerror="this.remove()"><span>Novi Pro</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/fille-au-pluriel.png" alt="Fille au Pluriel" loading="lazy" onerror="this.remove()"><span>Fille au Pluriel</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/inzebox.png" alt="Inzebox" loading="lazy" onerror="this.remove()"><span>Inzebox</span></div><div class="mq-t"><img src="https://douceheureandco.github.io/boutique/logos/pur-eden.png" alt="Pur Eden" loading="lazy" onerror="this.remove()"><span>Pur Eden</span></div></div>
-    <button class="mq-go" type="button" id="mq-go">Découvrir le catalogue →</button>
   </div>
   <div class="me">
     <img src="https://douceheureandco.github.io/boutique/logos/caroline.jpg" alt="Caroline Denoyelle" loading="lazy" onerror="this.remove()">
-    <div class="grow"><p>« Depuis plus de 13 ans en Afrique, je sélectionne pour vous des soins professionnels qui donnent de vrais résultats. Dites-moi ce dont votre peau a besoin : je vous conseille personnellement. »</p>
-    <b>Caroline Denoyelle</b><span>Formatrice &amp; consultante · Douce Heure &amp; co</span>
-    <a class="btn sm" id="me-wa" href="#" target="_blank" rel="noopener" style="background:var(--wa);color:#fff;align-self:flex-start">Me demander conseil</a></div>
+    <div class="grow"><b>Caroline Denoyelle</b><span>Formatrice &amp; consultante</span>
+    <p>Un conseil pour choisir vos soins&nbsp;? Écrivez-moi, je vous réponds personnellement.</p>
+    <div class="me-l"><a id="me-wa" href="#" target="_blank" rel="noopener">Me demander conseil →</a><a id="fo-wa" href="#" target="_blank" rel="noopener"><i>Nouveau</i> Pôle formation : nous contacter →</a></div></div>
   </div>
-  <div class="fo"><div class="grow"><span class="fo-k">Nouveau</span><b>Un pôle formation est désormais disponible</b><span>Contactez-nous pour plus d'informations.</span></div><a class="btn sm" id="fo-wa" href="#" target="_blank" rel="noopener" style="background:#1E3A5F;color:#fff">Nous contacter</a></div>
   <!--MQ-END-->
   <ol class="steps">
     <li><b>Présentez-vous</b><span>Nom, téléphone, e-mail. Une seule fois.</span></li>
@@ -817,20 +817,23 @@ $('#ship-list').innerHTML = SHIP.map(s => `<li>${s.l} : <b>${s.f === null ? 'à 
 $('#open-cgv').onclick = openCgv;
 /*MQ-JS*/(function(){
   const bj = waNum.startsWith('229');
-  $('#tr-ship').textContent = bj ? 'Cotonou et environs, ou retrait à l’Institut' : 'Dakar, Petite Côte, ou retrait gratuit';
-  $('#tr-pay').textContent = PAY.map(x => x[1]).filter(x => !/virement/i.test(x)).join(', ');
+  $('#tr-ship').textContent = bj ? '✓ Livraison Cotonou et environs' : '✓ Livraison Dakar & Petite Côte';
   $('#fo-wa').href = waHref(waNum, 'Bonjour Caroline, je souhaite des informations sur vos formations.');
   $('#me-wa').href = waHref(waNum, 'Bonjour Caroline, j’aimerais un conseil pour choisir mes soins.');
-  const go = () => document.querySelector('.paths').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('#mq-go').onclick = go; $('#cc-all').onclick = () => setWho('part');
-  const rk = p => (p.brand === 'Phytomer' ? 0 : p.brand === 'Bloomea' ? 1 : 2) + (p.stock > 0 ? 0 : 3);
-  const L = P.filter(p => p.img && p.aud !== 'pro' && p.part > 0 && p.rub !== 'formation' && p.rub !== 'techno')
-    .sort((a, b) => rk(a) - rk(b) || b.part - a.part);
+  $('#cc-all').onclick = () => setWho('part');
+  const pub = P.filter(p => p.img && p.aud !== 'pro' && p.part > 0 && p.rub !== 'formation' && p.rub !== 'techno');
+  const find = k => pub.find(p => norm(p.name).includes(k));
+  const hv = [find('rosee soin'), find('oligoforce'), find('sublime nuit')].filter(Boolean);
+  const hv2 = hv.length === 3 ? hv : pub.filter(p => p.brand === 'Phytomer').slice(0, 3);
+  if (hv2.length === 3) $('#hero-v').innerHTML = hv2.map(p => `<img src="${esc(p.img)}" alt="">`).join('');
+  const FAV = ['sublime nuit','oligoforce','rosee soin','pionniere','souffle marin serum','oleocreme','primor one','huile corps et cheveux','revelation lumiere - creme','scrub marin','citadine','expert jeunesse'];
+  const fv = p => { const n = norm(p.name); const i = FAV.findIndex(k => n.includes(k)); return i < 0 ? 99 : i; };
+  const L = pub.slice().sort((a, b) => fv(a) - fv(b) || (b.stock > 0) - (a.stock > 0));
   const pick = [], seen = {};
   L.forEach(p => { const k = p.brand || '-'; if (pick.length < 8 && (seen[k] || 0) < 3){ pick.push(p); seen[k] = (seen[k] || 0) + 1; } });
   if (pick.length >= 3){
     $('#cc').hidden = false;
-    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><img src="${esc(p.img)}" alt="" loading="lazy"><div><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${fmt(p.part)}</i></div></button>`).join('');
+    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${fmt(p.part)}</i></button>`).join('');
     $('#cc-list').querySelectorAll('[data-cc]').forEach(b => b.onclick = () => setWho('part'));
   }
 })();
