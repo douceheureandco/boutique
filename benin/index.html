@@ -596,9 +596,9 @@ function visual(p){
   const ini = (p.brand || p.name).trim().charAt(0).toUpperCase();
   return `<span class="mono" aria-hidden="true">${esc(ini)}</span><span class="bn">${esc(p.brand || 'Douce Heure & co')}</span>`;
 }
-function stockTxt(p){ return p.rub === 'formation' ? '' : p.stock <= 0 ? `<span class="stock pre">Pré-commande · 10 jours</span>` : `<span class="stock">Disponible</span>`; }
+function stockTxt(p){ return p.rub === 'formation' ? '' : p.stock <= 0 ? '' : `<span class="stock">Disponible</span>`; }
 const backo = (p, n) => Math.max(0, n - p.stock);
-function splitTxt(p, n){ const b = backo(p, n); if (!b) return ''; return n - b > 0 ? `${n - b} de suite · ${b} en pré-commande (10 jours)` : `Pré-commande · livré sous 10 jours`; }
+function splitTxt(p, n){ const b = backo(p, n); if (!b) return ''; return n - b > 0 ? `${n - b} en stock · ${b} à confirmer` : `disponibilité à confirmer`; }
 function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : !v ? `<span class="ask">Prix sur devis</span>` : `<b>${fmt(v)}</b>`; }
 priceHTML = (f => p => onAsk(p) ? `<span class="ask">Prix sur demande</span>` : f(p))(priceHTML);
 priceHTML = (f => p => (!onAsk(p) && isPro() && !regDone()) ? `<button class="ask lock" type="button" data-reg>${isPro() ? 'Prix pro : inscrivez-vous' : 'Prix : inscrivez-vous'}</button>` : f(p))(priceHTML);
@@ -608,7 +608,7 @@ function qtyCtl(p){
   return `<div class="qty"><button type="button" data-dec="${p.id}" aria-label="Retirer un">−</button><span>${n}</span><button type="button" data-inc="${p.id}" aria-label="Ajouter un">+</button></div>${splitTxt(p, n) ? `<span class="split">${splitTxt(p, n)}</span>` : ''}`;
 }
 function card(p){
-  return `<article class="card"><button class="ph ${p.rub}" type="button" data-open="${p.id}" aria-label="Voir le descriptif : ${esc(p.name)}">${visual(p)}${p.new ? '<span class="newbadge">Nouveau</span>' : ''}<span class="rub">${esc(rubLabel(p.rub, st.who))}</span>${p.stock <= 0 ? '<span class="prebadge">Pré-commande</span>' : ''}<span class="more">${p.desc ? 'Descriptif' : 'Détails'}</span></button>
+  return `<article class="card"><button class="ph ${p.rub}" type="button" data-open="${p.id}" aria-label="Voir le descriptif : ${esc(p.name)}">${visual(p)}${p.new ? '<span class="newbadge">Nouveau</span>' : ''}<span class="rub">${esc(rubLabel(p.rub, st.who))}</span><span class="more">${p.desc ? 'Descriptif' : 'Détails'}</span></button>
     <div class="cb"><span class="brand">${esc(p.brand)}</span><button class="name" type="button" data-open="${p.id}">${esc(p.name)}</button>
     <div class="cf"><div class="price">${priceHTML(p)}${stockTxt(p)}</div><div data-q="${p.id}">${qtyCtl(p)}</div></div></div></article>`;
 }
@@ -699,7 +699,7 @@ function message(){
   const head = pro ? (t.priced ? 'voici ma commande (boutique Bénin, espace pro)' : 'voici ma demande de devis (boutique Bénin, accès pro en attente)') : 'voici ma commande (boutique Bénin)';
   const out = [`Bonjour Caroline, ${head} :`, ''];
   t.L.forEach(x => { const v = priceOf(x.p); out.push(`• ${x.p.name}${x.p.brand ? ' – ' + x.p.brand : ''} [${x.p.ref || x.p.id}] × ${x.q}${backo(x.p, x.q) ? ' (' + splitTxt(x.p, x.q) + ')' : ''}${v ? ' — ' + fmt(v * x.q) : ''}`); });
-  if (t.L.some(x => backo(x.p, x.q))) out.push('', 'Merci de me confirmer la pré-commande (livraison sous 10 jours).');
+  if (t.L.some(x => backo(x.p, x.q))) out.push('', 'Merci de me confirmer la disponibilité.');
   out.push('');
   if (t.priced) out.push(`Sous-total : ${fmt(t.sub)}`);
   out.push(`Livraison : ${s.l}${s.f === null ? ' (frais à confirmer)' : ' — ' + (s.f ? fmt(s.f) : 'gratuit')}`);
@@ -721,7 +721,7 @@ function drawCartFoot(){
   $('#sheet-foot').innerHTML = (t.priced
       ? `<div class="tot"><div><span>Produits</span><span>${fmt(t.sub)}</span></div><div><span>${esc(s.l)}</span><span>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</span></div><div class="g"><span>Total${s.f === null ? ' hors livraison' : ''}</span><b>${fmt(t.total)}</b></div></div>`
       : `<p class="hint">Je vous réponds avec vos prix professionnels et le total.</p>`)
-    + (t.L.some(x => backo(x.p, x.q)) ? `<p class="hint warn">Une partie de votre commande est en pré-commande : livrée sous 10 jours, je vous le confirme sur WhatsApp.</p>` : '')
+    + (t.L.some(x => backo(x.p, x.q)) ? '' : '')
     + `<a class="wa" id="send" href="${waHref(waNum, message())}" target="_blank" rel="noopener">${label}</a>
     <p class="hint">WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à appuyer sur Envoyer. <button class="link" type="button" id="see-cgv">CGV</button></p>`;
   $('#send').onclick = e => { if (!isPro() && !st.info.regPart){ const m = regMissing(); if (m.length){ e.preventDefault(); flagMissing(m); toast('Complétez votre fiche pour valider : ' + m.map(x => x[1]).join(', ')); return; } st.info.regPart = true; saveInfo(); } setTimeout(afterSend, 400); };
