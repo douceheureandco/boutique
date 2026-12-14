@@ -223,6 +223,8 @@ main{padding-block:20px 120px}
 .newbadge{z-index:1;position:absolute;left:10px;top:36px;background:var(--accent);color:var(--accent-fg);border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .chip.new:not(.on){border-color:var(--gold);color:var(--gold-ink);font-weight:500}
 .ask{font-size:13.5px;color:var(--gold-ink);font-weight:500}
+.ask.lock{border:none;background:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+.status.gate{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
 .owner-btn{border:1px dashed var(--gold);background:none;color:var(--gold-ink);border-radius:99px;padding:5px 11px;font-size:12.5px;flex:none}
 .pro-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
 .pro-row .grow{flex:1;min-width:0}
@@ -398,7 +400,7 @@ const byId = id => P.find(p => p.id === id);
 const isPro = () => st.who === 'pro';
 const proOK = () => isPro() && !!st.pro;
 const onAsk = p => p.rub === 'techno' || p.rub === 'formation';   // Technologies : prix jamais affiché, sur demande
-const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
+const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : (st.info.regPart ? p.part : null);
 const visible = () => P.filter(p => isPro() ? true : (p.aud !== 'pro' && p.part > 0));
 const waNum = String(D.wa).replace(/[^\d]/g, '');
 const prettyNum = '+' + waNum.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
@@ -442,7 +444,7 @@ function readHash(){
 /* ---------- Écrans ---------- */
 const regDone = () => isPro() ? (st.info.regPro || !!st.token) : st.info.regPart;
 function show(){
-  const has = !!st.who, inShop = has && regDone();
+  const has = !!st.who, inShop = has && !st.regOpen;
   $('#home').hidden = has; $('#reg').hidden = !has || inShop;
   $('#bar').hidden = !inShop; $('#main').hidden = !inShop;
   document.querySelectorAll('.who [data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === st.who));
@@ -450,9 +452,9 @@ function show(){
   if (inShop){ cleanCart(); drawChips(); drawGrid(); }
   drawDock();
 }
-function setWho(w){ st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
+function setWho(w){ if (!st.regOpen || !w) st.regOpen = false; st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
 document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => setWho(b.dataset.who)));
-$('#to-home').onclick = () => { st.who = ''; store.set('who', ''); show(); window.scrollTo({ top: 0 }); };
+$('#to-home').onclick = () => { st.regOpen = false; st.who = ''; store.set('who', ''); show(); window.scrollTo({ top: 0 }); };
 $('#q').addEventListener('input', e => { st.q = e.target.value; drawGrid(); });
 
 function field(id, label, val, attrs = '', cls = ''){
@@ -486,7 +488,7 @@ function drawReg(){
     <div><h1>${pro ? 'Votre accès professionnel' : 'Faisons connaissance'}</h1>
     <p style="margin-top:8px">${pro
       ? 'Présentez votre établissement. Je valide votre accès moi-même, puis je vous envoie sur WhatsApp votre lien personnel vers les prix professionnels.'
-      : 'Vos coordonnées me permettent de préparer vos commandes et de vous conseiller. Vous ne les saisissez qu’une fois.'}</p></div>
+      : 'Inscrivez-vous pour voir les prix et commander. Vos coordonnées me permettent de préparer vos commandes et de vous conseiller ; vous ne les saisissez qu’une fois.'}</p></div>
     <div class="form">
       ${pro ? field('etab', 'Institut / établissement *', i.etab, 'autocomplete="organization"', 'full') : ''}
       ${field('prenom', 'Prénom *', i.prenom, 'autocomplete="given-name"')}
@@ -496,16 +498,19 @@ function drawReg(){
       ${pro ? field('ninea', 'NINEA (Sénégal) ou IFU (Bénin) *', i.ninea, 'autocomplete="off"', 'full') : ''}
     </div>
     <div class="acts">
-      ${pro ? `<a class="btn" id="reg-go" href="#" target="_blank" rel="noopener" style="background:var(--wa);color:#fff">Envoyer ma demande d'accès sur WhatsApp</a>` : `<button class="btn" type="button" id="reg-go">Entrer dans la boutique</button>`}
+      ${pro ? `<a class="btn" id="reg-go" href="#" target="_blank" rel="noopener" style="background:var(--wa);color:#fff">Envoyer ma demande d'accès sur WhatsApp</a>` : `<button class="btn" type="button" id="reg-go">Voir les prix</button>`}
       <p class="hint" id="reg-hint"></p>
+      <button class="link" type="button" id="reg-back" style="align-self:center">← Revenir au catalogue sans m’inscrire</button>
     </div>`;
   const hint = () => { const m = regMissing(); $('#reg-hint').className = 'hint' + (m.length ? ' warn' : ''); $('#reg-hint').textContent = m.length ? 'À compléter : ' + m.map(x => x[1]).join(', ') + '.' : (pro ? 'WhatsApp s’ouvre avec votre demande déjà écrite : appuyez sur Envoyer. Vous pourrez parcourir le catalogue en attendant.' : ''); if (pro) $('#reg-go').href = waHref(waNum, proRequestMsg()); };
   bindFields($('#reg'), hint); hint();
   $('#reg-home').onclick = () => $('#to-home').click();
+  $('#reg-back').onclick = () => { st.regOpen = false; show(); window.scrollTo({ top: 0 }); };
   $('#reg-switch').onclick = () => setWho(pro ? 'part' : 'pro');
   $('#reg-go').onclick = e => {
     const m = regMissing();
     if (m.length){ e.preventDefault(); flagMissing(m); return; }
+    st.regOpen = false;
     if (pro){ st.info.regPro = true; st.proState = st.token ? st.proState : 'pending'; saveInfo(); setTimeout(() => { show(); window.scrollTo({ top: 0 }); }, 300); }
     else { st.info.regPart = true; saveInfo(); show(); window.scrollTo({ top: 0 }); }
   };
@@ -533,7 +538,17 @@ const order = (a, b) => {
   const r = x => x.brand === 'Phytomer' ? 0 : x.brand ? 1 : 2;
   return r(a) - r(b) || a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name);
 };
+function gateHTML(){
+  const pro = isPro();
+  return `<div class="status gate"><div class="grow"><b>${pro ? 'Prix professionnels réservés aux pros inscrit(e)s' : 'Inscrivez-vous pour voir les prix'}</b><br>${pro
+    ? 'Parcourez librement tout le catalogue. Pour voir vos prix professionnels et commander, demandez votre accès pro : je le valide moi-même.'
+    : 'Parcourez librement tout le catalogue. Pour voir les prix et commander, présentez-vous en quelques secondes (une seule fois).'}
+    <div class="acts"><button class="btn sm" type="button" data-reg>${pro ? 'Demander mon accès pro' : 'Je m’inscris et je vois les prix'}</button></div></div></div>`;
+}
+function openReg(){ if (st.sheet) closeSheet(); st.regOpen = true; show(); window.scrollTo({ top: 0 }); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-reg]'); if (b){ e.preventDefault(); e.stopPropagation(); openReg(); } }, true);
 function proStatus(){
+  if (!regDone()) return gateHTML();
   if (!isPro()) return '';
   if (st.proState === 'ok'){
     const w = st.pro.who || {};
@@ -557,7 +572,7 @@ function drawFormation(){
   <h3>Domaines de compétences</h3><ul>${dom.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
   <p>Pour plus d'informations, contactez-nous.</p>
   <div class="fo-b"><a class="btn" href="tel:${tel}">📞 Nous appeler</a><a class="btn ghost" href="${waHref(waNum, 'Bonjour Caroline, je souhaite des informations sur vos formations et votre accompagnement.')}" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>`;
-  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; st.regOpen = true; saveInfo(); show(); window.scrollTo({ top: 0 }); };
 }
 function drawGrid(){
   if (st.rub === 'formation') return drawFormation();
@@ -573,7 +588,7 @@ function drawGrid(){
     + (list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty"><b>Aucun produit trouvé</b>Essayez un autre mot, ou écrivez-moi : je peux commander pour vous.</div>`);
   bindQty($('#main'));
   $('#main').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProduct(b.dataset.open));
-  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  const er = $('#edit-reg'); if (er) er.onclick = () => { st.info.regPro = false; st.regOpen = true; saveInfo(); show(); window.scrollTo({ top: 0 }); };
 }
 function visual(p){
   if (p.img || p.fimg) return `<img class="pimg" src="${esc(p.img || p.fimg)}" alt="${esc(p.name)}" loading="lazy">`;
@@ -585,6 +600,7 @@ const backo = (p, n) => Math.max(0, n - p.stock);
 function splitTxt(p, n){ const b = backo(p, n); if (!b) return ''; return n - b > 0 ? `${n - b} de suite · ${b} en pré-commande (10 jours)` : `Pré-commande · livré sous 10 jours`; }
 function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : !v ? `<span class="ask">Prix sur devis</span>` : `<b>${fmt(v)}</b>`; }
 priceHTML = (f => p => onAsk(p) ? `<span class="ask">Prix sur demande</span>` : f(p))(priceHTML);
+priceHTML = (f => p => (!onAsk(p) && !regDone()) ? `<button class="ask lock" type="button" data-reg>${isPro() ? 'Prix pro : inscrivez-vous' : 'Prix : inscrivez-vous'}</button>` : f(p))(priceHTML);
 function qtyCtl(p){
   const n = st.cart[p.id] || 0;
   if (!n) return `<button class="add" type="button" data-inc="${p.id}">${onAsk(p) ? '+ Demander un devis' : '+ Ajouter'}</button>`;
@@ -608,7 +624,7 @@ function setQty(id, n){
   const c = document.getElementById('pd-cart'); if (c && st.sheet === 'product') c.hidden = !st.cart[id];
 }
 function bindQty(root){
-  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
+  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; if (!regDone()){ toast(isPro() ? 'Demandez votre accès pro pour commander' : 'Inscrivez-vous pour voir les prix et commander'); openReg(); return; } const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
   root.querySelectorAll('[data-dec]').forEach(b => b.onclick = e => { e.stopPropagation(); setQty(b.dataset.dec, (st.cart[b.dataset.dec] || 0) - 1); });
 }
 
@@ -673,7 +689,7 @@ function drawCart(){
   $('#sheet-body').querySelectorAll('input[name="ship"]').forEach(r => r.onchange = () => { st.info.ship = r.value; saveInfo(); $('#addr-wrap').hidden = r.value === 'retrait'; drawCartFoot(); });
   $('#sheet-body').querySelectorAll('input[name="pay"]').forEach(r => r.onchange = () => { st.info.pay = r.value; saveInfo(); drawCartFoot(); });
   bindFields($('#sheet-body'), drawCartFoot);
-  $('#edit-me').onclick = () => { closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  $('#edit-me').onclick = () => { closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; st.regOpen = true; saveInfo(); show(); window.scrollTo({ top: 0 }); };
   drawCartFoot();
 }
 function message(){
@@ -847,7 +863,7 @@ $('#open-cgv').onclick = openCgv;
   L.forEach(p => { const k = p.brand || '-'; if (pick.length < 8 && (seen[k] || 0) < 3){ pick.push(p); seen[k] = (seen[k] || 0) + 1; } });
   if (pick.length >= 3){
     $('#cc').hidden = false;
-    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${fmt(p.part)}</i></button>`).join('');
+    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${st.info.regPart ? fmt(p.part) : 'Prix après inscription'}</i></button>`).join('');
     $('#cc-list').querySelectorAll('[data-cc]').forEach(b => b.onclick = () => setWho('part'));
     const box = $('#cc-list'), dots = $('#cc-dots'), n = pick.length;
     dots.innerHTML = pick.map((_, i) => `<button type="button" aria-label="Produit ${i + 1}"></button>`).join('');
