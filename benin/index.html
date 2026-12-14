@@ -401,7 +401,7 @@ const byId = id => P.find(p => p.id === id);
 const isPro = () => st.who === 'pro';
 const proOK = () => isPro() && !!st.pro;
 const onAsk = p => p.rub === 'techno' || p.rub === 'formation';   // Technologies : prix jamais affiché, sur demande
-const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : (st.info.regPart ? p.part : null);
+const priceOf = p => isPro() ? (st.pro ? (st.pro.prices[p.id] ?? null) : null) : p.part;
 const visible = () => P.filter(p => isPro() ? true : (p.aud !== 'pro' && p.part > 0));
 const waNum = String(D.wa).replace(/[^\d]/g, '');
 const prettyNum = '+' + (waNum.length === 13 ? waNum.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5 $6') : waNum);
@@ -453,7 +453,7 @@ function show(){
   if (inShop){ cleanCart(); drawChips(); drawGrid(); }
   drawDock();
 }
-function setWho(w){ if (!st.regOpen || !w) st.regOpen = false; st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
+function setWho(w){ if (!st.regOpen || !w || w === 'part') st.regOpen = false; st.who = w; store.set('who', w); st.rub = 'all'; st.brand = ''; st.q = ''; $('#q').value = ''; show(); window.scrollTo({ top: 0 }); }
 document.querySelectorAll('[data-who]').forEach(b => b.addEventListener('click', () => setWho(b.dataset.who)));
 $('#to-home').onclick = () => { st.regOpen = false; st.who = ''; store.set('who', ''); show(); window.scrollTo({ top: 0 }); };
 $('#q').addEventListener('input', e => { st.q = e.target.value; drawGrid(); });
@@ -549,7 +549,7 @@ function gateHTML(){
 function openReg(){ if (st.sheet) closeSheet(); st.regOpen = true; show(); window.scrollTo({ top: 0 }); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-reg]'); if (b){ e.preventDefault(); e.stopPropagation(); openReg(); } }, true);
 function proStatus(){
-  if (!regDone()) return gateHTML();
+  if (isPro() && !regDone()) return gateHTML();
   if (!isPro()) return '';
   if (st.proState === 'ok'){
     const w = st.pro.who || {};
@@ -601,7 +601,7 @@ const backo = (p, n) => Math.max(0, n - p.stock);
 function splitTxt(p, n){ const b = backo(p, n); if (!b) return ''; return n - b > 0 ? `${n - b} de suite · ${b} en pré-commande (10 jours)` : `Pré-commande · livré sous 10 jours`; }
 function priceHTML(p){ const v = priceOf(p); return v == null ? `<span class="ask">Prix pro après validation</span>` : !v ? `<span class="ask">Prix sur devis</span>` : `<b>${fmt(v)}</b>`; }
 priceHTML = (f => p => onAsk(p) ? `<span class="ask">Prix sur demande</span>` : f(p))(priceHTML);
-priceHTML = (f => p => (!onAsk(p) && !regDone()) ? `<button class="ask lock" type="button" data-reg>${isPro() ? 'Prix pro : inscrivez-vous' : 'Prix : inscrivez-vous'}</button>` : f(p))(priceHTML);
+priceHTML = (f => p => (!onAsk(p) && isPro() && !regDone()) ? `<button class="ask lock" type="button" data-reg>${isPro() ? 'Prix pro : inscrivez-vous' : 'Prix : inscrivez-vous'}</button>` : f(p))(priceHTML);
 function qtyCtl(p){
   const n = st.cart[p.id] || 0;
   if (!n) return `<button class="add" type="button" data-inc="${p.id}">${onAsk(p) ? '+ Demander un devis' : '+ Ajouter'}</button>`;
@@ -625,7 +625,7 @@ function setQty(id, n){
   const c = document.getElementById('pd-cart'); if (c && st.sheet === 'product') c.hidden = !st.cart[id];
 }
 function bindQty(root){
-  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; if (!regDone()){ toast(isPro() ? 'Demandez votre accès pro pour commander' : 'Inscrivez-vous pour voir les prix et commander'); openReg(); return; } const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
+  root.querySelectorAll('[data-inc]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = b.dataset.inc; if (isPro() && !regDone()){ toast(isPro() ? 'Demandez votre accès pro pour commander' : 'Inscrivez-vous pour voir les prix et commander'); openReg(); return; } const was = st.cart[id] || 0; setQty(id, was + 1); if (!was) toast('Ajouté à votre commande'); });
   root.querySelectorAll('[data-dec]').forEach(b => b.onclick = e => { e.stopPropagation(); setQty(b.dataset.dec, (st.cart[b.dataset.dec] || 0) - 1); });
 }
 
@@ -639,7 +639,7 @@ function totals(){
   return { L, priced, sub, fee, total: sub + (fee || 0), count: L.reduce((a, x) => a + x.q, 0) };
 }
 function drawDock(){
-  const t = totals(), inShop = !!st.who && regDone();
+  const t = totals(), inShop = !!st.who && (regDone() || !isPro());
   $('#dock').hidden = !inShop || !t.count || !!st.sheet;
   $('#dock-n').textContent = t.count;
   $('#dock-t').textContent = (t.priced ? fmt(t.sub) : 'Prix pro après validation') + (t.L.length > 1 ? ` · ${t.L.length} produits` : '');
@@ -682,7 +682,7 @@ function drawCart(){
     <div class="blk"><h3>Produits</h3>${t.L.map(x => `<div class="ln"><div class="t"><b>${esc(x.p.name)}</b><span>${esc(x.p.brand ? x.p.brand + ' · ' : '')}${onAsk(x.p) ? 'prix sur demande' : priceOf(x.p) != null ? fmt(priceOf(x.p)) + (x.q > 1 ? ' × ' + x.q : '') : 'prix pro sur devis'}</span></div><div data-q="${x.p.id}">${qtyCtl(x.p)}</div></div>`).join('')}</div>
     <div class="blk"><h3>Livraison</h3><div class="opts">${SHIP.map(s => `<label class="opt"><input type="radio" name="ship" value="${s.k}" ${i.ship === s.k ? 'checked' : ''}><span class="t">${s.l}<small>${s.s}</small></span><b>${s.f === null ? 'À confirmer' : s.f ? fmt(s.f) : 'Gratuit'}</b></label>`).join('')}</div></div>
     <div class="blk"><h3>Paiement souhaité</h3><div class="opts">${PAY.map(([k, l]) => `<label class="opt"><input type="radio" name="pay" value="${k}" ${i.pay === k ? 'checked' : ''}><span class="t">${l}</span></label>`).join('')}</div><p class="hint" style="text-align:left;margin-top:6px">Vous réglez après ma confirmation : je vous envoie le montant exact et les coordonnées de paiement.</p></div>
-    <div class="blk"><h3>Vos coordonnées</h3><p class="hint" style="text-align:left;margin-bottom:8px">${who} · <button class="link" type="button" id="edit-me">Modifier</button></p><div class="form">
+    <div class="blk"><h3>Vos coordonnées</h3>${(!pro && !i.regPart) ? `<p class="hint" style="text-align:left;margin-bottom:8px">Pour valider votre commande, remplissez votre fiche de renseignement (une seule fois).</p><div class="form" style="margin-bottom:12px">${field('prenom', 'Prénom *', i.prenom, 'autocomplete="given-name"')}${field('nom', 'Nom *', i.nom, 'autocomplete="family-name"')}${field('tel', 'Téléphone / WhatsApp *', i.tel, 'type="tel" autocomplete="tel"', 'full')}${field('email', 'E-mail *', i.email, 'type="email" autocomplete="email"', 'full')}</div>` : `<p class="hint" style="text-align:left;margin-bottom:8px">${who} · <button class="link" type="button" id="edit-me">Modifier</button></p>`}<div class="form">
       <label class="full" id="addr-wrap" ${i.ship === 'retrait' ? 'hidden' : ''}>Adresse de livraison (ville, quartier, repère)<input id="f-adresse" data-f="adresse" value="${esc(i.adresse)}" autocomplete="street-address"></label>
       <label class="full">Un message ? (facultatif)<textarea id="f-note" data-f="note">${esc(i.note)}</textarea></label>
     </div></div>`;
@@ -690,7 +690,7 @@ function drawCart(){
   $('#sheet-body').querySelectorAll('input[name="ship"]').forEach(r => r.onchange = () => { st.info.ship = r.value; saveInfo(); $('#addr-wrap').hidden = r.value === 'retrait'; drawCartFoot(); });
   $('#sheet-body').querySelectorAll('input[name="pay"]').forEach(r => r.onchange = () => { st.info.pay = r.value; saveInfo(); drawCartFoot(); });
   bindFields($('#sheet-body'), drawCartFoot);
-  $('#edit-me').onclick = () => { closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; st.regOpen = true; saveInfo(); show(); window.scrollTo({ top: 0 }); };
+  if ($('#edit-me')) $('#edit-me').onclick = () => { if (!isPro()){ st.info.regPart = false; saveInfo(); drawCart(); return; } closeSheet(); if (isPro()) st.info.regPro = false; else st.info.regPart = false; st.regOpen = true; saveInfo(); show(); window.scrollTo({ top: 0 }); };
   drawCartFoot();
 }
 function message(){
@@ -724,7 +724,7 @@ function drawCartFoot(){
     + (t.L.some(x => backo(x.p, x.q)) ? `<p class="hint warn">Une partie de votre commande est en pré-commande : livrée sous 10 jours, je vous le confirme sur WhatsApp.</p>` : '')
     + `<a class="wa" id="send" href="${waHref(waNum, message())}" target="_blank" rel="noopener">${label}</a>
     <p class="hint">WhatsApp s'ouvre avec votre message déjà écrit : il ne reste qu'à appuyer sur Envoyer. <button class="link" type="button" id="see-cgv">CGV</button></p>`;
-  $('#send').onclick = () => setTimeout(afterSend, 400);
+  $('#send').onclick = e => { if (!isPro() && !st.info.regPart){ const m = regMissing(); if (m.length){ e.preventDefault(); flagMissing(m); toast('Complétez votre fiche pour valider : ' + m.map(x => x[1]).join(', ')); return; } st.info.regPart = true; saveInfo(); } setTimeout(afterSend, 400); };
   $('#see-cgv').onclick = openCgv;
 }
 function afterSend(){
@@ -769,7 +769,7 @@ $('#open-cgv').onclick = openCgv;
   L.forEach(p => { const k = p.brand || '-'; if (pick.length < 8 && (seen[k] || 0) < 3){ pick.push(p); seen[k] = (seen[k] || 0) + 1; } });
   if (pick.length >= 3){
     $('#cc').hidden = false;
-    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${st.info.regPart ? fmt(p.part) : 'Prix après inscription'}</i></button>`).join('');
+    $('#cc-list').innerHTML = pick.map(p => `<button class="cc-p" type="button" data-cc="${esc(p.id)}"><span class="im"><img src="${esc(p.img)}" alt="" loading="lazy"></span><small>${esc(p.brand || 'Douce Heure & co')}</small><b>${esc(p.name)}</b><i>${fmt(p.part)}</i></button>`).join('');
     $('#cc-list').querySelectorAll('[data-cc]').forEach(b => b.onclick = () => setWho('part'));
     const box = $('#cc-list'), dots = $('#cc-dots'), n = pick.length;
     dots.innerHTML = pick.map((_, i) => `<button type="button" aria-label="Produit ${i + 1}"></button>`).join('');
